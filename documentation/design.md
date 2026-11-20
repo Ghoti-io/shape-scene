@@ -1562,8 +1562,8 @@ skipped (S24) and is never drawn as an unfiltered group. The test sink claims al
 over `u32` 1, `u32` 16, `u64` its length and its bytes, and equality compares the strings and an image's handle. A test restates the hash from
 the text of the header.
 
-**What each primitive computes** (FL10 to FL19, with the standard's definitions): `OFFSET` shifts by the deviation rounded to whole device pixels
-(`floor(v + 1/2)`); `FLOOD` is the premultiplied color times its opacity over the subregion; `MERGE` is source-over in order; `BLEND` and
+**What each primitive computes** (FL10 to FL19, with the standard's definitions): `OFFSET` shifts by the deviation in device pixels, a fraction of a pixel by the linear weights of the two
+pixels it falls between (Chromium, Firefox and the references draw a fractional offset so; a whole one copies); `FLOOD` is the premultiplied color times its opacity over the subregion; `MERGE` is source-over in order; `BLEND` and
 `COMPOSITE` use the group blend functions and Porter-Duff operators of the waist, and `ARITHMETIC` is `k1 i1 i2 + k2 i1 + k3 i2 + k4` on
 premultiplied components clamped to `[0, 1]`, the color clamped to alpha; `COLOR_MATRIX` and `COMPONENT_TRANSFER` act on un-premultiplied color
 and clamp; `DROP_SHADOW` is the offset blur of the alpha, colored, under the source; `TURBULENCE` is the standard's reference implementation at the pixel center mapped back, in the group's space: its frequency is per unit of that space and
