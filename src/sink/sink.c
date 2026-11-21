@@ -33,6 +33,7 @@
 #include "sink_internal.h"
 
 #include <ghoti.io/color/color.h>
+#include <ghoti.io/math/basic.h>
 
 #include <string.h>
 
@@ -1164,6 +1165,90 @@ static GSHSCENE_Result plan(GSHSCENE_Job * job, size_t * refused) {
       }
     }
   }
+  return GSHSCENE_OK;
+}
+
+/* --- the reach of a list's filters ------------------------------------------------------------------------------------------ */
+
+GSHSCENE_Result gshscene_filter_reach(const GSHSCENE_List * list, const GSHGEOM_Map * target_map, const GSHSCENE_Allocator * allocator,
+    GSHSCENE_Rect * out, int * found) {
+  if (!list || !out || !found || !gshscene_list_is_closed(list)) {
+    return GSHSCENE_ERR_INVALID;
+  }
+  const GSHSCENE_Allocator * alloc = allocator ? allocator : gshscene_allocator_default();
+  memset(out, 0, sizeof *out);
+  *found = 0;
+  const size_t walk_bytes = gshscene_expansion_bytes(list);
+  const size_t levels = walk_levels(list);
+  const size_t at_base = (walk_bytes + 15u) & ~(size_t)15u;
+  const size_t at_maps = gshscene_sat_add(at_base, (gshscene_sat_mul(levels + 1u, sizeof(size_t)) + 15u) & ~(size_t)15u);
+  const size_t total = gshscene_sat_add(at_maps, gshscene_sat_mul(levels + 2u, sizeof(GSHGEOM_Map)));
+  if (total == SIZE_MAX) {
+    return GSHSCENE_ERR_LIMIT;
+  }
+  unsigned char * memory = alloc->malloc_fn(alloc->ctx, total);
+  if (!memory) {
+    return GSHSCENE_ERR_OOM;
+  }
+  size_t * base = (size_t *)(void *)(memory + at_base); /* base[l]: the maps before the items of level l + 1 */
+  GSHGEOM_Map * maps = (GSHGEOM_Map *)(void *)(memory + at_maps);
+  GSHSCENE_Expansion walk;
+  GSHSCENE_Result result = gshscene_expansion_init(&walk, list, memory, walk_bytes);
+  if (result != GSHSCENE_OK) {
+    alloc->free_fn(alloc->ctx, memory);
+    return result;
+  }
+  base[0] = 0;
+  const GSHSCENE_Item * item;
+  const size_t * chain;
+  size_t count;
+  while (gshscene_expansion_next(&walk, &item, &chain, &count)) {
+    const size_t outer = base[count - 1u];
+    if (item->kind == GSHSCENE_ITEM_INSTANCE) {
+      maps[outer] = item->map;
+      base[count] = outer + 1u;
+      continue;
+    }
+    GSHSCENE_Filter filter;
+    if (item->kind != GSHSCENE_ITEM_GROUP_PUSH || !item->group.filter || gshscene_resource_filter(item->group.filter, &filter) != GSHSCENE_OK ||
+        filter.region_mode != GSHSCENE_FILTER_REGION_EXPLICIT) {
+      continue;
+    }
+    GSHGEOM_Map composed;
+    if (gshgeom_map_compose_chain(maps, outer, target_map, &composed) != GSHGEOM_OK) {
+      continue; /* a map that cannot be formed draws no filter */
+    }
+    double lo[2] = {0, 0}, hi[2] = {0, 0};
+    int ok = 1;
+    for (int corner = 0; corner < 4 && ok; corner++) {
+      GSHGEOM_Point in = {filter.region[0] + ((corner & 1) ? filter.region[2] : 0.0), filter.region[1] + ((corner & 2) ? filter.region[3] : 0.0), 0.0}, at;
+      ok = gshgeom_map_apply_point(&composed, in, &at) == GSHGEOM_OK && at.x == at.x && at.y == at.y && at.x > -1e15 && at.x < 1e15 &&
+          at.y > -1e15 && at.y < 1e15;
+      if (ok) {
+        lo[0] = corner == 0 || at.x < lo[0] ? at.x : lo[0];
+        hi[0] = corner == 0 || at.x > hi[0] ? at.x : hi[0];
+        lo[1] = corner == 0 || at.y < lo[1] ? at.y : lo[1];
+        hi[1] = corner == 0 || at.y > hi[1] ? at.y : hi[1];
+      }
+    }
+    if (!ok) {
+      continue;
+    }
+    GSHSCENE_Rect r = {(int64_t)gmath_floor(lo[0]), (int64_t)gmath_floor(lo[1]), (int64_t)gmath_ceil(hi[0]), (int64_t)gmath_ceil(hi[1])};
+    if (r.x1 <= r.x0 || r.y1 <= r.y0) {
+      continue;
+    }
+    if (!*found) {
+      *out = r;
+      *found = 1;
+    } else {
+      out->x0 = r.x0 < out->x0 ? r.x0 : out->x0;
+      out->y0 = r.y0 < out->y0 ? r.y0 : out->y0;
+      out->x1 = r.x1 > out->x1 ? r.x1 : out->x1;
+      out->y1 = r.y1 > out->y1 ? r.y1 : out->y1;
+    }
+  }
+  alloc->free_fn(alloc->ctx, memory);
   return GSHSCENE_OK;
 }
 

@@ -1589,6 +1589,9 @@ PLANTS += [
     ('ds-edge-high', 'src', DS, '#define EDGE_HIGH 2147483647.0', '#define EDGE_HIGH 16.0', ['testDump_sink']),
     ('ds-edge-low', 'src', DS, '#define EDGE_LOW (-2147483648.0)', '#define EDGE_LOW (16.0)', ['testDump_sink']),
     # One per rule.
+    ('reach-instance-map', 'src', SK, '      maps[outer] = item->map;\n      base[count] = outer + 1u;\n      continue;', '      base[count] = outer + 1u;\n      continue;', ["testFilter"]),
+    ('reach-region-height', 'src', SK, 'filter.region[1] + ((corner & 2) ? filter.region[3] : 0.0)', 'filter.region[1] + ((corner & 2) ? filter.region[2] : 0.0)', ["testFilter"]),
+    ('reach-target-map', 'src', SK, 'gshgeom_map_compose_chain(maps, outer, target_map, &composed)', 'gshgeom_map_compose_chain(maps, outer, target_map == NULL ? NULL : &maps[0], &composed)', ["testFilter"]),
     ('rule-S1-flags', 'src', SK, '(request->flags & ~GSHSCENE_RENDER_FLAGS_ALL) ||', '', SINKT),
     ('rule-S1-reserved', 'src', SK, '      !bytes_zero(request->_reserved, sizeof request->_reserved) ||', '', SINKT),
     ('rule-S2-caps-checked', 'src', SK, '  if ((c.flags & ~GSHSCENE_CAP_FLAGS_ALL) ||', '  if (0 ||', ['testSink']),

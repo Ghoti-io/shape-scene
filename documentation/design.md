@@ -1544,6 +1544,12 @@ another rotation or a shear needs the sink's `CANONICAL_SPACE` feature: the grou
 there, and drawn back through the rotation with bilinear sampling. shape-cpu makes the canonical layer by resampling the group's device layer (bilinear at the pixel centers, about the region's center) and resamples the result back, so the filter's axes follow the element's, and claims `CANONICAL_SPACE`. `gshscene_filter_axis_aligned` is the test the planning pass uses.
 **The region and the subregions are cut on the pixel grid.** A region or a subregion whose device rectangle has a fractional edge is taken outward to whole pixels (floor of the near edges, ceiling of the far ones), and a pixel is inside or outside it, not weighed by the area the rectangle covers. Chromium, Firefox and resvg draw a flood in a fractional region so (a rect at 20.3 floods from pixel 20, and one ending at 70.6 floods through pixel 70); the weighed edge this design had before was the sink's own choice, and no engine shares it.
 
+**The source outside the target.** A sink draws a group into the target's extent, so a filter's source outside it is not there for the filter: an offset, a tile,
+a blur or a light that would bring it in finds transparent black (the browsers and the references draw the filter over its whole region). `gshscene_filter_reach` gives
+the device rectangle that the `EXPLICIT` regions of a closed list's filters reach, through the instances' maps and the target's; a caller that wants the whole of a
+filter draws over the extent joined with it (a raster of that size, the target map moved by its origin) and keeps the part it asked for. A front end's examples and
+its conformance runner do so, the extent a side's size at most beyond the target.
+
 **D-FL9 Blur.** Standard deviation `s` per axis. For `s >= 2` three box blurs of width `d = floor(s 3 sqrt(2 pi) / 4 + 1/2)` (odd `d` centered;
 even `d` as two boxes of width `d` offset by half a pixel and one of width `d + 1` centered); for `s < 2` a truncated Gaussian of radius
 `ceil(3 s)` with weights `exp(-x^2 / (2 s^2))` normalized to sum 1. `s = 0` on one axis blurs the other only. The edge is transparent black

@@ -203,6 +203,70 @@ TEST(Filter, InternsReadsBackAndIsOneHandleForEqualContent) {
   EXPECT_NE(e.get(), a.get());
 }
 
+namespace {
+
+/** A closed list of one group filtered with an explicit region (x, y, width, height), the group empty. */
+const GSHSCENE_Resource * filtered_picture(GSHSCENE_Store * store, double x, double y, double w, double h, uint32_t mode = GSHSCENE_FILTER_REGION_EXPLICIT) {
+  std::vector<GSHSCENE_Filter_Primitive> prims = {offset(1, 1)};
+  GSHSCENE_Filter f = filter_of(prims);
+  f.region_mode = mode;
+  if (mode == GSHSCENE_FILTER_REGION_EXPLICIT) {
+    f.region[0] = x;
+    f.region[1] = y;
+    f.region[2] = w;
+    f.region[3] = h;
+  }
+  Ref fr;
+  EXPECT_EQ(intern_filter(store, f, &fr), GSHSCENE_OK);
+  ListHolder l(store);
+  GSHSCENE_Group g = make_group(1.0);
+  g.filter = fr.get();
+  EXPECT_EQ(gshscene_list_group_push(l.list, &g, 0, 0.0), GSHSCENE_OK);
+  EXPECT_EQ(gshscene_list_group_pop(l.list), GSHSCENE_OK);
+  EXPECT_EQ(gshscene_list_close(l.list), GSHSCENE_OK);
+  const GSHSCENE_Resource * pic = nullptr;
+  return gshscene_store_intern_picture(store, l.list, &pic) == GSHSCENE_OK ? pic : nullptr;
+}
+
+}  // namespace
+
+TEST(Filter, TheReachOfAListsFiltersIsTheirRegionsOnTheDeviceThroughTheInstancesAndTheTarget) {
+  StoreHolder s;
+  ListHolder l(s.store);
+  Ref inside(filtered_picture(s.store, 10, 20, 30, 40));
+  Ref autoregion(filtered_picture(s.store, 0, 0, 0, 0, GSHSCENE_FILTER_REGION_AUTO));
+  GSHGEOM_Map move, scale;
+  ASSERT_EQ(gshgeom_map_translate(2, 5, 6, 0, &move), GSHGEOM_OK);
+  ASSERT_EQ(gshgeom_map_scale(2, 2, 3, 1, &scale), GSHGEOM_OK);
+  ASSERT_EQ(gshscene_list_instance(l.list, inside.get(), &move, 0, 0.0), GSHSCENE_OK);
+  ASSERT_EQ(gshscene_list_close(l.list), GSHSCENE_OK);
+  GSHSCENE_Rect r;
+  int found = 0;
+  ASSERT_EQ(gshscene_filter_reach(l.list, &scale, nullptr, &r, &found), GSHSCENE_OK);
+  EXPECT_EQ(found, 1);
+  // the region (10, 20) to (40, 60), moved by (5, 6), then scaled by (2, 3)
+  EXPECT_EQ(r.x0, 30);
+  EXPECT_EQ(r.y0, 78);
+  EXPECT_EQ(r.x1, 90);
+  EXPECT_EQ(r.y1, 198);
+  // the identity target, NULL
+  ASSERT_EQ(gshscene_filter_reach(l.list, nullptr, nullptr, &r, &found), GSHSCENE_OK);
+  EXPECT_EQ(r.x0, 15);
+  EXPECT_EQ(r.x1, 45);
+  // an AUTO region has none, and a list with no filter reaches nothing
+  ListHolder none(s.store);
+  ASSERT_EQ(gshscene_list_instance(none.list, autoregion.get(), &move, 0, 0.0), GSHSCENE_OK);
+  ASSERT_EQ(gshscene_list_close(none.list), GSHSCENE_OK);
+  ASSERT_EQ(gshscene_filter_reach(none.list, &scale, nullptr, &r, &found), GSHSCENE_OK);
+  EXPECT_EQ(found, 0);
+  EXPECT_EQ(r.x0, 0);
+  EXPECT_EQ(r.x1, 0);
+  // the walk's arguments are checked, and an open list is refused
+  EXPECT_EQ(gshscene_filter_reach(nullptr, &scale, nullptr, &r, &found), GSHSCENE_ERR_INVALID);
+  ListHolder open(s.store);
+  EXPECT_EQ(gshscene_filter_reach(open.list, &scale, nullptr, &r, &found), GSHSCENE_ERR_INVALID);
+}
+
 TEST(Filter, NegativeZeroIsOneSpelling) {
   StoreHolder sh;
   std::vector<GSHSCENE_Filter_Primitive> a = {offset(0.0, 1.0)};

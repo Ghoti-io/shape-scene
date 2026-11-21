@@ -194,6 +194,7 @@
 #define gshscene_expansion_next GHOTIIO_SHAPE_SCENE(gshscene_expansion_next)
 #define gshscene_face_binding GHOTIIO_SHAPE_SCENE(gshscene_face_binding)
 #define gshscene_face_info GHOTIIO_SHAPE_SCENE(gshscene_face_info)
+#define gshscene_filter_reach GHOTIIO_SHAPE_SCENE(gshscene_filter_reach)
 #define gshscene_glyph_box GHOTIIO_SHAPE_SCENE(gshscene_glyph_box)
 #define gshscene_glyph_device_path GHOTIIO_SHAPE_SCENE(gshscene_glyph_device_path)
 #define gshscene_glyph_map GHOTIIO_SHAPE_SCENE(gshscene_glyph_map)
