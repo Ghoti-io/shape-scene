@@ -109,7 +109,8 @@ TEST(Face, TheKindsAndConstantsArePinned) {
   EXPECT_EQ((int)GSHSCENE_HINT_FONT, 0);
   EXPECT_EQ((int)GSHSCENE_HINT_NONE, 1);
   EXPECT_EQ((int)GSHSCENE_HINT_FONT_STRICT, 2);
-  EXPECT_EQ((int)GSHSCENE_HINT_MODE_COUNT, 3);
+  EXPECT_EQ((int)GSHSCENE_HINT_AUTO, 3);
+  EXPECT_EQ((int)GSHSCENE_HINT_MODE_COUNT, 4);
   EXPECT_EQ((int)GSHSCENE_HINT_STATUS_HINTED, 0);
   EXPECT_EQ((int)GSHSCENE_HINT_STATUS_NO_PROGRAM, 1);
   EXPECT_EQ((int)GSHSCENE_HINT_STATUS_PROGRAM_FAILED, 2);
@@ -473,7 +474,7 @@ TEST(GlyphRunFixed, IsTheDoubleRunConvertedExactly) {
   EXPECT_EQ(gshscene_store_intern_glyph_run_fixed(g.s.store, f, 0, 0, 0, 6, 1, fixed, &r), GSHSCENE_ERR_INVALID);
   EXPECT_EQ(gshscene_store_intern_glyph_run_fixed(g.s.store, f, -64, 0, 0, 6, 1, fixed, &r), GSHSCENE_ERR_INVALID);
   EXPECT_EQ(gshscene_store_intern_glyph_run_fixed(g.s.store, f, 64, 0, 0, 6, 1, nullptr, &r), GSHSCENE_ERR_INVALID);
-  EXPECT_EQ(gshscene_store_intern_glyph_run_fixed(g.s.store, f, 64, 3, 0, 6, 1, fixed, &r), GSHSCENE_ERR_INVALID)
+  EXPECT_EQ(gshscene_store_intern_glyph_run_fixed(g.s.store, f, 64, 4, 0, 6, 1, fixed, &r), GSHSCENE_ERR_INVALID)
       << "a mode outside the enum";
   EXPECT_EQ(gshscene_store_intern_glyph_run_fixed(nullptr, f, 64, 0, 0, 6, 1, fixed, &r), GSHSCENE_ERR_INVALID);
   EXPECT_EQ(gshscene_store_intern_glyph_run_fixed(g.s.store, f, 64, 0, 0, 6, 1, fixed, nullptr), GSHSCENE_ERR_INVALID);
@@ -512,6 +513,10 @@ TEST(GlyphRoute, EachRuleInItsOrder) {
       GSHSCENE_REASON_HINT_ROUTE, "rotated");
   expect_route(route_of(g.run(fast, one, 16, GSHSCENE_HINT_FONT_STRICT), rotation(30)), GSHSCENE_GLYPH_GENERAL, R,
       GSHSCENE_REASON_HINT_STRICT_ROUTE, "rotated, strict");
+  expect_route(route_of(g.run(fast, one, 16, GSHSCENE_HINT_AUTO), rotation(30)), GSHSCENE_GLYPH_GENERAL, H,
+      GSHSCENE_REASON_HINT_ROUTE, "rotated, automatic hinter: reported as FONT is, never refused");
+  expect_route(route_of(g.run(slow, one, 16, GSHSCENE_HINT_AUTO), id), GSHSCENE_GLYPH_GENERAL, H,
+      GSHSCENE_REASON_HINT_NO_PROGRAM, "no fast tier, automatic hinter");
   expect_route(route_of(g.run(fast, one, 16, GSHSCENE_HINT_NONE), rotation(30)), GSHSCENE_GLYPH_GENERAL, 0, 0,
       "rotated, NONE");
   GSHGEOM_Map flipped;

@@ -144,6 +144,7 @@ typedef enum GSHSCENE_Hint_Mode {
   GSHSCENE_HINT_FONT = 0,        ///< What the font asks; a face with no program, or a program that fails, is drawn unhinted.
   GSHSCENE_HINT_NONE = 1,        ///< Unhinted.  No report entry, ever.
   GSHSCENE_HINT_FONT_STRICT = 2, ///< As `FONT`, but a run that cannot be hinted, or a program that fails, is refused (D6).
+  GSHSCENE_HINT_AUTO = 3,        ///< The automatic hinter (light, y only), whatever the face declares; routed and reported as `FONT` is.
   GSHSCENE_HINT_MODE_COUNT       ///< Closes the enum.
 } GSHSCENE_Hint_Mode;
 

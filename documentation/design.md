@@ -2013,7 +2013,7 @@ device path: a distance field is resampled at every size and hinting belongs to 
 target, AD-24) and the target's kind, in this order: an unbound face is refused (`FACE_UNBOUND`); a target
 without pixels is general with no entry; a binding without the fast tier is general (`HINT_NO_PROGRAM`
 unless the mode is `NONE`); a map `gshgeom_map_grid_aligned` rejects, or accepts with the y flip, is general
-(`HINT_ROUTE` under `FONT`, refused `HINT_STRICT_ROUTE` under `FONT_STRICT`, nothing under `NONE`); a device
+(`HINT_ROUTE` under `FONT` and `AUTO`, refused `HINT_STRICT_ROUTE` under `FONT_STRICT`, nothing under `NONE`); a device
 ppem (the run's size times the map's scale, the product checked exact by Dekker's error term with
 contraction off) that is not an integer in `[1, max_ppem]` is general likewise with `HINT_SIZE`; anything
 else is the fast tier at that ppem and the snapped scale `round(ppem * 65536 / upem)`, half up, with
