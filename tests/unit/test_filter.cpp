@@ -161,6 +161,40 @@ uint64_t fnv(const std::vector<uint8_t> & bytes) {
 
 }  // namespace
 
+/** A displacement map of `scale` along x and `scale_y` along y, its second input the source graphic. */
+GSHSCENE_Filter_Primitive displace(double scale, double scale_y) {
+  static const GSHSCENE_Filter_Input ins[2] = {{GSHSCENE_FILTER_INPUT_PREVIOUS, 0}, {GSHSCENE_FILTER_INPUT_SOURCE_GRAPHIC, 0}};
+  GSHSCENE_Filter_Primitive p = prim(GSHSCENE_FILTER_DISPLACEMENT_MAP);
+  p.input_count = 2;
+  p.inputs = ins;
+  p.scale = scale;
+  p.scale_y = scale_y;
+  p.x_channel = GSHSCENE_FILTER_CHANNEL_R;
+  p.y_channel = GSHSCENE_FILTER_CHANNEL_G;
+  return p;
+}
+
+TEST(Filter, ADisplacementMapHasAScaleForEachAxisAndEachIsPartOfItsContent) {
+  StoreHolder sh;
+  std::vector<GSHSCENE_Filter_Primitive> same = {displace(5, 5)}, wide = {displace(5, 2)}, nan = {displace(5, std::nan(""))};
+  Ref a, b;
+  ASSERT_EQ(intern_filter(sh.store, filter_of(same), &a), GSHSCENE_OK);
+  ASSERT_EQ(intern_filter(sh.store, filter_of(wide), &b), GSHSCENE_OK);
+  EXPECT_NE(a.get(), b.get()) << "the scale along y is content";
+  EXPECT_NE(gshscene_resource_hash(a.get()), gshscene_resource_hash(b.get()));
+  GSHSCENE_Filter back;
+  ASSERT_EQ(gshscene_resource_filter(b.get(), &back), GSHSCENE_OK);
+  EXPECT_EQ(back.primitives[0].scale, 5.0);
+  EXPECT_EQ(back.primitives[0].scale_y, 2.0);
+  Ref c;
+  EXPECT_NE(intern_filter(sh.store, filter_of(nan), &c), GSHSCENE_OK) << "a scale that is not a number is refused";
+  // another kind of primitive has none: a scale where the kind does not read it is not a valid record
+  GSHSCENE_Filter_Primitive stray = offset(1, 1);
+  stray.scale_y = 3;
+  std::vector<GSHSCENE_Filter_Primitive> strays = {stray};
+  EXPECT_NE(intern_filter(sh.store, filter_of(strays), &c), GSHSCENE_OK);
+}
+
 TEST(Filter, InternsReadsBackAndIsOneHandleForEqualContent) {
   StoreHolder sh;
   std::vector<GSHSCENE_Filter_Primitive> prims = {offset(2, 3), blur(1.5, 4)};

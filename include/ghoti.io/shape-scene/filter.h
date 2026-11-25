@@ -54,7 +54,7 @@
  * its kind uses in the order offset (`f64` dx, dy; also a turbulence's origin), color (four `f64`, `u8` primaries, `u8` transfer, `f64` gamma), opacity (`f64`),
  * mode (`u32`), arithmetic (four `f64`, for `COMPOSITE` `ARITHMETIC` only), values (`u64` count, `f64` each), the four transfers
  * (`u8` type, `u64` count, `f64` each entry, `f64` slope, intercept, amplitude, exponent, offset), deviation (`f64` sx, sy), edge
- * (`u32`), convolution (`u32` order x and y, target x and y, `f64` divisor, bias, `u32` preserve alpha), displacement (`f64` scale,
+ * (`u32`), convolution (`u32` order x and y, target x and y, `f64` divisor, bias, `u32` preserve alpha), displacement (`f64` scale and scale_y,
  * `u32` x and y channel), noise (`u32` octaves, `f64` seed, `u32` stitch), lighting (`f64` surface scale, constant, the light: `u8` kind,
  * `f64` azimuth, elevation, three position, three points-at, spot exponent, `u8` has cone, `f64` cone angle), specular (`f64` exponent),
  * kernel unit length (two `f64`) and image (`u64` its content hash, the placement as `u32` dimension, `u32` kind and the `f64` entries
@@ -270,7 +270,8 @@ typedef struct GSHSCENE_Filter_Primitive {
   double divisor;                     ///< `CONVOLVE_MATRIX`: nonzero.
   double bias;                        ///< `CONVOLVE_MATRIX`.
   uint32_t preserve_alpha;            ///< `CONVOLVE_MATRIX`: 0 or 1.
-  double scale;                       ///< `DISPLACEMENT_MAP`.
+  double scale;                       ///< `DISPLACEMENT_MAP`: the scale along x, in units of the group's space (a length, as `sx` is).
+  double scale_y;                     ///< `DISPLACEMENT_MAP`: the scale along y, in the same units (equal to `scale` where the map keeps the axes' lengths equal).
   uint32_t x_channel;                 ///< `DISPLACEMENT_MAP`: a ::GSHSCENE_Filter_Channel.
   uint32_t y_channel;                 ///< `DISPLACEMENT_MAP`.
   uint32_t octaves;                   ///< `TURBULENCE`: at most ::GSHSCENE_FILTER_MAX_OCTAVES.

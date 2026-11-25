@@ -54,7 +54,7 @@ enum {
   G_SXY = 1u << 7,      /* sx, sy */
   G_EDGE = 1u << 8,     /* edge_mode */
   G_CONV = 1u << 9,     /* order, target, divisor, bias, preserve_alpha */
-  G_DISP = 1u << 10,    /* scale, x_channel, y_channel */
+  G_DISP = 1u << 10,    /* scale, scale_y, x_channel, y_channel */
   G_NOISE = 1u << 11,   /* octaves, seed, stitch_tiles */
   G_LIGHT = 1u << 12,   /* surface_scale, constant, light */
   G_SPEC = 1u << 13,    /* exponent */
@@ -160,7 +160,7 @@ static int unused_zero(const GSHSCENE_Filter_Primitive * p, uint32_t used) {
                               zero_d(p->bias) && p->preserve_alpha == 0)) {
     return 0;
   }
-  if (!(used & G_DISP) && !(zero_d(p->scale) && p->x_channel == 0 && p->y_channel == 0)) {
+  if (!(used & G_DISP) && !(zero_d(p->scale) && zero_d(p->scale_y) && p->x_channel == 0 && p->y_channel == 0)) {
     return 0;
   }
   if (!(used & G_NOISE) && !(p->octaves == 0 && zero_d(p->seed) && p->stitch_tiles == 0)) {
@@ -387,7 +387,7 @@ static int check_params(const GSHSCENE_Store * store, const GSHSCENE_Filter * f,
     }
   }
   if (used & G_DISP) {
-    if (!number(p->scale, t) || p->x_channel >= (uint32_t)GSHSCENE_FILTER_CHANNEL_COUNT ||
+    if (!number(p->scale, t) || !number(p->scale_y, t) || p->x_channel >= (uint32_t)GSHSCENE_FILTER_CHANNEL_COUNT ||
         p->y_channel >= (uint32_t)GSHSCENE_FILTER_CHANNEL_COUNT) {
       return 0;
     }
@@ -685,6 +685,7 @@ static void put_primitive(Out * o, const GSHSCENE_Filter_Primitive * p) {
   }
   if (used & G_DISP) {
     putf(o, p->scale);
+    putf(o, p->scale_y);
     put32(o, p->x_channel);
     put32(o, p->y_channel);
   }
@@ -835,7 +836,7 @@ static GSHSCENE_Result build(GSHSCENE_Store * store, const void * source, GSHSCE
     }
     {
       /* every number with `-0` as `+0`: one spelling for one number, as the string spells it */
-      double * scalars[] = {&q->dx, &q->dy, &q->opacity, &q->sx, &q->sy, &q->divisor, &q->bias, &q->scale, &q->seed,
+      double * scalars[] = {&q->dx, &q->dy, &q->opacity, &q->sx, &q->sy, &q->divisor, &q->bias, &q->scale, &q->scale_y, &q->seed,
           &q->surface_scale, &q->constant, &q->exponent, &q->kernel_unit_length[0], &q->kernel_unit_length[1], &q->k[0],
           &q->k[1], &q->k[2], &q->k[3], &q->subregion[0], &q->subregion[1], &q->subregion[2], &q->subregion[3],
           &q->color.rgba[0], &q->color.rgba[1], &q->color.rgba[2], &q->color.rgba[3], &q->color.space.gamma,
