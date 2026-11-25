@@ -30,10 +30,10 @@
 #include <ghoti.io/shape-scene/macros.h>
 
 #include "../internal.h"
+#include "../rounding.h"
 #include "sink_internal.h"
 
 #include <ghoti.io/color/color.h>
-#include <ghoti.io/math/basic.h>
 
 #include <string.h>
 
@@ -1234,7 +1234,11 @@ GSHSCENE_Result gshscene_filter_reach(const GSHSCENE_List * list, const GSHGEOM_
     if (!ok) {
       continue;
     }
-    GSHSCENE_Rect r = {(int64_t)gmath_floor(lo[0]), (int64_t)gmath_floor(lo[1]), (int64_t)gmath_ceil(hi[0]), (int64_t)gmath_ceil(hi[1])};
+    GSHSCENE_Rect r;
+    /* by the bits: a cast of a double to int64_t is an x87 instruction on i686 (every corner is within 1e15) */
+    if (!floor_i64(lo[0], &r.x0) || !floor_i64(lo[1], &r.y0) || !ceil_i64(hi[0], &r.x1) || !ceil_i64(hi[1], &r.y1)) {
+      continue;
+    }
     if (r.x1 <= r.x0 || r.y1 <= r.y0) {
       continue;
     }

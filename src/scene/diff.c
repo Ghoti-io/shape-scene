@@ -34,6 +34,7 @@
 
 #include <ghoti.io/shape-scene/macros.h>
 
+#include "../rounding.h"
 #include "internal.h"
 
 #include <ghoti.io/shape-geometry/device.h>
@@ -116,61 +117,6 @@ GSHSCENE_Result gshscene_diff_entries(const struct GSHSCENE_Version * a, const s
   *out = entries;
   *count = n;
   return GSHSCENE_OK;
-}
-
-/* --- rounding outward, without libm -------------------------------------------------------------------- */
-
-/* Beyond this magnitude a double is not converted: the damage is unbounded. */
-#define RANGE_LIMIT 4.0e18
-
-/* The magnitude of |x| below 2^62 truncated toward zero, whether a fraction was dropped, and the sign, by integer
- * arithmetic on the bits: a 32-bit x86 target converts a double and an int64 through the x87 stack (and its control word),
- * which the determinism gate refuses, and the result here is the same on every target. */
-static void split_i64(double x, uint64_t * magnitude, int * fraction, int * negative) {
-  uint64_t bits = gshgeom_f64_bits(x);
-  *negative = (int)(bits >> 63);
-  int exponent = (int)((bits >> 52) & 0x7ff);
-  uint64_t mantissa = bits & ((UINT64_C(1) << 52) - 1);
-  *magnitude = 0;
-  *fraction = 0;
-  if (exponent == 0) { /* zero, or a subnormal below one */
-    *fraction = mantissa != 0;
-    return;
-  }
-  mantissa |= UINT64_C(1) << 52;
-  int shift = exponent - 1075;
-  if (shift >= 0) { /* |x| < 2^62 makes this at most 9 */
-    *magnitude = mantissa << shift;
-  } else if (shift <= -64) {
-    *fraction = 1;
-  } else {
-    *magnitude = mantissa >> -shift;
-    *fraction = (mantissa & ((UINT64_C(1) << -shift) - 1)) != 0;
-  }
-}
-
-static int floor_i64(double x, int64_t * out) {
-  if (!(x > -RANGE_LIMIT && x < RANGE_LIMIT)) {
-    return 0;
-  }
-  uint64_t magnitude;
-  int fraction, negative;
-  split_i64(x, &magnitude, &fraction, &negative);
-  int64_t t = (int64_t)magnitude;
-  *out = negative ? -t - (fraction ? 1 : 0) : t;
-  return 1;
-}
-
-static int ceil_i64(double x, int64_t * out) {
-  if (!(x > -RANGE_LIMIT && x < RANGE_LIMIT)) {
-    return 0;
-  }
-  uint64_t magnitude;
-  int fraction, negative;
-  split_i64(x, &magnitude, &fraction, &negative);
-  int64_t t = (int64_t)magnitude;
-  *out = negative ? -t : t + (fraction ? 1 : 0);
-  return 1;
 }
 
 /* --- marks ------------------------------------------------------------------------------------------------ */
