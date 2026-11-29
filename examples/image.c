@@ -92,7 +92,10 @@ int main(void) {
   GIMG_Pixel_Format premultiplied = GIMG_PIXEL_RGBA8;
   premultiplied.alpha_form = GIMG_ALPHA_PREMULTIPLIED;
   GIMG_Raster * pm = NULL;
-  gimg_raster_create(100, 70, &premultiplied, GIMG_RASTER_OWNED, NULL, 0, &pm);
+  if (gimg_raster_create(100, 70, &premultiplied, GIMG_RASTER_OWNED, NULL, 0, &pm) != GIMG_OK) {
+    fprintf(stderr, "image: cannot create the premultiplied raster\n");
+    return 1;
+  }
   memcpy(gimg_raster_pixels(pm), gimg_raster_pixels_const(tight), 100u * 70u * 4u);
   const GSHSCENE_Resource * c = NULL;
   expect(gshscene_store_intern_image(store, pm, &params, &c) == GSHSCENE_OK, "intern the premultiplied twin");
@@ -120,7 +123,10 @@ int main(void) {
 
   /* Refusals are named and leave the caller's raster the caller's. */
   GIMG_Raster * cmyk = NULL;
-  gimg_raster_create(8, 8, &GIMG_PIXEL_CMYK8, GIMG_RASTER_OWNED, NULL, 0, &cmyk);
+  if (gimg_raster_create(8, 8, &GIMG_PIXEL_CMYK8, GIMG_RASTER_OWNED, NULL, 0, &cmyk) != GIMG_OK) {
+    fprintf(stderr, "image: cannot create the CMYK raster\n");
+    return 1;
+  }
   const GSHSCENE_Resource * none = NULL;
   expect(gshscene_store_intern_image_take(store, cmyk, &params, &none) == GSHSCENE_ERR_UNSUPPORTED, "CMYK is unsupported");
   expect(none == NULL && gimg_raster_width(cmyk) == 8, "a refused take leaves the raster alone");

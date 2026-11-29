@@ -62,7 +62,11 @@ static const GSHSCENE_Resource * square(GSHSCENE_Store * store, double x, double
 static GSHSCENE_Result render(GSHSCENE_Sink * sink, const GSHSCENE_List * list, uint32_t flags, GSHSCENE_Report * report,
     size_t * notices, size_t * refusals) {
   GIMG_Raster * raster = NULL;
-  gimg_raster_create(32, 32, &GIMG_PIXEL_RGBA8, GIMG_RASTER_OWNED, NULL, 0, &raster);
+  *notices = 0;
+  *refusals = 0;
+  if (gimg_raster_create(32, 32, &GIMG_PIXEL_RGBA8, GIMG_RASTER_OWNED, NULL, 0, &raster) != GIMG_OK) {
+    return GSHSCENE_ERR_OOM;
+  }
   GSHSCENE_Target target;
   memset(&target, 0, sizeof target);
   target.kind = GSHSCENE_TARGET_RASTER;

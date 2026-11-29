@@ -64,7 +64,7 @@ struct Render {
     EXPECT_EQ(gshscene_dump_sink_create(nullptr, nullptr, &config, &sink), GSHSCENE_OK);
     gshscene_report_create(nullptr, nullptr, &report);
     GIMG_Pixel_Format format = GIMG_PIXEL_RGBA8;
-    gimg_raster_create(64, 48, &format, GIMG_RASTER_OWNED, nullptr, 0, &raster);
+    EXPECT_EQ(gimg_raster_create(64, 48, &format, GIMG_RASTER_OWNED, nullptr, 0, &raster), GIMG_OK);
   }
   ~Render() {
     gshscene_sink_destroy(sink);

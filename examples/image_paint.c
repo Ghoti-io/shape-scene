@@ -122,7 +122,10 @@ int main(void) {
   GSHSCENE_Sink * sink = NULL;
   gshscene_dump_sink_create(NULL, NULL, &config, &sink);
   GIMG_Raster * target_raster = NULL;
-  gimg_raster_create(64, 64, &GIMG_PIXEL_RGBA8, GIMG_RASTER_OWNED, NULL, 0, &target_raster);
+  if (gimg_raster_create(64, 64, &GIMG_PIXEL_RGBA8, GIMG_RASTER_OWNED, NULL, 0, &target_raster) != GIMG_OK) {
+    fprintf(stderr, "image_paint: cannot create the target raster\n");
+    return 1;
+  }
   GSHSCENE_Target target;
   memset(&target, 0, sizeof target);
   target.kind = GSHSCENE_TARGET_RASTER;

@@ -1484,7 +1484,7 @@ TEST_P(SinkConformance, S15_ReadbackCopiesTheExtent) {
       }
       GIMG_Raster * early = nullptr;
       if (kind == GSHSCENE_TARGET_RASTER && turns == 0 && (caps.flags & GSHSCENE_CAP_READBACK)) {
-        gimg_raster_create(37, 39, gimg_raster_format(surface->raster), GIMG_RASTER_OWNED, nullptr, 0, &early);
+        EXPECT_EQ(gimg_raster_create(37, 39, gimg_raster_format(surface->raster), GIMG_RASTER_OWNED, nullptr, 0, &early), GIMG_OK);
         EXPECT_EQ(gshscene_sink_readback(sink.sink, &job, early), GSHSCENE_ERR_INVALID) << "not done";
         gimg_raster_destroy(early);
       }
@@ -1516,7 +1516,7 @@ TEST_P(SinkConformance, S15_ReadbackCopiesTheExtent) {
         }
       }
       GIMG_Raster * wrong = nullptr;
-      gimg_raster_create(36, 39, gimg_raster_format(surface->raster), GIMG_RASTER_OWNED, nullptr, 0, &wrong);
+      EXPECT_EQ(gimg_raster_create(36, 39, gimg_raster_format(surface->raster), GIMG_RASTER_OWNED, nullptr, 0, &wrong), GIMG_OK);
       EXPECT_EQ(gshscene_sink_readback(sink.sink, &job, wrong), GSHSCENE_ERR_INVALID);
       gimg_raster_destroy(wrong);
     }

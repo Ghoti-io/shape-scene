@@ -79,7 +79,9 @@ static const GSHSCENE_Resource * picture(GSHSCENE_Store * store, const GSHSCENE_
 /* A render of a list holding one masked group, strict, onto a raster; returns the result and leaves the report. */
 static GSHSCENE_Result render(GSHSCENE_Sink * sink, GSHSCENE_List * list, GSHSCENE_Report * report) {
   GIMG_Raster * raster = NULL;
-  gimg_raster_create(64, 64, &GIMG_PIXEL_RGBA8, GIMG_RASTER_OWNED, NULL, 0, &raster);
+  if (gimg_raster_create(64, 64, &GIMG_PIXEL_RGBA8, GIMG_RASTER_OWNED, NULL, 0, &raster) != GIMG_OK) {
+    return GSHSCENE_ERR_OOM;
+  }
   GSHSCENE_Target target;
   memset(&target, 0, sizeof target);
   target.kind = GSHSCENE_TARGET_RASTER;

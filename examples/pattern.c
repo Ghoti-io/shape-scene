@@ -139,7 +139,10 @@ int main(void) {
 
   /* A sink without the capability refuses the fill; one with it draws it. */
   GIMG_Raster * raster = NULL;
-  gimg_raster_create(64, 64, &GIMG_PIXEL_RGBA8, GIMG_RASTER_OWNED, NULL, 0, &raster);
+  if (gimg_raster_create(64, 64, &GIMG_PIXEL_RGBA8, GIMG_RASTER_OWNED, NULL, 0, &raster) != GIMG_OK) {
+    fprintf(stderr, "pattern: cannot create the target raster\n");
+    return 1;
+  }
   GSHSCENE_Target target;
   memset(&target, 0, sizeof target);
   target.kind = GSHSCENE_TARGET_RASTER;

@@ -620,7 +620,7 @@ TEST(Sink, ReadbackIsChecked) {
   GSHSCENE_Render_Request req2 = request_for(list, *raster, r2.report);
   ASSERT_EQ(gshscene_sink_begin(mock, &req2, &j2), GSHSCENE_OK);
   GIMG_Raster * o2 = nullptr;
-  gimg_raster_create(64, 64, gimg_raster_format(raster->raster), GIMG_RASTER_OWNED, nullptr, 0, &o2);
+  ASSERT_EQ(gimg_raster_create(64, 64, gimg_raster_format(raster->raster), GIMG_RASTER_OWNED, nullptr, 0, &o2), GIMG_OK);
   EXPECT_EQ(gshscene_sink_readback(mock, &j2, o2), GSHSCENE_ERR_UNSUPPORTED);
   gimg_raster_destroy(o2);
   EXPECT_EQ(gshscene_sink_destroy(mock), GSHSCENE_OK);

@@ -70,13 +70,18 @@ static GSHSCENE_List * clipped(GSHSCENE_Store * store, const GSHSCENE_Resource *
   return list;
 }
 
-static void run(const char * what, const GSHSCENE_Dump_Sink_Config * config, GSHSCENE_List * list) {
+static int run(const char * what, const GSHSCENE_Dump_Sink_Config * config, GSHSCENE_List * list) {
   GSHSCENE_Sink * sink = NULL;
   GSHSCENE_Report * report = NULL;
-  gshscene_dump_sink_create(NULL, NULL, config, &sink);
-  gshscene_report_create(NULL, NULL, &report);
   GIMG_Raster * raster = NULL;
-  gimg_raster_create(32, 32, &GIMG_PIXEL_RGBA8, GIMG_RASTER_OWNED, NULL, 0, &raster);
+  if (check(gshscene_dump_sink_create(NULL, NULL, config, &sink), "sink") ||
+      check(gshscene_report_create(NULL, NULL, &report), "report") ||
+      gimg_raster_create(32, 32, &GIMG_PIXEL_RGBA8, GIMG_RASTER_OWNED, NULL, 0, &raster) != GIMG_OK) {
+    fprintf(stderr, "clip_union: %s: cannot set up the render\n", what);
+    gshscene_report_destroy(report);
+    gshscene_sink_destroy(sink);
+    return 1;
+  }
   GSHSCENE_Target target = {0};
   target.kind = GSHSCENE_TARGET_RASTER;
   target.surface = raster;
@@ -98,6 +103,7 @@ static void run(const char * what, const GSHSCENE_Dump_Sink_Config * config, GSH
   gshscene_report_destroy(report);
   gshscene_sink_destroy(sink);
   gimg_raster_destroy(raster);
+  return 0;
 }
 
 int main(void) {
@@ -133,11 +139,11 @@ int main(void) {
   none.raster_caps.flags &= ~(GSHSCENE_CAP_CLIP_UNION | GSHSCENE_CAP_CLIP_UNION_GENERAL);
   GSHSCENE_List * touching_list = clipped(store, u1, sheet);
   GSHSCENE_List * clash_list = clipped(store, u3, sheet);
-  run("touching, a sink that draws any union", &all, touching_list);
-  run("touching, a sink that draws disjoint unions", &disjoint_only, touching_list);
-  run("overlapping, a sink that draws disjoint unions", &disjoint_only, clash_list);
-  run("overlapping, a sink that draws any union", &all, clash_list);
-  run("touching, a sink that draws none", &none, touching_list);
+  failed |= run("touching, a sink that draws any union", &all, touching_list);
+  failed |= run("touching, a sink that draws disjoint unions", &disjoint_only, touching_list);
+  failed |= run("overlapping, a sink that draws disjoint unions", &disjoint_only, clash_list);
+  failed |= run("overlapping, a sink that draws any union", &all, clash_list);
+  failed |= run("touching, a sink that draws none", &none, touching_list);
 
   gshscene_list_destroy(touching_list);
   gshscene_list_destroy(clash_list);
