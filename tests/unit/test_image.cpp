@@ -33,6 +33,7 @@
 #include "../known_answers.h"
 
 #include <cmath>
+#include <ghoti.io/color/icc.h>
 #include <cstdlib>
 #include <cstring>
 #include <limits>
@@ -558,11 +559,20 @@ TEST(Image, TheRasterHelperNamesWhatTheRasterStatesAndGuessesNothing) {
   EXPECT_EQ(space.primaries, GCOL_PRIMARIES_DISPLAY_P3);
   EXPECT_EQ(space.transfer, GCOL_TRANSFER_SRGB);
 
-  /* An ICC profile, even when the decoder also named a gamut, is unsupported: the front end passes what it identified. */
-  static const unsigned char profile[4] = {1, 2, 3, 4};
+  /* An ICC profile, even when the decoder also named a gamut, is unsupported: the front end passes what it identified. A
+   * real one (libs/color writes it for sRGB), since image's setter refuses bytes that are not a profile. */
+  GCOL_Color_Info srgb;
+  gcol_color_info_default(&srgb);
+  ASSERT_TRUE(gcol_color_info_set_gamut(&srgb, GCOL_PRIMARIES_SRGB));
+  srgb.transfer = GCOL_TRANSFER_SRGB;
+  void * profile = nullptr;
+  size_t profile_size = 0;
+  ASSERT_EQ(gcol_icc_write(nullptr, &srgb, &profile, &profile_size), GCOL_OK);
+  ASSERT_NE(profile, nullptr);
   info.icc_bytes = profile;
-  info.icc_size = sizeof profile;
+  info.icc_size = profile_size;
   ASSERT_EQ(gimg_raster_set_color_info(raster.get(), &info), GIMG_OK);
+  gcol_icc_bytes_free(nullptr, profile);
   EXPECT_EQ(gshscene_image_space_from_raster(raster.get(), &space), GSHSCENE_ERR_UNSUPPORTED);
 
   /* The import never reads the raster's description: this raster interns as the zero space. */
