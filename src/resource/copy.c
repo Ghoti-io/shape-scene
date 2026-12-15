@@ -168,6 +168,15 @@ static GSHSCENE_Result copy_picture(GSHSCENE_Store * dst, const GSHSCENE_Resourc
       }
       break;
     }
+    case GSHSCENE_ITEM_PROJECTIVE: {
+      const GSHSCENE_Resource * picture = copy_held(dst, it->resource, &held, &r);
+      if (r == GSHSCENE_OK) {
+        r = gshscene_list_projective(copy, picture, it->projective.window, it->projective.h, it->projective.polygon,
+            it->projective.vertex_count, (GSHSCENE_Image_Filter)it->projective.magnify,
+            (GSHSCENE_Image_Filter)it->projective.minify, it->layer, it->depth);
+      }
+      break;
+    }
     case GSHSCENE_ITEM_PLACEHOLDER:
       r = gshscene_list_placeholder(copy, it->placeholder.source, it->placeholder.code, it->placeholder.approximated,
           it->placeholder.has_box ? it->placeholder.box : NULL, &it->map, it->layer, it->depth);

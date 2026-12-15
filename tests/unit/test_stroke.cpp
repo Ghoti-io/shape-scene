@@ -753,7 +753,7 @@ TEST(StrokeItem, RecordsTheGeneratorsListAndItsHashAndDump) {
   EXPECT_EQ(item->kind, GSHSCENE_ITEM_STROKE);
   EXPECT_EQ((int)GSHSCENE_ITEM_STROKE, 7);
   EXPECT_EQ((int)GSHSCENE_ITEM_PLACEHOLDER, 8);
-  EXPECT_EQ((int)GSHSCENE_ITEM_KIND_COUNT, 9);
+  EXPECT_EQ((int)GSHSCENE_ITEM_KIND_COUNT, 10);
   EXPECT_EQ(item->resource, k.outline_run.get());
   EXPECT_EQ(item->style, k.device.get());
   EXPECT_EQ(item->fill_rule, GSHGEOM_FILL_NONZERO);

@@ -39,6 +39,7 @@
  * | ::GSHSCENE_ITEM_INSTANCE | picture | placement | | | layer, depth |
  * | ::GSHSCENE_ITEM_STROKE | path or glyph run (the centerline) | placement | | yes | style, antialias, layer, depth |
  * | ::GSHSCENE_ITEM_PLACEHOLDER | | placement | | | source, code, approximated, box, layer, depth |
+ * | ::GSHSCENE_ITEM_PROJECTIVE | picture | homography | | | window, polygon, filters, layer, depth |
  *
  * The **map** places the resource's own coordinates (the model space of its
  * path) in the space of the list; the sink composes the maps of the enclosing
@@ -255,6 +256,7 @@ typedef enum GSHSCENE_Item_Kind {
   GSHSCENE_ITEM_INSTANCE = 6,   ///< Draw a picture under a map.
   GSHSCENE_ITEM_STROKE = 7,     ///< Stroke a centerline under a map with a style and a paint (stroke.h, SK4).
   GSHSCENE_ITEM_PLACEHOLDER = 8, ///< Draw nothing and say so: a front end's record of what it could not express (PH1).
+  GSHSCENE_ITEM_PROJECTIVE = 9, ///< Draw a picture through a 3 by 3 homography onto a convex polygon (projective.h, PJ1).
   GSHSCENE_ITEM_KIND_COUNT      ///< Closes the enum.
 } GSHSCENE_Item_Kind;
 
@@ -420,6 +422,20 @@ typedef struct GSHSCENE_Placeholder {
   double box[4];         ///< `x0 y0 x1 y1`, finite and `x0 <= x1`, `y0 <= y1`; all zero without a box.
 } GSHSCENE_Placeholder;
 
+/**
+ * @brief What a projective item holds (projective.h, PJ1): the placement of a picture by a homography onto a convex polygon.
+ *
+ * The picture is the item's `resource`.  The polygon is held by the list (its arena) and valid as long as the item is.
+ */
+typedef struct GSHSCENE_Projective {
+  int32_t window[4];       ///< `x0 y0 x1 y1`, the texels of the picture's space that are drawn (PJ4); all zero for another kind.
+  double h[9];             ///< The homography, row-major (PJ2); all zero for another kind.
+  const double * polygon;  ///< `2 * vertex_count` doubles `x y` in the picture's space (PJ1); NULL for another kind.
+  uint32_t vertex_count;   ///< 3 or more for a projective item, else 0.
+  uint32_t magnify;        ///< A ::GSHSCENE_Image_Filter: the filter where the map stretches every direction (PJ6).
+  uint32_t minify;         ///< A ::GSHSCENE_Image_Filter: the filter elsewhere (PJ6).
+} GSHSCENE_Projective;
+
 /** @brief One entry of a list, as read back. */
 typedef struct GSHSCENE_Item {
   GSHSCENE_Item_Kind kind;           ///< Which item.
@@ -437,6 +453,8 @@ typedef struct GSHSCENE_Item {
   uint32_t antialias;
   /** Placeholder: its content (PH1), with the placement in @p map; else zero. */
   GSHSCENE_Placeholder placeholder;
+  /** Projective: its content (PJ1), with the picture in @p resource and the identity in @p map; else zero. */
+  GSHSCENE_Projective projective;
 } GSHSCENE_Item;
 
 /** @brief What resolved a tie.  The values are pinned (they are dumped). */
@@ -670,7 +688,7 @@ GSHSCENE_API GSHSCENE_Result gshscene_list_item(
 /**
  * @brief The items the list would be with every instance replaced by its picture's items.
  *
- * An instance counts 1 plus its picture's expansion; saturating at the largest `size_t`.
+ * An instance counts 1 plus its picture's expansion (a projective item, a mask and a pattern's tile count 1: their pictures are the sink's to draw); saturating at the largest `size_t`.
  */
 GSHSCENE_API size_t gshscene_list_expansion(const GSHSCENE_List * list);
 

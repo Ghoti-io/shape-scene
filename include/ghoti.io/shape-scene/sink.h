@@ -471,7 +471,13 @@ typedef struct GSHSCENE_Target {
  * this flag the planning pass refuses every filtered group, `FILTER`, whatever `filter_native` says.
  */
 #define GSHSCENE_CAP_GROUP_FILTER (UINT32_C(1) << 23)
-#define GSHSCENE_CAP_FLAGS_ALL ((UINT32_C(1) << 24) - 1) ///< Every flag defined.
+/**
+ * A sink draws a projective item (projective.h, PJ1 to PJ9): a picture through a 3 by 3 homography onto a convex polygon, sampled with
+ * the image filters.  It also has ::GSHSCENE_ITEM_PROJECTIVE in its `item_kinds`.  Without the flag the planning pass refuses every
+ * projective item, `PROJECTIVE`, whatever the kinds say.
+ */
+#define GSHSCENE_CAP_PROJECTIVE (UINT32_C(1) << 24)
+#define GSHSCENE_CAP_FLAGS_ALL ((UINT32_C(1) << 25) - 1) ///< Every flag defined.
 /** @} */
 
 /**

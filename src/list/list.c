@@ -280,8 +280,8 @@ static void items_release(GSHSCENE_List * list) {
  * with (MK12, PT11: a mask and a tile count exactly as an instance; a sink that composites them walks them, so they count
  * toward the nesting limit). */
 static size_t item_picture_depth(const GSHSCENE_Item * item) {
-  if (item->kind == GSHSCENE_ITEM_INSTANCE) {
-    return item->resource->u.picture.depth;
+  if (item->kind == GSHSCENE_ITEM_INSTANCE || item->kind == GSHSCENE_ITEM_PROJECTIVE) {
+    return item->resource->u.picture.depth; /* PJ11: a projective item's picture counts as an instance's */
   }
   if ((item->kind == GSHSCENE_ITEM_FILL || item->kind == GSHSCENE_ITEM_STROKE) &&
       item->paint.kind == GSHSCENE_PAINT_PATTERN) {
@@ -963,6 +963,174 @@ GSHSCENE_Result gshscene_list_instance(
   return list_append(list, &item);
 }
 
+
+/* --- the projective item (projective.h, PJ1 to PJ3) -------------------------------- */
+
+#define PJ_WINDOW_LIMIT 16777216 /* 2^24 */
+
+/* PJ1: the window, the filters, the homography and the polygon by the rules of the record call; -0 becomes +0. */
+static GSHSCENE_Result projective_canonical(const int32_t * window, const double * homography, const double * polygon,
+    size_t vertex_count, GSHSCENE_Image_Filter magnify, GSHSCENE_Image_Filter minify, double * h_out, double * poly_out) {
+  if (!window || !homography || !polygon || vertex_count < 3 || vertex_count > GSHSCENE_PROJECTIVE_MAX_VERTICES ||
+      (unsigned)magnify >= (unsigned)GSHSCENE_IMAGE_FILTER_COUNT || (unsigned)minify >= (unsigned)GSHSCENE_IMAGE_FILTER_COUNT) {
+    return GSHSCENE_ERR_INVALID;
+  }
+  for (int i = 0; i < 4; i++) {
+    if (window[i] < -PJ_WINDOW_LIMIT || window[i] > PJ_WINDOW_LIMIT) {
+      return GSHSCENE_ERR_INVALID;
+    }
+  }
+  if (window[0] >= window[2] || window[1] >= window[3] || (int64_t)window[2] - window[0] > PJ_WINDOW_LIMIT ||
+      (int64_t)window[3] - window[1] > PJ_WINDOW_LIMIT) {
+    return GSHSCENE_ERR_INVALID;
+  }
+  for (int i = 0; i < 9; i++) {
+    if (!gshscene_finite(homography[i])) {
+      return GSHSCENE_ERR_INVALID;
+    }
+    h_out[i] = homography[i] == 0.0 ? 0.0 : homography[i];
+  }
+  /* H is invertible: its determinant, by the cofactors of the first row, is finite and not 0. */
+  const double * h = h_out;
+  double det = h[0] * (h[4] * h[8] - h[5] * h[7]) - h[1] * (h[3] * h[8] - h[5] * h[6]) + h[2] * (h[3] * h[7] - h[4] * h[6]);
+  if (!gshscene_finite(det) || det == 0.0) {
+    return GSHSCENE_ERR_INVALID;
+  }
+  const size_t n = vertex_count;
+  for (size_t i = 0; i < n; i++) {
+    const double x = polygon[2 * i], y = polygon[2 * i + 1];
+    if (!gshscene_finite(x) || !gshscene_finite(y) || x < (double)window[0] || x > (double)window[2] || y < (double)window[1] ||
+        y > (double)window[3]) {
+      return GSHSCENE_ERR_INVALID;
+    }
+    const double w = h[6] * x + h[7] * y + h[8]; /* PJ3 */
+    if (!gshscene_finite(w) || !(w > 0.0)) {
+      return GSHSCENE_ERR_INVALID;
+    }
+    poly_out[2 * i] = x == 0.0 ? 0.0 : x;
+    poly_out[2 * i + 1] = y == 0.0 ? 0.0 : y;
+  }
+  /* Convex, simple, of positive area (PJ1): every nonzero turn has one sign, the direction of x and of y each reverses at most
+   * twice around the polygon (which a polygon that winds twice, a pentagram, does not satisfy), and the area is not 0. */
+  int sign = 0;
+  int reversals[2] = {0, 0};
+  int last_dir[2] = {0, 0};
+  int first_dir[2] = {0, 0};
+  double area2 = 0.0;
+  for (size_t i = 0; i < n; i++) {
+    const double * a = poly_out + 2 * i;
+    const double * b = poly_out + 2 * ((i + 1) % n);
+    const double * c = poly_out + 2 * ((i + 2) % n);
+    const double ex = b[0] - a[0], ey = b[1] - a[1], fx = c[0] - b[0], fy = c[1] - b[1];
+    const double cross = ex * fy - ey * fx;
+    if (!gshscene_finite(cross)) {
+      return GSHSCENE_ERR_INVALID;
+    }
+    if (cross != 0.0) {
+      const int s = cross > 0.0 ? 1 : -1;
+      if (sign != 0 && s != sign) {
+        return GSHSCENE_ERR_INVALID;
+      }
+      sign = s;
+    }
+    area2 += a[0] * b[1] - a[1] * b[0];
+    const double d[2] = {ex, ey};
+    for (int k = 0; k < 2; k++) {
+      const int dir = d[k] > 0.0 ? 1 : d[k] < 0.0 ? -1 : 0;
+      if (dir == 0) {
+        continue;
+      }
+      if (last_dir[k] == 0) {
+        first_dir[k] = dir;
+      } else if (dir != last_dir[k]) {
+        reversals[k]++;
+      }
+      last_dir[k] = dir;
+    }
+  }
+  for (int k = 0; k < 2; k++) {
+    if (last_dir[k] != 0 && last_dir[k] != first_dir[k]) {
+      reversals[k]++; /* the wrap from the last edge to the first */
+    }
+    if (reversals[k] > 2) {
+      return GSHSCENE_ERR_INVALID;
+    }
+  }
+  if (sign == 0 || !gshscene_finite(area2) || area2 == 0.0) {
+    return GSHSCENE_ERR_INVALID;
+  }
+  return GSHSCENE_OK;
+}
+
+GSHSCENE_Result gshscene_list_projective(GSHSCENE_List * list, const GSHSCENE_Resource * picture, const int32_t * window,
+    const double * homography, const double * polygon, size_t vertex_count, GSHSCENE_Image_Filter magnify,
+    GSHSCENE_Image_Filter minify, int32_t layer, double depth) {
+  if (!list || list->closed) {
+    return GSHSCENE_ERR_INVALID;
+  }
+  GSHSCENE_Item item;
+  item_init(&item, GSHSCENE_ITEM_PROJECTIVE);
+  GSHSCENE_Result result = check_resource(list, picture, TAKES_PICTURE);
+  double poly[2u * GSHSCENE_PROJECTIVE_MAX_VERTICES];
+  if (result == GSHSCENE_OK) {
+    result = projective_canonical(window, homography, polygon, vertex_count, magnify, minify, item.projective.h, poly);
+  }
+  if (result == GSHSCENE_OK) {
+    result = gshscene_list_canonical_depth(depth, &item.depth);
+  }
+  if (result != GSHSCENE_OK) {
+    return result;
+  }
+  /* The limits an append would meet, before the polygon takes arena it would not give back. */
+  if (list->count >= list->limits.max_list_items || saturating_add(list->expansion, 1) > list->limits.max_expansion) {
+    return GSHSCENE_ERR_LIMIT;
+  }
+  void * memory = NULL;
+  result = arena_alloc(list, vertex_count * 2u * sizeof(double), &memory);
+  if (result != GSHSCENE_OK) {
+    return result;
+  }
+  memcpy(memory, poly, vertex_count * 2u * sizeof(double));
+  for (int i = 0; i < 4; i++) {
+    item.projective.window[i] = window[i];
+  }
+  item.projective.polygon = memory;
+  item.projective.vertex_count = (uint32_t)vertex_count;
+  item.projective.magnify = (uint32_t)magnify;
+  item.projective.minify = (uint32_t)minify;
+  item.resource = picture;
+  item.layer = layer;
+  return list_append(list, &item);
+}
+
+GSHSCENE_Result gshscene_projective_compose(const GSHSCENE_Item * item, const GSHGEOM_Map * instance_maps,
+    size_t instance_count, const GSHGEOM_Map * target_map, double * out) {
+  if (!item || item->kind != GSHSCENE_ITEM_PROJECTIVE || !out || !target_map || (instance_count && !instance_maps)) {
+    return GSHSCENE_ERR_INVALID;
+  }
+  /* The affine maps after H, composed by the family's chain (AD-24), as the 3 by 3 matrix [m t; 0 0 1], then the product with H. */
+  GSHGEOM_Map affine;
+  GSHGEOM_Result g = gshgeom_map_compose_chain(instance_maps, instance_count, target_map, &affine);
+  if (g != GSHGEOM_OK) {
+    return g == GSHGEOM_ERR_LIMIT ? GSHSCENE_ERR_LIMIT : g == GSHGEOM_ERR_UNSUPPORTED ? GSHSCENE_ERR_UNSUPPORTED : GSHSCENE_ERR_INVALID;
+  }
+  if (affine.dim != 2) {
+    return GSHSCENE_ERR_UNSUPPORTED;
+  }
+  const double a[9] = {affine.m[0][0], affine.m[0][1], affine.t[0], affine.m[1][0], affine.m[1][1], affine.t[1], 0.0, 0.0, 1.0};
+  double r[9];
+  for (int i = 0; i < 3; i++) {
+    for (int j = 0; j < 3; j++) {
+      r[3 * i + j] = a[3 * i] * item->projective.h[j] + a[3 * i + 1] * item->projective.h[3 + j] + a[3 * i + 2] * item->projective.h[6 + j];
+      if (!gshscene_finite(r[3 * i + j])) {
+        return GSHSCENE_ERR_LIMIT;
+      }
+    }
+  }
+  memcpy(out, r, sizeof r);
+  return GSHSCENE_OK;
+}
+
 /* --- truncate (fixed.h) ------------------------------------------------------------ */
 
 GSHSCENE_Result gshscene_list_truncate(GSHSCENE_List * list, size_t count) {
@@ -982,7 +1150,7 @@ GSHSCENE_Result gshscene_list_truncate(GSHSCENE_List * list, size_t count) {
   for (size_t i = 0; i < count; i++) {
     const GSHSCENE_Item * item = item_at(list, i);
     note_item(list, item);
-    int instance = item->kind == GSHSCENE_ITEM_INSTANCE;
+    int instance = item->kind == GSHSCENE_ITEM_INSTANCE || item->kind == GSHSCENE_ITEM_PROJECTIVE;
     size_t picture = item_picture_depth(item);
     list->picture_depth = picture > list->picture_depth ? picture : list->picture_depth;
     list->expansion = saturating_add(list->expansion,
@@ -1496,7 +1664,15 @@ GSHSCENE_Result gshscene_list_copy(
   GSHSCENE_List * copy = NULL;
   GSHSCENE_Result result = gshscene_list_create_effective(alloc, &source->limits, source->store, &copy);
   for (size_t i = 0; result == GSHSCENE_OK && i < source->count; i++) {
-    result = list_append(copy, item_at(source, i));
+    const GSHSCENE_Item * item = item_at(source, i);
+    if (item->kind == GSHSCENE_ITEM_PROJECTIVE) {
+      /* The polygon lives in the source's arena, which the copy must outlive: record it afresh into the copy's own. */
+      result = gshscene_list_projective(copy, item->resource, item->projective.window, item->projective.h,
+          item->projective.polygon, item->projective.vertex_count, (GSHSCENE_Image_Filter)item->projective.magnify,
+          (GSHSCENE_Image_Filter)item->projective.minify, item->layer, item->depth);
+    } else {
+      result = list_append(copy, item);
+    }
   }
   for (size_t i = 0; result == GSHSCENE_OK && i < source->tie_count; i++) {
     const GSHSCENE_Tie * t = &source->ties[i];
@@ -1548,6 +1724,25 @@ static int item_equal(const GSHSCENE_Item * a, const GSHSCENE_Item * b) {
   }
   for (int i = 0; i < 4; i++) {
     if (gshgeom_f64_bits(a->placeholder.box[i]) != gshgeom_f64_bits(b->placeholder.box[i])) {
+      return 0;
+    }
+  }
+  if (a->projective.vertex_count != b->projective.vertex_count || a->projective.magnify != b->projective.magnify ||
+      a->projective.minify != b->projective.minify) {
+    return 0;
+  }
+  for (int i = 0; i < 4; i++) {
+    if (a->projective.window[i] != b->projective.window[i]) {
+      return 0;
+    }
+  }
+  for (int i = 0; i < 9; i++) {
+    if (gshgeom_f64_bits(a->projective.h[i]) != gshgeom_f64_bits(b->projective.h[i])) {
+      return 0;
+    }
+  }
+  for (uint32_t i = 0; i < 2u * a->projective.vertex_count; i++) {
+    if (gshgeom_f64_bits(a->projective.polygon[i]) != gshgeom_f64_bits(b->projective.polygon[i])) {
       return 0;
     }
   }
@@ -1676,6 +1871,23 @@ uint64_t gshscene_list_hash(const GSHSCENE_List * list) {
         gshgeom_hash_i32(&h, item->layer);
         gshgeom_hash_f64(&h, item->depth);
         break;
+      case GSHSCENE_ITEM_PROJECTIVE: /* PJ10 */
+        gshgeom_hash_u64(&h, gshscene_resource_hash(item->resource));
+        for (int k = 0; k < 4; k++) {
+          gshgeom_hash_i32(&h, item->projective.window[k]);
+        }
+        for (int k = 0; k < 9; k++) {
+          gshgeom_hash_f64(&h, item->projective.h[k]);
+        }
+        gshgeom_hash_u32(&h, item->projective.vertex_count);
+        for (uint32_t k = 0; k < 2u * item->projective.vertex_count; k++) {
+          gshgeom_hash_f64(&h, item->projective.polygon[k]);
+        }
+        gshgeom_hash_u8(&h, (uint8_t)item->projective.magnify);
+        gshgeom_hash_u8(&h, (uint8_t)item->projective.minify);
+        gshgeom_hash_i32(&h, item->layer);
+        gshgeom_hash_f64(&h, item->depth);
+        break;
       default:
         break;
     }
@@ -1793,6 +2005,27 @@ GSHSCENE_Result gshscene_list_dump(const GSHSCENE_List * list, FILE * out) {
           written = dump_layer_depth(out, item);
         }
         break;
+      case GSHSCENE_ITEM_PROJECTIVE: { /* PJ10 */
+        GSHGEOM_Hash hh;
+        GSHGEOM_Hash pp;
+        gshgeom_hash_init(&hh);
+        gshgeom_hash_init(&pp);
+        for (int k = 0; k < 9; k++) {
+          gshgeom_hash_f64(&hh, item->projective.h[k]);
+        }
+        for (uint32_t k = 0; k < 2u * item->projective.vertex_count; k++) {
+          gshgeom_hash_f64(&pp, item->projective.polygon[k]);
+        }
+        written = fprintf(out, "J res=%s:%016llx window=%d %d %d %d h=%016llx poly=%u:%016llx filter=%u,%u",
+            gshscene_resource_kind_string(gshscene_resource_kind(item->resource)), HEX(gshscene_resource_hash(item->resource)),
+            (int)item->projective.window[0], (int)item->projective.window[1], (int)item->projective.window[2],
+            (int)item->projective.window[3], HEX(gshgeom_hash_value(&hh)), (unsigned)item->projective.vertex_count,
+            HEX(gshgeom_hash_value(&pp)), (unsigned)item->projective.magnify, (unsigned)item->projective.minify);
+        if (written >= 0) {
+          written = dump_layer_depth(out, item);
+        }
+        break;
+      }
       case GSHSCENE_ITEM_CLIP_PUSH:
         written = fputc('C', out) == EOF ? -1 : dump_resource_and_map(out, item);
         if (written >= 0) {

@@ -48,6 +48,7 @@
 #include <ghoti.io/shape-scene/pattern.h>
 #include <ghoti.io/shape-scene/pick.h>
 #include <ghoti.io/shape-scene/primitive.h>
+#include <ghoti.io/shape-scene/projective.h>
 #include <ghoti.io/shape-scene/report.h>
 #include <ghoti.io/shape-scene/resource.h>
 #include <ghoti.io/shape-scene/scene.h>

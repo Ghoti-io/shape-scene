@@ -99,10 +99,10 @@ static inline void gshscene_skip_begin(GSHSCENE_Skip * skip, const GSHSCENE_Item
   int tiled = (item->kind == GSHSCENE_ITEM_FILL || item->kind == GSHSCENE_ITEM_STROKE) &&
       item->paint.kind == GSHSCENE_PAINT_PATTERN;
   if (item->kind == GSHSCENE_ITEM_CLIP_PUSH || item->kind == GSHSCENE_ITEM_GROUP_PUSH ||
-      item->kind == GSHSCENE_ITEM_INSTANCE || tiled) {
+      item->kind == GSHSCENE_ITEM_INSTANCE || item->kind == GSHSCENE_ITEM_PROJECTIVE || tiled) {
     skip->level = count;
     skip->depth = 0;
-    skip->instance = item->kind == GSHSCENE_ITEM_INSTANCE || tiled;
+    skip->instance = item->kind == GSHSCENE_ITEM_INSTANCE || item->kind == GSHSCENE_ITEM_PROJECTIVE || tiled;
   }
 }
 

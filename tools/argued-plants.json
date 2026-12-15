@@ -12,5 +12,11 @@
  "st-hash-linetype": "equivalent: the style match also compares the linetype handle, so a style that differs only by linetype is still a distinct resource when the hash agrees; only the hash bucket changes",
  "st-match-linetype": "equivalent: the style hash includes the linetype handle, so styles that differ only by linetype never reach the match (witness: StylesDifferByLinetypeEvenWhenTheirDashesAgree in test_linetype)",
  "st-linetype-kind": "not caught, argued: the check guards reading another kind's resource through the linetype union; a path resource named as a linetype is refused by the later checks in the witness (AReadOfAnythingButALinetype... test), but what the plant lets through reads a union member of the wrong kind, which no test can pin without undefined behavior",
- "st-release-linetype": "equivalent for every observable: the style does not own a reference count that any API exposes, the store frees all resources at its end, and a leak check (ASan, Valgrind in the gates) is what sees it"
+ "st-release-linetype": "equivalent for every observable: the style does not own a reference count that any API exposes, the store frees all resources at its end, and a leak check (ASan, Valgrind in the gates) is what sees it",
+ "pj1-limit-items": "equivalent: the record call's early tests of the item count and of the expansion only keep the polygon out of the arena; the append makes the same tests and returns the same LIMIT, and no accessor reports the arena a refused record would have used (witness for the result and the count: CountsOneForTheExpansionAndTheNestingOfAnInstance)",
+ "pj1-h-finite": "equivalent: a homography with a NaN or infinite entry has a determinant that is not finite (every entry enters it multiplied by a cofactor, and inf times zero is NaN), which the next test refuses (witness: the NaN case of AcceptsEveryShapeOfConvexPolygonAndRefusesTheRest)",
+ "pj1-vertex-finite": "equivalent: a NaN y fails neither comparison against the window but makes W not finite (the term h7*y is NaN even when h7 is 0), which the W test refuses; an infinite y fails the window comparison",
+ "pj1-window-empty-x": "equivalent: a window empty or inverted in x holds only vertices of one x, so the polygon has no area and the area test refuses it; the window test only names the fault sooner",
+ "pj1-window-empty-y": "equivalent: as pj1-window-empty-x, for y",
+ "pj1-limit-expansion": "equivalent: as pj1-limit-items, for the expansion limit; the append repeats it with the same result"
 }

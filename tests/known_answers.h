@@ -41,6 +41,7 @@ static const std::uint64_t kStrokeDeviceHash = UINT64_C(0xf6f6bf8e08c31778);
 static const std::uint64_t kStrokeClipHash = UINT64_C(0x299f54062a3730a0);
 static const std::uint64_t kStrokeArcsHash = UINT64_C(0xff4af46904e1496e);
 static const std::uint64_t kPlaceholderListHash = UINT64_C(0x1d4113b91157560c);
+static const std::uint64_t kProjectiveListHash = UINT64_C(0x0574d48b91104399);
 static const std::uint64_t kPlaceholderSceneHash = UINT64_C(0xfae2b51d8bfbdf9d);
 static const std::uint64_t kPlaceholderSceneListHash = UINT64_C(0x7191fb8aa24c04ef);
 static const std::uint64_t kStrokeListHash = UINT64_C(0x5c6ec034e883068b);
@@ -462,6 +463,13 @@ P source=1 code=3 approx=1 box=0000000000000000 0000000000000000 400000000000000
 F res=path:b0a83b16e6cec382 map=1f5787abb2e02a06 rule=0 paint=2 0000000000000000 0000000000000000 0000000000000000 3ff0000000000000 space=0:0:0000000000000000 entry=0 resource=0000000000000000 layer=2 depth=3ff8000000000000
 P source=1 code=2 approx=0 box=- map=ff01deda28fd860d layer=-1 depth=c004000000000000
 P source=65535 code=65535 approx=1 box=0000000000000000 0000000000000000 0000000000000000 0000000000000000 map=1f5787abb2e02a06 layer=0 depth=0000000000000000
+)DUMP";
+static const char * const kProjectiveListDump =
+R"DUMP(gshscene.list 1 items=4 ties=0 fg=0000000000000000 0000000000000000 0000000000000000 3ff0000000000000 0:0:0000000000000000 palette=0000000000000000 hash=0574d48b91104399
+F res=path:b0a83b16e6cec382 map=1f5787abb2e02a06 rule=0 paint=0 3fd0000000000000 3fe0000000000000 3fe8000000000000 3ff0000000000000 space=0:0:0000000000000000 entry=0 resource=0000000000000000 layer=0 depth=0000000000000000
+J res=picture:5949280bf106409b window=0 0 16 8 h=70bfd9f74ff2ec80 poly=3:312dda94e54c6835 filter=1,3 layer=0 depth=0000000000000000
+J res=picture:5949280bf106409b window=-4 -2 12 6 h=c1ff3828e7027658 poly=4:4d1fad1d6191c9a5 filter=2,0 layer=2 depth=3ff8000000000000
+J res=picture:5949280bf106409b window=3 5 11 9 h=d1390ef4729fe399 poly=4:ac607e41bc4eeccb filter=0,1 layer=-1 depth=c004000000000000
 )DUMP";
 static const char * const kPlaceholderSceneDump =
 R"DUMP(gshscene.version 1 nodes=5 root=1 fg=0000000000000000 0000000000000000 0000000000000000 3ff0000000000000 0:0:0000000000000000 palette=0000000000000000 hash=fae2b51d8bfbdf9d

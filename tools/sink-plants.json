@@ -4797,7 +4797,7 @@
 "sk-505-ne",
 "srcl",
 "src/sink/sink.c",
-"512:!=",
+"529:!=",
 "==",
 [
 "testDump_sink",
@@ -4965,7 +4965,7 @@
 "rp-129-str",
 "srcl",
 "src/sink/report.c",
-"129:i",
+"131:i",
 "Z",
 [
 "testDump_sink",
@@ -4986,7 +4986,7 @@
 "rp-131-str",
 "srcl",
 "src/sink/report.c",
-"131:n \"imag",
+"133:n \"imag",
 "n \"Zmag",
 [
 "testDump_sink",
@@ -5007,7 +5007,7 @@
 "rp-133-str",
 "srcl",
 "src/sink/report.c",
-"133:n \"imag",
+"135:n \"imag",
 "n \"Zmag",
 [
 "testDump_sink",
@@ -5028,7 +5028,7 @@
 "rp-146-str",
 "srcl",
 "src/sink/report.c",
-"146:c",
+"148:c",
 "Z",
 [
 "testDump_sink",
@@ -5049,7 +5049,7 @@
 "rp-150-str",
 "srcl",
 "src/sink/report.c",
-"152:c",
+"154:c",
 "Z",
 [
 "testDump_sink",
@@ -5410,7 +5410,7 @@
 "rp-135-str",
 "srcl",
 "src/sink/report.c",
-"135:m",
+"137:m",
 "Z",
 [
 "testDump_sink",
@@ -5564,7 +5564,7 @@
 "sk-111-eq",
 "srcl",
 "src/sink/sink.c",
-"111:==",
+"115:==",
 "!=",
 [
 "testDump_sink",
@@ -5894,7 +5894,7 @@
 "sk-151-or",
 "srcl",
 "src/sink/sink.c",
-"151:||",
+"155:||",
 "&&",
 [
 "testDump_sink",
@@ -6466,7 +6466,7 @@
 "sk-205-eq",
 "srcl",
 "src/sink/sink.c",
-"205:em->kind == GSHSCENE",
+"215:em->kind == GSHSCENE",
 "em->kind != GSHSCENE",
 [
 "testDump_sink",
@@ -7390,7 +7390,7 @@
 "sk-274-del",
 "srcl",
 "src/sink/sink.c",
-"274:d.entry_class = GSHSCENE_ENTRY_REFUSED;",
+"284:d.entry_class = GSHSCENE_ENTRY_REFUSED;",
 ";",
 [
 "testDump_sink",
@@ -8688,7 +8688,7 @@
 "sk-367-and",
 "srcl",
 "src/sink/sink.c",
-"367:&&",
+"377:&&",
 "||",
 [
 "testDump_sink",
@@ -10646,7 +10646,7 @@
 "sk-520-ne",
 "srcl",
 "src/sink/sink.c",
-"527:!=",
+"544:!=",
 "==",
 [
 "testDump_sink",
@@ -12736,7 +12736,7 @@
 "sk-791-lt",
 "srcl",
 "src/sink/sink.c",
-"798:<",
+"815:<",
 "<=",
 [
 "testDump_sink",
@@ -15970,7 +15970,7 @@
 "sk-1112-ne",
 "srcl",
 "src/sink/sink.c",
-"1119:!=",
+"1149:!=",
 "==",
 [
 "testDump_sink",
@@ -16080,7 +16080,7 @@
 "sk-1115-eq",
 "srcl",
 "src/sink/sink.c",
-"1122:==",
+"1152:==",
 "!=",
 [
 "testDump_sink",
@@ -17268,7 +17268,7 @@
 "sk-1206-ne",
 "srcl",
 "src/sink/sink.c",
-"1213:!=",
+"1258:!=",
 "==",
 [
 "testDump_sink",
@@ -18148,7 +18148,7 @@
 "rp-137-str",
 "srcl",
 "src/sink/report.c",
-"137:p",
+"139:p",
 "Z",
 [
 "testDump_sink",
@@ -18170,7 +18170,7 @@
 "rp-139-str",
 "srcl",
 "src/sink/report.c",
-"139:p",
+"141:p",
 "Z",
 [
 "testDump_sink",
@@ -18192,7 +18192,7 @@
 "rp-141-str",
 "srcl",
 "src/sink/report.c",
-"141:n \"patt",
+"143:n \"patt",
 "n \"Zatt",
 [
 "testDump_sink",
@@ -18214,7 +18214,7 @@
 "rp-143-str",
 "srcl",
 "src/sink/report.c",
-"143:n \"hatc",
+"145:n \"hatc",
 "n \"Zatc",
 [
 "testDump_sink",
@@ -18236,7 +18236,7 @@
 "rp-145-str",
 "srcl",
 "src/sink/report.c",
-"145:n \"hatc",
+"147:n \"hatc",
 "n \"Zatc",
 [
 "testDump_sink",
@@ -18258,7 +18258,7 @@
 "rp-147-str",
 "srcl",
 "src/sink/report.c",
-"147:c",
+"149:c",
 "Z",
 [
 "testDump_sink",
@@ -18280,7 +18280,7 @@
 "rp-149-str",
 "srcl",
 "src/sink/report.c",
-"149:n \"unio",
+"151:n \"unio",
 "n \"Znio",
 [
 "testDump_sink",
@@ -18368,7 +18368,7 @@
 "rp-160-str",
 "srcl",
 "src/sink/report.c",
-"162:c",
+"164:c",
 "Z",
 [
 "testDump_sink",
@@ -18412,7 +18412,7 @@
 "rp-164-str",
 "srcl",
 "src/sink/report.c",
-"166:c",
+"168:c",
 "Z",
 [
 "testDump_sink",
@@ -19798,7 +19798,7 @@
 "rp-320-ne",
 "srcl",
 "src/sink/report.c",
-"322:!=",
+"324:!=",
 "==",
 [
 "testDump_sink",
@@ -20128,7 +20128,7 @@
 "rp-346-ne",
 "srcl",
 "src/sink/report.c",
-"348:!=",
+"350:!=",
 "==",
 [
 "testDump_sink",
@@ -21712,7 +21712,7 @@
 "rp-446-hwu64",
 "srcl",
 "src/sink/report.c",
-"448:gshgeom_hash_u64(",
+"450:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testDump_sink",
@@ -21822,7 +21822,7 @@
 "rp-458-lt",
 "srcl",
 "src/sink/report.c",
-"460:<",
+"462:<",
 "<=",
 [
 "testDump_sink",
@@ -22108,7 +22108,7 @@
 "rp-482-str",
 "srcl",
 "src/sink/report.c",
-"484:E",
+"486:E",
 "Z",
 [
 "testDump_sink",
@@ -23494,7 +23494,7 @@
 "ds-307-eq",
 "srcl",
 "src/sink/dump_sink.c",
-"307:(item->kind == GSHSCENE_IT",
+"309:(item->kind == GSHSCENE_IT",
 "(item->kind != GSHSCENE_IT",
 [
 "testDump_sink",
@@ -23582,7 +23582,7 @@
 "ds-310-eq",
 "srcl",
 "src/sink/dump_sink.c",
-"310:(item->kind == GSHSCENE_IT",
+"312:(item->kind == GSHSCENE_IT",
 "(item->kind != GSHSCENE_IT",
 [
 "testDump_sink",
@@ -23626,7 +23626,7 @@
 "ds-310-and",
 "srcl",
 "src/sink/dump_sink.c",
-"310:&&",
+"312:&&",
 "||",
 [
 "testDump_sink",
@@ -23670,7 +23670,7 @@
 "ds-313-eq",
 "srcl",
 "src/sink/dump_sink.c",
-"313:>kind == GSHSC",
+"315:>kind == GSHSC",
 ">kind != GSHSC",
 [
 "testDump_sink",
@@ -23692,7 +23692,7 @@
 "ds-313-and",
 "srcl",
 "src/sink/dump_sink.c",
-"313:&&",
+"315:&&",
 "||",
 [
 "testDump_sink",
@@ -24616,7 +24616,7 @@
 "ds-496-lt",
 "srcl",
 "src/sink/dump_sink.c",
-"496:<",
+"498:<",
 "<=",
 [
 "testDump_sink",
@@ -26596,7 +26596,7 @@
 "ds-786-ne",
 "srcl",
 "src/sink/dump_sink.c",
-"786:!=",
+"788:!=",
 "==",
 [
 "testDump_sink",
@@ -27674,7 +27674,7 @@
 "ds-873-or",
 "srcl",
 "src/sink/dump_sink.c",
-"873:||",
+"875:||",
 "&&",
 [
 "testDump_sink",
@@ -28290,7 +28290,7 @@
 "ds-935-eq",
 "srcl",
 "src/sink/dump_sink.c",
-"935:==",
+"937:==",
 "!=",
 [
 "testDump_sink",
@@ -29016,7 +29016,7 @@
 "ds-989-ne",
 "srcl",
 "src/sink/dump_sink.c",
-"989:!=",
+"991:!=",
 "==",
 [
 "testDump_sink",
@@ -30556,7 +30556,7 @@
 "ds-1098-del",
 "srcl",
 "src/sink/dump_sink.c",
-"1098:emit_text(run, run->line, failed);",
+"1100:emit_text(run, run->line, failed);",
 ";",
 [
 "testDump_sink",
@@ -31832,7 +31832,7 @@
 "ds-1213-str",
 "srcl",
 "src/sink/dump_sink.c",
-"1213:H",
+"1215:H",
 "Z",
 [
 "testDump_sink",
@@ -32140,7 +32140,7 @@
 "ds-1226-lt",
 "srcl",
 "src/sink/dump_sink.c",
-"1226:<",
+"1228:<",
 "<=",
 [
 "testDump_sink",
@@ -35704,7 +35704,7 @@
 "ds-1391-neg",
 "srcl",
 "src/sink/dump_sink.c",
-"1391:(is_run)",
+"1393:(is_run)",
 "(!(is_run))",
 [
 "testDump_sink",
@@ -41578,7 +41578,7 @@
 "ds-1868-ne",
 "srcl",
 "src/sink/dump_sink.c",
-"1878:!=",
+"1945:!=",
 "==",
 [
 "testDump_sink",

@@ -1668,7 +1668,7 @@ TEST(DumpSink, JobsInFlightAreBounded) {
 TEST(DumpSink, TheConfigurationIsValidated) {
   GSHSCENE_Sink * sink = nullptr;
   std::vector<std::function<void(GSHSCENE_Dump_Sink_Config &)>> bad = {
-      [](GSHSCENE_Dump_Sink_Config & c) { c.raster_caps.flags |= 1u << 24; },
+      [](GSHSCENE_Dump_Sink_Config & c) { c.raster_caps.flags |= 1u << 25; },
       [](GSHSCENE_Dump_Sink_Config & c) { c.stream_caps.cancel_unit = 0; },
       [](GSHSCENE_Dump_Sink_Config & c) { c.stream_caps.cancel_unit = GSHSCENE_CANCEL_UNIT_COUNT; },
       [](GSHSCENE_Dump_Sink_Config & c) { c.raster_caps.work_measure = nullptr; },
@@ -1716,7 +1716,7 @@ TEST(DumpSink, TheConfigurationIsValidated) {
     EXPECT_EQ(b, 0);
   }
   for (const GSHSCENE_Sink_Caps * caps : {&d.raster_caps, &d.stream_caps}) {
-    EXPECT_EQ(caps->item_kinds, 0x1feu) << "every kind, the stroke (S20) and the placeholder (PH1) included";
+    EXPECT_EQ(caps->item_kinds, 0x3feu) << "every kind, the stroke (S20), the placeholder (PH1) and the projective (PJ1) included";
     EXPECT_EQ(caps->stroke_native, (uint32_t)GSHSCENE_STROKE_NATIVE_ALL) << "every stroke feature, as a stroke";
     EXPECT_EQ(caps->composites, 0x0fffffffu) << "every operator and blend mode: it records the number (B13)";
     EXPECT_EQ(caps->cancel_unit, (uint32_t)GSHSCENE_CANCEL_BETWEEN_UNITS);
@@ -1736,7 +1736,7 @@ TEST(DumpSink, TheConfigurationIsValidated) {
       GSHSCENE_CAP_CLIP_AA | GSHSCENE_CAP_BLEND_SPACES | GSHSCENE_CAP_GRADIENT_SPACES | GSHSCENE_CAP_PREPARE |
       GSHSCENE_CAP_STROKE_RUNS | GSHSCENE_CAP_IMAGE_FILTER_SPACES | GSHSCENE_CAP_GROUP_SOFT_MASK | GSHSCENE_CAP_PATTERN |
       GSHSCENE_CAP_CLIP_UNION | GSHSCENE_CAP_CLIP_UNION_GENERAL | GSHSCENE_CAP_CLIP_UNION_INNER | GSHSCENE_CAP_HATCH | GSHSCENE_CAP_ANTIALIAS_NONE | GSHSCENE_CAP_ANTIALIAS_NONE_TOP_LEFT | GSHSCENE_CAP_PATTERN_OVERFLOW |
-      GSHSCENE_CAP_GROUP_FILTER;
+      GSHSCENE_CAP_GROUP_FILTER | GSHSCENE_CAP_PROJECTIVE;
   EXPECT_EQ(d.raster_caps.flags, common | GSHSCENE_CAP_READBACK);
   EXPECT_EQ(d.stream_caps.flags, common);
   // Not a test sink, not a test sink's job.
@@ -1848,6 +1848,55 @@ TEST(DumpSink, ARefusedBlockIsSkippedWhole) {
   }
   EXPECT_EQ(summary(report.report).units_total, 11u);
   EXPECT_EQ(summary(report.report).units_done, 11u);
+}
+
+// SS-1, PJ9: a projective item's picture is planned with its own placements (the texel grid), so a refusal inside it is reported at the
+// chain [item, unit]; a sink without the flag refuses the item alone, and its picture's units are skipped.
+TEST(DumpSink, AProjectiveItemsPictureIsPlannedAndARefusalInsideItIsReportedAtItsChain) {
+  Scene s;
+  GSHSCENE_Paint red = solid(1, 0, 0);
+  GSHSCENE_List * pl = s.open();
+  const double box[4] = {0.0, 0.0, 4.0, 4.0};
+  ASSERT_EQ(gshscene_list_placeholder(pl, GSHSCENE_PLACEHOLDER_SOURCE_COLR, GSHSCENE_PLACEHOLDER_COLR_UNBOUNDED, 0, box, nullptr, 0, 0.0),
+      GSHSCENE_OK);
+  ASSERT_EQ(gshscene_list_fill(pl, s.sq(0, 0, 3), nullptr, GSHGEOM_FILL_NONZERO, &red, 0, 0.0), GSHSCENE_OK);
+  ASSERT_EQ(gshscene_list_close(pl), GSHSCENE_OK);
+  const GSHSCENE_Resource * picture = nullptr;
+  ASSERT_EQ(gshscene_store_intern_picture(s.store, pl, &picture), GSHSCENE_OK);
+  s.held.push_back(picture);
+  const int32_t window[4] = {0, 0, 8, 8};
+  const double h[9] = {1, 0, 4, 0, 1, 4, 0.01, 0, 1};
+  const double poly[8] = {0, 0, 8, 0, 8, 8, 0, 8};
+  GSHSCENE_List * l = s.open();
+  ASSERT_EQ(gshscene_list_projective(l, picture, window, h, poly, 4, GSHSCENE_IMAGE_FILTER_LINEAR, GSHSCENE_IMAGE_FILTER_AREA, 0, 0.0),
+      GSHSCENE_OK);
+  ASSERT_EQ(gshscene_list_fill(l, s.sq(5, 5, 3), nullptr, GSHGEOM_FILL_NONZERO, &red, 0, 0.0), GSHSCENE_OK);
+  ASSERT_EQ(gshscene_list_close(l), GSHSCENE_OK);
+  for (int claims = 0; claims < 2; claims++) {
+    GSHSCENE_Dump_Sink_Config c = config_default();
+    if (!claims) {
+      c.stream_caps.flags &= ~GSHSCENE_CAP_PROJECTIVE;
+    }
+    SinkRef sink(make_with(c, nullptr, nullptr));
+    auto stream = make_stream();
+    ReportRef report;
+    ASSERT_EQ(render_job(sink.sink, request_for(l, *stream, report.report)).result, GSHSCENE_OK);
+    auto e = entries(report.report);
+    ASSERT_EQ(e.size(), 1u) << claims;
+    if (claims) {
+      EXPECT_EQ(e[0].reason, GSHSCENE_REASON_PLACEHOLDER);
+      ASSERT_EQ(e[0].chain_count, 2u);
+      EXPECT_EQ(e[0].chain[0], 0u);
+      EXPECT_EQ(e[0].chain[1], 0u);
+      EXPECT_NE(stream->bytes.find("U 0 J res=picture:"), std::string::npos) << stream->bytes;
+    } else {
+      EXPECT_EQ(e[0].reason, GSHSCENE_REASON_PROJECTIVE);
+      ASSERT_EQ(e[0].chain_count, 1u);
+      EXPECT_EQ(e[0].chain[0], 0u);
+      EXPECT_NE(stream->bytes.find("U 0 X class=1 reason=51"), std::string::npos) << stream->bytes;
+    }
+    EXPECT_NE(stream->bytes.find("U 1 F res=path:"), std::string::npos) << "the fill after it is drawn: " << stream->bytes;
+  }
 }
 
 // S4: the target's blend space: an undescribed raster is sRGB; a described one is its description; a stream's is sRGB.

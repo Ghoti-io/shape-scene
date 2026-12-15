@@ -189,6 +189,20 @@ map the ops' item map in front of `design_to_model`, so a design point under the
 puts it); and a **group in a stated blend space** (`gshscene_list_group_push_space_fixed`: a primaries and a linear or
 sRGB transfer, which the plain push leaves to the enclosing group). `tests/unit/test_plane.cpp` holds each rule.
 
+## Projective instances (normative)
+
+`GSHSCENE_ITEM_PROJECTIVE` (9) draws a picture through a 3 by 3 homography onto a convex polygon, for CSS `perspective` and
+`preserve-3d`; every other map stays affine. The rules are numbered PJ1 to PJ12 in `projective.h`, which is their text.
+In short: the item holds a picture, an integer window (the texel grid the picture is drawn on, one unit per texel, edge mode
+pad), `H` (row-major, invertible, `W > 0` at every polygon vertex), the polygon in picture space (3 to 64 vertices, convex,
+inside the window, either winding) and the filters for magnification and minification. A pixel's coverage is the area of the
+polygon's image in it; its colour is the picture sampled at the preimage of the pixel centre (nearest, linear, cubic) or the
+exact mean over the preimage of the pixel (area). `gshscene_projective_compose` gives the composed `P = T I_1 .. I_k H`. A
+sink without `GSHSCENE_CAP_PROJECTIVE` refuses the item (`PROJECTIVE`); a missing filter approximates it (`IMAGE_FILTER`);
+the planning pass enters the picture with the texel-grid placement. The item counts 1 toward the expansion, as a masked group
+does, and its picture counts toward the nesting as an instance's does. Not built: a retained-scene node, a `fixed.h` variant,
+a group drawn through a homography, depth sorting, plane splitting and `W = 0` clipping (the caller's).
+
 ## Placeholders (normative; color-paint story P5)
 
 A front end that lowers a construct it cannot express to a list must not leave a gap that only its own return value

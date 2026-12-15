@@ -540,7 +540,7 @@ STYLE_ARCS_HASH = style_hash(STYLE_ARCS)
 
 
 # --- lists (list.h) ---------------------------------------------------------------
-FILL, CLIP_PUSH, CLIP_POP, GROUP_PUSH, GROUP_POP, INSTANCE, STROKE, PLACEHOLDER = 1, 2, 3, 4, 5, 6, 7, 8
+FILL, CLIP_PUSH, CLIP_POP, GROUP_PUSH, GROUP_POP, INSTANCE, STROKE, PLACEHOLDER, PROJECTIVE = 1, 2, 3, 4, 5, 6, 7, 8, 9
 ORDER_FLAT, ORDER_DEPTH, ORDER_OVERLAY = 0, 1, 2
 COMPOSITE = {"src-over": 0, "clear": 1, "src": 2, "dest": 3, "dest-over": 4, "src-in": 5, "dest-in": 6,
              "src-out": 7, "dest-out": 8, "src-atop": 9, "dest-atop": 10, "xor": 11, "plus": 12,
@@ -598,6 +598,17 @@ def placeholder(source, code, approx, box, mhash, layer=0, depth=0.0):
     return dict(k=PLACEHOLDER, source=source, code=code, approx=approx, box=box, mhash=mhash, layer=layer, depth=depth)
 
 
+def projective(rhash, window, h, poly, magnify, minify, layer=0, depth=0.0):
+    """A projective item (PJ1): the picture, the integer window, the nine of H, the polygon's vertices, the two filters."""
+    return dict(k=PROJECTIVE, rkind=KIND_PICTURE, rhash=rhash, window=window, h=h, poly=poly, mag=magnify, mino=minify,
+                layer=layer, depth=depth)
+
+
+def projective_hashes(it):
+    """PJ10: the two hashes the dump line prints, FNV-1a over the little-endian doubles of H and of the vertices."""
+    return (fnv(b"".join(f64(v + 0.0) for v in it["h"])), fnv(b"".join(f64(v + 0.0) for xy in it["poly"] for v in xy)))
+
+
 def placeholder_bytes(p):
     """PH1: u16 source, u16 code, u8 approximated, u8 1 if there is a box, then its four f64 (a list's and a version's)."""
     out = u16(p["source"]) + u16(p["code"]) + u8(p["approx"]) + u8(0 if p["box"] is None else 1)
@@ -646,6 +657,11 @@ def item_bytes(it):
         out += f64(it["depth"])
     elif k == PLACEHOLDER:
         out += placeholder_bytes(it) + u64(it["mhash"]) + i32(it["layer"]) + f64(it["depth"])
+    elif k == PROJECTIVE:
+        # PJ10: the picture's hash, the window, H, the vertex count and the vertices, the filters, the layer, the depth.
+        out += u64(it["rhash"]) + b"".join(i32(v) for v in it["window"]) + b"".join(f64(v + 0.0) for v in it["h"])
+        out += u32(len(it["poly"])) + b"".join(f64(v + 0.0) for xy in it["poly"] for v in xy)
+        out += u8(it["mag"]) + u8(it["mino"]) + i32(it["layer"]) + f64(it["depth"])
     return out
 
 
@@ -684,6 +700,11 @@ def item_line(it):
             " ".join("%016x" % bits(c) for c in it["rgba"]), space_text(it["space"]), it["entry"], it["grad"], ld) + aa_text(it)
     if k == PLACEHOLDER:
         return "P %s map=%016x %s" % (placeholder_text(it), it["mhash"], ld)
+    if k == PROJECTIVE:
+        hh, ph = projective_hashes(it)
+        return "J res=%s:%016x window=%d %d %d %d h=%016x poly=%d:%016x filter=%d,%d %s" % (
+            KIND_NAME[it["rkind"]], it["rhash"], it["window"][0], it["window"][1], it["window"][2], it["window"][3], hh,
+            len(it["poly"]), ph, it["mag"], it["mino"], ld)
     return "I res=%s:%016x map=%016x %s" % (KIND_NAME[it["rkind"]], it["rhash"], it["mhash"], ld)
 
 
@@ -1128,6 +1149,18 @@ PLACEHOLDER_LIST_ITEMS = [
     placeholder(65535, 65535, 1, (0.0, 0.0, 0.0, 0.0), IDENTITY),
 ]
 PLACEHOLDER_LIST_HASH = list_hash(PLACEHOLDER_LIST_ITEMS)
+# Projective items (PJ1, PJ10): a list holding a fill, a triangle through a perspective homography with the default filters,
+# a rectangle whose homography and polygon hold a negative zero (stored as +0) with a layer and a depth, and a quadrilateral
+# in the opposite winding whose window is not at the origin.
+PROJECTIVE_LIST_ITEMS = [
+    fill(KIND_PATH, SQ_RES, IDENTITY, 0, (0.25, 0.5, 0.75, 1.0)),
+    projective(PICTURE_RES, (0, 0, 16, 8), [1.0, 0.0, 2.0, 0.0, 1.0, 3.0, 0.0, 0.0, 1.0], [(0.0, 0.0), (16.0, 0.0), (8.0, 8.0)], 1, 3),
+    projective(PICTURE_RES, (-4, -2, 12, 6), [0.5, -0.0, 0.25, 0.0, 0.5, -0.0, 0.0, 0.015625, 1.0],
+               [(-4.0, -2.0), (12.0, -2.0), (12.0, 6.0), (-4.0, 6.0)], 2, 0, layer=2, depth=1.5),
+    projective(PICTURE_RES, (3, 5, 11, 9), [1.25, 0.5, 0.0, 0.125, 0.75, 4.0, 0.001953125, 0.0, 1.0],
+               [(3.0, 5.0), (3.0, 9.0), (11.0, 9.0), (10.0, 6.0)], 0, 1, layer=-1, depth=-2.5),
+]
+PROJECTIVE_LIST_HASH = list_hash(PROJECTIVE_LIST_ITEMS)
 PLACEHOLDER_SCENE_NODES = [
     group_node(1, 0, [2, 4, 5]),
     group_node(2, 1, [3], map=TRANSLATE),
@@ -1429,7 +1462,7 @@ def render():
                     ("kPdfGroupListHash", PDF_LIST_HASH), ("kPdfGroupSceneHash", PDF_SCENE_HASH),
                     ("kStrokeDefaultHash", STYLE_DEFAULT_HASH), ("kStrokeDeviceHash", STYLE_DEVICE_HASH),
                     ("kStrokeClipHash", STYLE_CLIP_HASH), ("kStrokeArcsHash", STYLE_ARCS_HASH),
-                    ("kPlaceholderListHash", PLACEHOLDER_LIST_HASH), ("kPlaceholderSceneHash", PLACEHOLDER_SCENE_HASH),
+                    ("kPlaceholderListHash", PLACEHOLDER_LIST_HASH), ("kProjectiveListHash", PROJECTIVE_LIST_HASH), ("kPlaceholderSceneHash", PLACEHOLDER_SCENE_HASH),
                     ("kPlaceholderSceneListHash", PLACEHOLDER_SCENE_LIST_HASH),
                     ("kStrokeListHash", STROKE_LIST_HASH), ("kStrokeSceneHash", STROKE_SCENE_HASH),
                     ("kStrokeSceneListHash", STROKE_SCENE_LIST_HASH), ("kAntialiasListHash", AA_LIST_HASH),
@@ -1480,6 +1513,7 @@ def render():
     o.append(cxx_string("kAntialiasListDump", list_dump(AA_LIST_ITEMS)))
     o.append(cxx_string("kAntialiasSceneDump", version_dump(AA_SCENE_NODES)))
     o.append(cxx_string("kPlaceholderListDump", list_dump(PLACEHOLDER_LIST_ITEMS)))
+    o.append(cxx_string("kProjectiveListDump", list_dump(PROJECTIVE_LIST_ITEMS)))
     o.append(cxx_string("kPlaceholderSceneDump", version_dump(PLACEHOLDER_SCENE_NODES)))
     o.append("struct ImageCase {\n  const char * name;\n  unsigned width, height, layout, type, bits, alpha, alpha_only;\n"
              "  unsigned primaries, transfer;\n  double gamma;\n  std::uint64_t hash;\n  unsigned tiles_x, tiles_y;\n"

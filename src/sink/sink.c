@@ -108,6 +108,10 @@ int gshscene_expansion_next(
      * the group's push; its content follows. */
     picture = gshscene_resource_picture(gshscene_group_picture(item->group.soft_mask, item->group.filter));
   }
+  if (walk->plan && item->kind == GSHSCENE_ITEM_PROJECTIVE) {
+    /* PJ9: likewise the picture of a projective item, whose items the sink draws for the texels. */
+    picture = gshscene_resource_picture(item->resource);
+  }
   if (walk->plan && (item->kind == GSHSCENE_ITEM_FILL || item->kind == GSHSCENE_ITEM_STROKE) &&
       item->paint.kind == GSHSCENE_PAINT_PATTERN && item->paint.resource &&
       item->paint.resource->kind == GSHSCENE_RESOURCE_PATTERN) {
@@ -192,6 +196,12 @@ GSHSCENE_Disposition gshscene_caps_disposition_unit(const GSHSCENE_Sink_Caps * c
     d.entry_class = item->placeholder.approximated ? GSHSCENE_ENTRY_APPROXIMATED : GSHSCENE_ENTRY_REFUSED;
     d.reason = GSHSCENE_REASON_PLACEHOLDER;
     d.detail = ((uint64_t)item->placeholder.source << 16) | (uint64_t)item->placeholder.code; /* PH4 */
+    return d;
+  }
+  /* PJ9: a projective item needs the flag, whatever the kinds say; the reason names the feature before the generic one. */
+  if (item->kind == GSHSCENE_ITEM_PROJECTIVE && !(caps->flags & GSHSCENE_CAP_PROJECTIVE)) {
+    d.entry_class = GSHSCENE_ENTRY_REFUSED;
+    d.reason = GSHSCENE_REASON_PROJECTIVE;
     return d;
   }
   uint32_t kind = (uint32_t)item->kind;
@@ -462,6 +472,13 @@ GSHSCENE_Disposition gshscene_caps_disposition_unit(const GSHSCENE_Sink_Caps * c
       !(target_space && gshscene_space_equal(&gradient->u.gradient.g.space, target_space))) {
     d.entry_class = GSHSCENE_ENTRY_APPROXIMATED;
     d.reason = GSHSCENE_REASON_INTERPOLATION_SPACE;
+    return d;
+  }
+  if (item->kind == GSHSCENE_ITEM_PROJECTIVE &&
+      (((UINT32_C(1) << item->projective.magnify) | (UINT32_C(1) << item->projective.minify)) & ~caps->image_filters)) {
+    /* PJ9: a pixel may need either filter (PJ6), so the item is judged on both. */
+    d.entry_class = GSHSCENE_ENTRY_APPROXIMATED;
+    d.reason = GSHSCENE_REASON_IMAGE_FILTER;
     return d;
   }
   if (image_paint) {
@@ -975,7 +992,7 @@ static GSHSCENE_Result plan_ties(GSHSCENE_Report * report, const GSHSCENE_List *
  * its own limit).
  */
 static int plan_route(const GSHSCENE_Job * job, const GSHSCENE_Item * item, GSHGEOM_Map * maps, size_t count,
-    GSHSCENE_Glyph_Route * route) {
+    const GSHGEOM_Map * target, GSHSCENE_Glyph_Route * route) {
   GSHSCENE_Glyph_Run run;
   if ((item->kind != GSHSCENE_ITEM_FILL && item->kind != GSHSCENE_ITEM_CLIP_PUSH) ||
       gshscene_resource_glyph_run(item->resource, &run) != GSHSCENE_OK || run.source != GSHSCENE_GLYPHS_FROM_FONT) {
@@ -983,7 +1000,7 @@ static int plan_route(const GSHSCENE_Job * job, const GSHSCENE_Item * item, GSHG
   }
   maps[count - 1] = item->map;
   GSHGEOM_Map composed;
-  if (gshgeom_map_compose_chain(maps, count, &job->target.map, &composed) != GSHGEOM_OK) {
+  if (gshgeom_map_compose_chain(maps, count, target, &composed) != GSHGEOM_OK) {
     return 0;
   }
   return gshscene_glyph_route(item->resource, &composed, job->target.kind, route) == GSHSCENE_OK;
@@ -995,7 +1012,7 @@ static int plan_route(const GSHSCENE_Job * job, const GSHSCENE_Item * item, GSHG
  * @p stop is set when a part is refused: the block is skipped.
  */
 static GSHSCENE_Result plan_union_parts(const GSHSCENE_Job * job, const GSHSCENE_Item * item, GSHGEOM_Map * maps, size_t count,
-    const size_t * chain, size_t chain_count, int * stop) {
+    const GSHGEOM_Map * target, const size_t * chain, size_t chain_count, int * stop) {
   GSHSCENE_Report * report = job->request.report;
   const size_t n = gshscene_resource_clip_union_count(item->resource);
   *stop = 0;
@@ -1011,7 +1028,7 @@ static GSHSCENE_Result plan_union_parts(const GSHSCENE_Job * job, const GSHSCENE
         continue; /* a map past the bounds: the sink meets it as its own limit */
       }
       GSHSCENE_Glyph_Route route;
-      if (!plan_route(job, &part, maps, count, &route) || !route.entry_class) {
+      if (!plan_route(job, &part, maps, count, target, &route) || !route.entry_class) {
         continue;
       }
       const size_t code = k == 0 ? GSHSCENE_REPORT_MEMBER(i) : GSHSCENE_REPORT_INNER(i, k - 1u);
@@ -1038,28 +1055,36 @@ static GSHSCENE_Result plan(GSHSCENE_Job * job, size_t * refused) {
   const GSHSCENE_List * list = job->request.list;
   size_t walk_bytes = gshscene_expansion_bytes(list);
   size_t levels = walk_levels(list);
-  /* The walk's memory, then room for a chain to key the ties by and the maps each level starts after, then the maps: a level
-   * adds one (an instance's or a mask's placement) or, for a unit painted with a pattern, two (its map and the pattern's, so
-   * that each is tested on its own doubles, PT10). */
+  /* The walk's memory, then room for a chain to key the ties by, the maps each level starts after and the level of the texel
+   * grid each is drawn on (PJ9), then the maps: a level adds one (an instance's or a mask's placement) or, for a unit painted with
+   * a pattern, two (its map and the pattern's, so that each is tested on its own doubles, PT10); and a projective item's
+   * picture a target map of its own, the translation of PJ4. */
   size_t key_bytes = gshscene_sat_mul(levels, sizeof(size_t));
   size_t at_base = gshscene_sat_add(walk_bytes, key_bytes);
+  size_t at_from = gshscene_sat_add(at_base, key_bytes);
+  size_t at_texl = gshscene_sat_add(at_from, key_bytes);
   /* The maps start on a 16-byte boundary of the scratch (which the allocator aligns), whatever a pointer's size. */
-  size_t at_maps = gshscene_sat_add(gshscene_sat_add(at_base, key_bytes), 15u) & ~(size_t)15u;
+  size_t at_maps = gshscene_sat_add(at_texl, key_bytes + 15u) & ~(size_t)15u;
   unsigned char * memory = gshscene_report_scratch(
-      report, gshscene_sat_add(at_maps, gshscene_sat_mul(gshscene_sat_mul(levels, 2u), sizeof(GSHGEOM_Map))));
+      report, gshscene_sat_add(at_maps, gshscene_sat_mul(gshscene_sat_mul(levels, 3u), sizeof(GSHGEOM_Map))));
   if (!memory) {
     return GSHSCENE_ERR_OOM;
   }
   size_t * key = (size_t *)(void *)(memory + walk_bytes);
   size_t * base = (size_t *)(void *)(memory + at_base); /* base[l]: the maps before the items of level l + 1 */
+  size_t * from = (size_t *)(void *)(memory + at_from); /* from[l]: the first of them that applies to those items (PJ9) */
+  size_t * texl = (size_t *)(void *)(memory + at_texl); /* texl[l]: 1 + the level whose texture map is their target's, or 0 */
   GSHGEOM_Map * maps = (GSHGEOM_Map *)(void *)(memory + at_maps);
+  GSHGEOM_Map * tex_maps = maps + 2u * levels;
   GSHSCENE_Expansion walk;
   GSHSCENE_Result result = gshscene_expansion_init(&walk, list, memory, walk_bytes);
   if (result != GSHSCENE_OK) {
     return result;
   }
-  walk.plan = 1; /* MK9, PT13: the plan alone enters a mask's picture and a pattern's tile, so a refusal inside one is not silent */
+  walk.plan = 1; /* MK9, PT13, PJ9: the plan alone enters a mask's picture, a pattern's tile and a projective item's picture, so a refusal inside one is not silent */
   base[0] = 0;
+  from[0] = 0;
+  texl[0] = 0;
   result = plan_ties(report, list, key, 1); /* plan_ties writes key[0] */
   if (result != GSHSCENE_OK) {
     return result;
@@ -1074,8 +1099,13 @@ static GSHSCENE_Result plan(GSHSCENE_Job * job, size_t * refused) {
       continue;
     }
     size_t outer = base[count - 1]; /* the maps of the enclosing levels */
+    /* PJ9: inside a projective item's picture the chain is the picture's own placements and the target is its texel grid's. */
+    const size_t first = from[count - 1];
+    const GSHGEOM_Map * target = texl[count - 1] ? &tex_maps[texl[count - 1] - 1u] : &job->target.map;
+    GSHGEOM_Map * mp = maps + first;
+    const size_t no = outer - first;
     GSHSCENE_Disposition d = gshscene_caps_disposition(
-        &job->caps, item, maps, outer, &job->target.map, &job->target_space, gshscene_list_palette(list));
+        &job->caps, item, mp, no, target, &job->target_space, gshscene_list_palette(list));
     if (d.entry_class) {
       /* A stroke refused for its style names the missing features (SK11), a placeholder its source and code (PH4); every
       * other entry's second is 0. */
@@ -1102,8 +1132,8 @@ static GSHSCENE_Result plan(GSHSCENE_Job * job, size_t * refused) {
     }
     /* S17, S20, PT10: a gradient, image or pattern fill or a stroke that draws nothing is drawn as defined, and the report says so. */
     GSHSCENE_Reason notice = tile_refused ? (GSHSCENE_Reason)0
-        : item->kind == GSHSCENE_ITEM_STROKE ? gshscene_stroke_notice(item, maps, outer, &job->target.map)
-                                             : gshscene_paint_notice(item, maps, outer, &job->target.map);
+        : item->kind == GSHSCENE_ITEM_STROKE ? gshscene_stroke_notice(item, mp, no, target)
+                                             : gshscene_paint_notice(item, mp, no, target);
     if (notice) {
       result = gshscene_report_add(report, GSHSCENE_ENTRY_NOTICE, notice, chain, count, 0, 0.0);
       if (result != GSHSCENE_OK) {
@@ -1112,7 +1142,7 @@ static GSHSCENE_Result plan(GSHSCENE_Job * job, size_t * refused) {
     }
     GSHSCENE_Glyph_Route route;
     maps[outer] = item->map; /* the item's own map, after the enclosing levels' (AD-24, as a sink composes them) */
-    if (!tile_refused && plan_route(job, item, maps, outer + 1, &route) && route.entry_class) {
+    if (!tile_refused && plan_route(job, item, mp, no + 1, target, &route) && route.entry_class) {
       /* A run-level entry (D6, D7): the item's chain, second 0. */
       result = gshscene_report_add(report, (GSHSCENE_Entry_Class)route.entry_class, (GSHSCENE_Reason)route.reason,
           chain, count, 0, 0.0);
@@ -1128,7 +1158,7 @@ static GSHSCENE_Result plan(GSHSCENE_Job * job, size_t * refused) {
     if (!tile_refused && item->kind == GSHSCENE_ITEM_CLIP_PUSH && item->resource &&
         item->resource->kind == GSHSCENE_RESOURCE_CLIP_UNION) {
       int stop = 0;
-      result = plan_union_parts(job, item, maps, outer + 1, chain, count, &stop);
+      result = plan_union_parts(job, item, mp, no + 1, target, chain, count, &stop);
       if (result != GSHSCENE_OK) {
         return result;
       }
@@ -1138,13 +1168,26 @@ static GSHSCENE_Result plan(GSHSCENE_Job * job, size_t * refused) {
         continue;
       }
     }
-    if (item->kind == GSHSCENE_ITEM_INSTANCE ||
+    if (item->kind == GSHSCENE_ITEM_INSTANCE || item->kind == GSHSCENE_ITEM_PROJECTIVE ||
         (item->kind == GSHSCENE_ITEM_GROUP_PUSH && gshscene_group_picture(item->group.soft_mask, item->group.filter))) {
       /* An instance's picture is drawn under its map, a mask's under the group's placement of it (MK6): the chain T I_1 .. I_k Q.
-       * A filter's picture is placed by its instances' maps alone (FL25), so the group's level is the identity. */
+       * A filter's picture is placed by its instances' maps alone (FL25), so the group's level is the identity.  A projective item's
+       * picture is drawn on its own texel grid (PJ4): no placement, the chain restarts at this level and the target is the
+       * translation of the window. */
       int is_group = item->kind == GSHSCENE_ITEM_GROUP_PUSH;
-      maps[outer] = is_group && item->group.soft_mask ? item->group.soft_mask_map : item->map; /* a group's own map is the identity */
-      base[count] = outer + 1;
+      if (item->kind == GSHSCENE_ITEM_PROJECTIVE) {
+        base[count] = outer;
+        from[count] = outer;
+        texl[count] = count + 1u;
+        gshgeom_map_identity(2, &tex_maps[count]);
+        tex_maps[count].t[0] = -(double)item->projective.window[0];
+        tex_maps[count].t[1] = -(double)item->projective.window[1];
+      } else {
+        maps[outer] = is_group && item->group.soft_mask ? item->group.soft_mask_map : item->map; /* a group's own map is the identity */
+        base[count] = outer + 1;
+        from[count] = first;
+        texl[count] = texl[count - 1];
+      }
       const GSHSCENE_List * picture = gshscene_resource_picture(
           is_group ? gshscene_group_picture(item->group.soft_mask, item->group.filter) : item->resource);
       memcpy(key, chain, count * sizeof *chain); /* key[count] is written by plan_ties */
@@ -1158,6 +1201,8 @@ static GSHSCENE_Result plan(GSHSCENE_Job * job, size_t * refused) {
       maps[outer] = item->map;
       maps[outer + 1] = item->paint.resource->u.pattern.p.map;
       base[count] = outer + 2;
+      from[count] = first;
+      texl[count] = texl[count - 1];
       memcpy(key, chain, count * sizeof *chain);
       result = plan_ties(report, gshscene_resource_picture(item->paint.resource->u.pattern.tile), key, count + 1);
       if (result != GSHSCENE_OK) {

@@ -211,6 +211,8 @@ static void caps_full(GSHSCENE_Sink_Caps * caps, int readback) {
   /* Every clip union, overlapping members included, recorded by handle with its members (S24, CU23). */
   /* Every hatch, recorded by handle with its lines and pieces (S23). */
   caps->flags |= GSHSCENE_CAP_CLIP_UNION | GSHSCENE_CAP_CLIP_UNION_GENERAL | GSHSCENE_CAP_CLIP_UNION_INNER | GSHSCENE_CAP_HATCH;
+  /* Every projective item, recorded by handle with its composed homography (PJ9). */
+  caps->flags |= GSHSCENE_CAP_PROJECTIVE;
   caps->cancel_unit = GSHSCENE_CANCEL_BETWEEN_UNITS;
   caps->cancel_work_bound = 1;
   caps->work_measure = "units";
@@ -1683,6 +1685,68 @@ static GSHSCENE_Result placeholder_unit(Run * run, const GSHSCENE_Item * item, G
   return failed;
 }
 
+
+/**
+ * A projective item (projective.h, PJ1): recorded as `J res=picture:<hash> window=x0 y0 x1 y1 filter=M,N P=<hash> box=<x0> <y0> <x1>
+ * <y1>`, `P` the hash of the nine doubles of the composed homography (PJ2) and the box the bounds of the polygon's image in target
+ * units (four 16-digit patterns), `-` for either when the composition is past the maps' bounds.  The picture is not entered: the
+ * items of the picture are the texels' own (PJ4) and a sink that draws them records them as it draws.
+ */
+static GSHSCENE_Result projective_unit(Run * run, const GSHSCENE_Item * item, const size_t * chain, size_t count,
+    GSHSCENE_Result failed) {
+  const GSHSCENE_Projective * pj = &item->projective;
+  double p[9];
+  const int composed = gshscene_projective_compose(item, run->maps, count - 1, &run->job->target.map, p) == GSHSCENE_OK;
+  hex(run, " J res=picture:", gshscene_resource_hash(item->resource), &failed);
+  snprintf(run->line, LINE_BYTES, " window=%d %d %d %d filter=%u,%u P=", (int)pj->window[0], (int)pj->window[1], (int)pj->window[2],
+      (int)pj->window[3], (unsigned)pj->magnify, (unsigned)pj->minify);
+  emit_text(run, run->line, &failed);
+  Box box = {1, 0.0, 0.0, 0.0, 0.0};
+  if (composed) {
+    GSHGEOM_Hash h;
+    gshgeom_hash_init(&h);
+    for (int k = 0; k < 9; k++) {
+      gshgeom_hash_f64(&h, p[k]);
+    }
+    snprintf(run->line, LINE_BYTES, "%016" PRIx64, gshgeom_hash_value(&h));
+    for (uint32_t i = 0; i < pj->vertex_count; i++) {
+      const double x = pj->polygon[2u * i], y = pj->polygon[2u * i + 1u];
+      const double w = p[6] * x + p[7] * y + p[8];
+      const double dx = (p[0] * x + p[1] * y + p[2]) / w, dy = (p[3] * x + p[4] * y + p[5]) / w;
+      if (!(w > 0.0) || dx != dx || dy != dy) {
+        box.empty = 1;
+        break;
+      }
+      if (box.empty && i == 0) {
+        box.empty = 0;
+        box.x0 = box.x1 = dx;
+        box.y0 = box.y1 = dy;
+      } else {
+        box.x0 = dx < box.x0 ? dx : box.x0;
+        box.y0 = dy < box.y0 ? dy : box.y0;
+        box.x1 = dx > box.x1 ? dx : box.x1;
+        box.y1 = dy > box.y1 ? dy : box.y1;
+      }
+    }
+  } else {
+    snprintf(run->line, LINE_BYTES, "-");
+  }
+  emit_text(run, run->line, &failed);
+  emit_text(run, " box=", &failed);
+  if (box.empty) {
+    emit_text(run, "-\n", &failed);
+  } else {
+    snprintf(run->line, LINE_BYTES, "%016" PRIx64 " %016" PRIx64 " %016" PRIx64 " %016" PRIx64 "\n", gshgeom_f64_bits(box.x0),
+        gshgeom_f64_bits(box.y0), gshgeom_f64_bits(box.x1), gshgeom_f64_bits(box.y1));
+    emit_text(run, run->line, &failed);
+  }
+  if (run->raster) {
+    const GSHSCENE_Rect zero = {0, 0, 0, 0};
+    draw_rect(run, box.empty ? zero : box_pixels(&box), mark_of(chain, count), &failed);
+  }
+  return failed;
+}
+
 /**
  * Go through one unit.  @return 0 to go on; a result to stop with (::GSHSCENE_ERR_REFUSED for a strict refusal while
  * drawing, an I/O error from the stream).
@@ -1705,6 +1769,9 @@ static GSHSCENE_Result unit(Run * run, const GSHSCENE_Item * item, const size_t 
       &run->job->target_space, gshscene_list_palette(run->job->request.list));
   if (item->kind == GSHSCENE_ITEM_PLACEHOLDER) {
     return placeholder_unit(run, item, d, count, failed); /* PH6: the plan wrote the entry; this is the record */
+  }
+  if (item->kind == GSHSCENE_ITEM_PROJECTIVE && d.entry_class != GSHSCENE_ENTRY_REFUSED) {
+    return projective_unit(run, item, chain, count, failed);
   }
   if (d.entry_class == GSHSCENE_ENTRY_REFUSED) {
     snprintf(run->line, LINE_BYTES, " X class=%d reason=%d\n", (int)d.entry_class, (int)d.reason);
