@@ -21,7 +21,7 @@
 /**
  * @file projective.h
  *
- * The planar projective item: a picture drawn through a 3 by 3 homography onto a convex polygon.  Rules PJ1 to PJ14.
+ * The planar projective item: a picture drawn through a 3 by 3 homography onto a convex polygon.  Rules PJ1 to PJ12.
  * Every map in this library is affine, so a perspective foreshortening (CSS `perspective`, `preserve-3d`) cannot be a map.
  * This item is the one place a projective map exists: the picture is rendered to a grid of texels and the texels are
  * sampled, with the filters of image_paint.h (IP7), at the preimage of each device pixel.  Nothing else in the library
@@ -84,9 +84,10 @@
  * the scale of a homography is not one number: `magnify` when the Jacobian of `P` at `p` stretches every direction
  * (its smallest singular value exceeds 1), `minify` otherwise, an exactly unit scale included.  For an affine `P` the Jacobian
  * is the linear part everywhere and this is IP8's rule exactly, per item.  The filters act on premultiplied values componentwise
- * (IP5 with `F = L`) and nothing is dithered.  Sampling outside the window, `W <= 0` at a corner of a pixel, a pixel whose
- * square misses `F`, and a `P` that is not invertible draw nothing at that pixel; none of them is reachable for a valid item
- * except by the polygon's own edge, which the coverage weighs.
+ * (IP5 with `F = L`) and nothing is dithered.  A pixel draws nothing, and the coverage is not consulted, where its center's
+ * preimage lies beyond the horizon (`W <= 0`, the viewer's side of the plane) or outside the sampling domain (IP12), where its square misses `F`, and
+ * where `P` is not invertible.  A center that is outside the polygon but in front of the viewer (an edge pixel) is sampled at the point it has: a point
+ * outside the window reads the edge texel (PAD), so that the polygon's edge, weighed by the coverage, is the item's only edge.
  *
  * ### What draws nothing (PJ7), limits (PJ8)
  *

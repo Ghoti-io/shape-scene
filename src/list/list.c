@@ -1015,7 +1015,6 @@ static GSHSCENE_Result projective_canonical(const int32_t * window, const double
   int sign = 0;
   int reversals[2] = {0, 0};
   int last_dir[2] = {0, 0};
-  int first_dir[2] = {0, 0};
   double area2 = 0.0;
   for (size_t i = 0; i < n; i++) {
     const double * a = poly_out + 2 * i;
@@ -1040,18 +1039,15 @@ static GSHSCENE_Result projective_canonical(const int32_t * window, const double
       if (dir == 0) {
         continue;
       }
-      if (last_dir[k] == 0) {
-        first_dir[k] = dir;
-      } else if (dir != last_dir[k]) {
+      if (last_dir[k] != 0 && dir != last_dir[k]) {
         reversals[k]++;
       }
       last_dir[k] = dir;
     }
   }
+  /* The cyclic count of reversals is even, so more than 2 means at least 4, and the count taken without the wrap from the last
+   * edge to the first is then at least 3: the wrap never changes the verdict, and is not counted. */
   for (int k = 0; k < 2; k++) {
-    if (last_dir[k] != 0 && last_dir[k] != first_dir[k]) {
-      reversals[k]++; /* the wrap from the last edge to the first */
-    }
     if (reversals[k] > 2) {
       return GSHSCENE_ERR_INVALID;
     }
@@ -1150,11 +1146,11 @@ GSHSCENE_Result gshscene_list_truncate(GSHSCENE_List * list, size_t count) {
   for (size_t i = 0; i < count; i++) {
     const GSHSCENE_Item * item = item_at(list, i);
     note_item(list, item);
-    int instance = item->kind == GSHSCENE_ITEM_INSTANCE || item->kind == GSHSCENE_ITEM_PROJECTIVE;
     size_t picture = item_picture_depth(item);
     list->picture_depth = picture > list->picture_depth ? picture : list->picture_depth;
+    /* PJ11: only an instance expands into its picture's units; a projective item counts 1, as it did when it was recorded */
     list->expansion = saturating_add(list->expansion,
-        instance ? saturating_add(1u, gshscene_list_expansion(gshscene_resource_picture(item->resource))) : 1u);
+        item->kind == GSHSCENE_ITEM_INSTANCE ? saturating_add(1u, gshscene_list_expansion(gshscene_resource_picture(item->resource))) : 1u);
     if (item->kind == GSHSCENE_ITEM_CLIP_PUSH || item->kind == GSHSCENE_ITEM_GROUP_PUSH) {
       list->stack[list->depth++] = item->kind == GSHSCENE_ITEM_CLIP_PUSH ? PUSH_CLIP : PUSH_GROUP;
     } else if (item->kind == GSHSCENE_ITEM_CLIP_POP || item->kind == GSHSCENE_ITEM_GROUP_POP) {

@@ -317,6 +317,12 @@ TEST(Projective, CountsOneForTheExpansionAndTheNestingOfAnInstance) {
   ASSERT_EQ(gshscene_list_close(inst.list), GSHSCENE_OK);
   EXPECT_EQ(gshscene_list_expansion(l.list), 1u) << "the picture is the sink's to draw, as a mask's is: no unit of the walk";
   EXPECT_GT(gshscene_list_expansion(inst.list), 1u);
+  /* a truncate counts the list again, and the count is the same */
+  ListHolder cut(w.s.store);
+  ASSERT_EQ(record(cut.list, w.pic.get(), kWindow, kIdentity, kTriangle, 3), GSHSCENE_OK);
+  ASSERT_EQ(gshscene_list_truncate(cut.list, 1), GSHSCENE_OK);
+  ASSERT_EQ(gshscene_list_close(cut.list), GSHSCENE_OK);
+  EXPECT_EQ(gshscene_list_expansion(cut.list), 1u);
   /* the picture a list holding one freezes into is as deep as one holding an instance */
   const GSHSCENE_Resource * a = nullptr;
   const GSHSCENE_Resource * b = nullptr;
