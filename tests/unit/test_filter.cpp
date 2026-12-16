@@ -661,6 +661,13 @@ TEST(Filter, WhatASinkIsAskedFor) {
   EXPECT_EQ(gshscene_filter_required(b.get()),
       GSHSCENE_FILTER_NATIVE_EDGE_DUPLICATE_WRAP | (1u << GSHSCENE_FILTER_OFFSET) | (1u << GSHSCENE_FILTER_GAUSSIAN_BLUR) |
           (1u << GSHSCENE_FILTER_FLOOD));
+  // a mirrored edge is a feature of its own
+  prims[1].edge_mode = GSHSCENE_FILTER_EDGE_MIRROR;
+  Ref c;
+  ASSERT_EQ(intern_filter(sh.store, filter_of(prims), &c), GSHSCENE_OK);
+  EXPECT_EQ(gshscene_filter_required(c.get()),
+      GSHSCENE_FILTER_NATIVE_REGION_AUTO | GSHSCENE_FILTER_NATIVE_EDGE_MIRROR | (1u << GSHSCENE_FILTER_OFFSET) |
+          (1u << GSHSCENE_FILTER_GAUSSIAN_BLUR) | (1u << GSHSCENE_FILTER_FLOOD));
   EXPECT_EQ(gshscene_filter_required(nullptr), 0u);
   EXPECT_EQ((GSHSCENE_FILTER_NATIVE_ALL & ~(1u << 0)) & (1u << GSHSCENE_FILTER_SPECULAR_LIGHTING), 1u << 17);
   // the axis-aligned test

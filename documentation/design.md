@@ -1568,6 +1568,7 @@ its conformance runner do so, the extent a side's size at most beyond the target
 even `d` as two boxes of width `d` offset by half a pixel and one of width `d + 1` centered); for `s < 2` a truncated Gaussian of radius
 `ceil(3 s)` with weights `exp(-x^2 / (2 s^2))` normalized to sum 1. `s = 0` on one axis blurs the other only. The edge is transparent black
 (`NONE`); `DUPLICATE` and `WRAP` are the feature `EDGE_DUPLICATE_WRAP`.
+The `mirror` mode reflects at the edge with the edge pixel repeated, and its edge is the box of the input's subregion intersected with the primitive's own subregion: a backdrop blur takes its element's border box as the primitive's subregion (Filter Effects 2, "Filtering and Clipping"). A sink claims it as `EDGE_MIRROR`.
 
 **D-FL10 Limits** are asserted by their bound and are `ERR_LIMIT` after every `ERR_INVALID`: 256 primitives, 1024 convolution kernel entries,
 4096 table, matrix and kernel values over the filter, 256 merge inputs, 16 octaves, magnitudes to 65536.

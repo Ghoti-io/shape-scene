@@ -186,6 +186,7 @@ typedef enum GSHSCENE_Filter_Edge {
   GSHSCENE_FILTER_EDGE_NONE = 0,      ///< Transparent black.
   GSHSCENE_FILTER_EDGE_DUPLICATE = 1, ///< The nearest edge pixel.
   GSHSCENE_FILTER_EDGE_WRAP = 2,      ///< The opposite edge.
+  GSHSCENE_FILTER_EDGE_MIRROR = 3,    ///< Reflected at the edge, the edge pixel repeated; a blur's edge is the box of its input's subregion and its own.
   GSHSCENE_FILTER_EDGE_COUNT
 } GSHSCENE_Filter_Edge;
 
@@ -331,15 +332,16 @@ GSHSCENE_API GSHSCENE_Result gshscene_resource_filter(const GSHSCENE_Resource * 
 #define GSHSCENE_FILTER_NATIVE_EDGE_DUPLICATE_WRAP (UINT32_C(1) << 26) ///< A blur or convolution whose edge mode is `DUPLICATE` or `WRAP` (D-FL9).
 #define GSHSCENE_FILTER_NATIVE_BACKDROP (UINT32_C(1) << 27)          ///< A group whose filter's source is the backdrop under it (FL22, D-FL13): the planning pass adds it for a `BACKDROP` group, not ::gshscene_filter_required.
 #define GSHSCENE_FILTER_NATIVE_PICTURE (UINT32_C(1) << 28)           ///< A filter with a picture, whose `IMAGE` primitives draw its slots (FL25): the sink draws the picture's instances into layers of its own.
-/** Every bit a filter can require (the kinds 1 to 17 and the five features). */
-#define GSHSCENE_FILTER_NATIVE_ALL ((UINT32_C(0x3fffe)) | GSHSCENE_FILTER_NATIVE_REGION_AUTO | GSHSCENE_FILTER_NATIVE_CANONICAL_SPACE | GSHSCENE_FILTER_NATIVE_EDGE_DUPLICATE_WRAP | GSHSCENE_FILTER_NATIVE_BACKDROP | GSHSCENE_FILTER_NATIVE_PICTURE)
+#define GSHSCENE_FILTER_NATIVE_EDGE_MIRROR (UINT32_C(1) << 29)       ///< A blur or convolution whose edge mode is `MIRROR` (D-FL9).
+/** Every bit a filter can require (the kinds 1 to 17 and the six features). */
+#define GSHSCENE_FILTER_NATIVE_ALL ((UINT32_C(0x3fffe)) | GSHSCENE_FILTER_NATIVE_REGION_AUTO | GSHSCENE_FILTER_NATIVE_CANONICAL_SPACE | GSHSCENE_FILTER_NATIVE_EDGE_DUPLICATE_WRAP | GSHSCENE_FILTER_NATIVE_BACKDROP | GSHSCENE_FILTER_NATIVE_PICTURE | GSHSCENE_FILTER_NATIVE_EDGE_MIRROR)
 /** @} */
 
 /**
  * @brief The `GSHSCENE_FILTER_NATIVE_*` bits a filter requires of a sink, other than the map (D-FL11).
  *
  * The bit of each primitive's kind, `REGION_AUTO` for an `AUTO` region, `EDGE_DUPLICATE_WRAP` for a blur or convolution that
- * says `DUPLICATE` or `WRAP`.  The planning pass adds `CANONICAL_SPACE` when the group's composed map needs it
+ * says `DUPLICATE` or `WRAP`, `EDGE_MIRROR` for one that says `MIRROR`.  The planning pass adds `CANONICAL_SPACE` when the group's composed map needs it
  * (::gshscene_filter_axis_aligned).
  *
  * @return The bits; 0 for NULL or a resource that is not a filter.

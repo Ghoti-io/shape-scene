@@ -944,6 +944,10 @@ uint32_t gshscene_filter_required(const GSHSCENE_Resource * resource) {
         (p->edge_mode == (uint32_t)GSHSCENE_FILTER_EDGE_DUPLICATE || p->edge_mode == (uint32_t)GSHSCENE_FILTER_EDGE_WRAP)) {
       need |= GSHSCENE_FILTER_NATIVE_EDGE_DUPLICATE_WRAP;
     }
+    if ((p->kind == GSHSCENE_FILTER_GAUSSIAN_BLUR || p->kind == GSHSCENE_FILTER_CONVOLVE_MATRIX) &&
+        p->edge_mode == (uint32_t)GSHSCENE_FILTER_EDGE_MIRROR) {
+      need |= GSHSCENE_FILTER_NATIVE_EDGE_MIRROR;
+    }
   }
   return need;
 }
