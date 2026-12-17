@@ -567,7 +567,7 @@ TEST(Image, TheRasterHelperNamesWhatTheRasterStatesAndGuessesNothing) {
   srgb.transfer = GCOL_TRANSFER_SRGB;
   void * profile = nullptr;
   size_t profile_size = 0;
-  ASSERT_EQ(gcol_icc_write(nullptr, &srgb, &profile, &profile_size), GCOL_OK);
+  ASSERT_EQ(gcol_icc_write(nullptr, &srgb, 0, &profile, &profile_size), GCOL_OK);
   ASSERT_NE(profile, nullptr);
   info.icc_bytes = profile;
   info.icc_size = profile_size;
