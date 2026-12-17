@@ -72,10 +72,11 @@
  * ### N2 Transfer
  *
  * `decode` takes an encoded component to linear light and `encode` is its
- * inverse, on real values of any sign: LINEAR is the identity; SRGB decodes
- * `x / 12.92` for `x <= 0.04045` and `((x + 0.055) / 1.055)^2.4` above, and
- * encodes `12.92 y` for `y <= 0.0031308` and `1.055 y^(1/2.4) - 0.055` above (the
- * linear segment extends below zero, as in `color`); GAMMA `g` decodes
+ * inverse, on real values of any sign: LINEAR is the identity; SRGB, at and
+ * above zero, decodes `x / 12.92` for `x <= 0.04045` and
+ * `((x + 0.055) / 1.055)^2.4` above, and encodes `12.92 y` for
+ * `y <= 0.0031308` and `1.055 y^(1/2.4) - 0.055` above, and below zero is odd,
+ * `f(-v) = -f(v)` (as in CSS Color 4 and `color`); GAMMA `g` decodes
  * `sign(x) |x|^g` and encodes `sign(y) |y|^(1/g)`.  The power is the real power
  * function; a sink evaluates it with `math` and states its error.  Within a
  * conversion each decode and each encode is saturated (N1).

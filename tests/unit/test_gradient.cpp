@@ -968,6 +968,32 @@ TEST(GradientResolve, EveryStopIsResolvedAndConvertedIntoTheInterpolationSpace) 
   EXPECT_EQ(gshscene_gradient_resolve(g.get(), &fg, sq.get(), &target, nullptr, out, 4), GSHSCENE_ERR_INVALID);
 }
 
+TEST(GradientResolve, TheSrgbTransferIsOddAboutZero) {
+  StoreHolder s;
+  const double encoded = 1.055 * std::pow(0.25, 1.0 / 2.4) - 0.055;
+  GSHSCENE_Color_Space target = srgb_space();
+  GSHSCENE_Resolved_Stop two[2];
+  // Linear light below zero into sRGB, past the knee and inside it.
+  Desc into_srgb = linear(0, 0, 1, 0);
+  into_srgb.stop(0, spaced(-0.25, -0.002, 0.25, 1.0, linear_srgb_space()));
+  Ref a(intern_g(s.store, into_srgb));
+  GSHSCENE_Color black{};
+  gshscene_color_init(&black);
+  ASSERT_EQ(gshscene_gradient_resolve(a.get(), &black, nullptr, &target, nullptr, two, 1), GSHSCENE_OK);
+  EXPECT_NEAR(two[0].rgba[0], -encoded, 1e-12);
+  EXPECT_NEAR(two[0].rgba[1], -0.002 * 12.92, 1e-15);
+  EXPECT_NEAR(two[0].rgba[2], encoded, 1e-12);
+  // And back.
+  Desc into_linear = linear(0, 0, 1, 0);
+  into_linear.g.space = linear_srgb_space();
+  into_linear.stop(0, spaced(-encoded, -0.02, encoded, 1.0, srgb_space()));
+  Ref b(intern_g(s.store, into_linear));
+  ASSERT_EQ(gshscene_gradient_resolve(b.get(), &black, nullptr, &target, nullptr, two, 1), GSHSCENE_OK);
+  EXPECT_NEAR(two[0].rgba[0], -0.25, 1e-12);
+  EXPECT_NEAR(two[0].rgba[1], -0.02 / 12.92, 1e-15);
+  EXPECT_NEAR(two[0].rgba[2], 0.25, 1e-12);
+}
+
 TEST(GradientResolve, TheConversionIsWithinItsStatedBoundOfTheOracle) {
   StoreHolder s;
   double worst = 0.0;

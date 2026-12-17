@@ -757,9 +757,9 @@ infinity, and no NaN can arise. `2^16` is not what finiteness needs (`2^64` at r
 recorded value `2^48` below the saturation, so that only a transfer's power, a matrix or an accumulation reaches it.
 
 **N2 Transfer.** `decode` takes an encoded component to linear light, `encode` is its inverse, on real values
-of any sign. Linear: the identity. sRGB: decode `x / 12.92` for `x <= 0.04045`, else `((x + 0.055) / 1.055)^2.4`;
-encode `12.92 y` for `y <= 0.0031308`, else `1.055 y^(1/2.4) - 0.055` (the linear segment continues below zero,
-as in `color`). Gamma `g`: decode `sign(x) |x|^g`, encode `sign(y) |y|^(1/g)`. A test compares these with
+of any sign. Linear: the identity. sRGB: for `x >= 0` decode `x / 12.92` for `x <= 0.04045`, else
+`((x + 0.055) / 1.055)^2.4`; for `y >= 0` encode `12.92 y` for `y <= 0.0031308`, else `1.055 y^(1/2.4) - 0.055`;
+below zero both are odd, `f(-v) = -f(v)`, as in CSS Color 4 and in `color`. Gamma `g`: decode `sign(x) |x|^g`, encode `sign(y) |y|^(1/g)`. A test compares these with
 `color`'s evaluator on a grid, below zero included. Within a conversion each decode and each encode is saturated (N1).
 
 **N3 Conversion.** For a gamut with primaries `c = r, g, b` and white `W`, let `X_c = x_c / y_c`, `Y_c = 1`,

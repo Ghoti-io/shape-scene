@@ -533,7 +533,7 @@ R_GRADIENT_DEGENERATE = 24
 
 def decode_srgb_low(x):
     """N2's sRGB decode of an encoded value at or below its knee, 0.04045: x / 12.92."""
-    assert x <= 0.04045
+    assert -0.04045 <= x <= 0.04045   # within the knee the odd extension is this same division
     return x / 12.92
 
 

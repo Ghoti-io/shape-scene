@@ -182,6 +182,8 @@ case("a group that inherits the enclosing group's space", [group(1.0, "src-over"
 case("a negative component in a gamma space", [fill((-0.25, 0.5, 0.75, 1.0), 1.0, P3G)], backdrop=(0.0, 0.0, 0.0, 0.0))
 case("a negative component through a linear group", [group(1.0, "src-over", LIN), fill((-0.25, 0.5, 2.0, 1.0)), pop()],
      backdrop=(0.0, 0.0, 0.0, 0.0))
+case("negative sRGB components on both sides of the knee, into linear light and back",
+     [group(1.0, "src-over", LIN), fill((-0.5, -0.02, 0.5, 1.0), 1.0, SRGB), pop()], backdrop=(0.0, 0.0, 0.0, 0.0))
 case("an inherited blend space blends in the enclosing group's space",
      [group(1.0, "src-over", LIN), group(1.0, "src-over"), fill((1.0, 1.0, 1.0, 0.5)), fill((0.0, 0.0, 0.0, 0.5)), pop(), pop()],
      backdrop=(0.0, 0.0, 0.0, 0.0))

@@ -542,6 +542,9 @@ def decode(space, x):
     if transfer == 1:
         return x, True
     if transfer == 2:
+        if x < 0:
+            v, exact = decode(space, -x)
+            return -v, exact
         if x <= F("0.04045"):
             return x / F("12.92"), True
         return power((x + F("0.055")) / F("1.055"), F("2.4")), False
@@ -556,6 +559,9 @@ def encode(space, y):
     if transfer == 1:
         return y, True
     if transfer == 2:
+        if y < 0:
+            v, exact = encode(space, -y)
+            return -v, exact
         if y <= F("0.0031308"):
             return y * F("12.92"), True
         return F("1.055") * power(y, 1 / F("2.4")) - F("0.055"), False

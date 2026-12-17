@@ -159,6 +159,8 @@ def decode(space, x, ex):
     if transfer == LINEAR:
         return x
     if transfer == SRGB:
+        if x < 0:
+            return -decode(space, -x, ex)
         if x <= F("0.04045"):
             return x / F("12.92")
         return power((x + F("0.055")) / F("1.055"), F("2.4"), ex)
@@ -171,6 +173,8 @@ def encode(space, y, ex):
     if transfer == LINEAR:
         return y
     if transfer == SRGB:
+        if y < 0:
+            return -encode(space, -y, ex)
         if y <= F("0.0031308"):
             return y * F("12.92")
         return F("1.055") * power(y, ONE / F("2.4"), ex) - F("0.055")
@@ -1165,7 +1169,9 @@ def selftest():
     check(decode(SPACE_SRGB, F(1), ex) == ONE, "sRGB decode(1) = 1")
     check(abs(float(decode(SPACE_SRGB, F(1, 2), ex)) - 0.21404114048223255) < 1e-15, "sRGB decode(0.5)")
     check(abs(float(encode(SPACE_SRGB, F(1, 2), ex)) - 0.7353569830524495) < 1e-15, "sRGB encode(0.5)")
-    check(decode(SPACE_SRGB, F(-1, 100), ex) == F(-1, 100) / F("12.92"), "the sRGB linear segment continues below zero")
+    check(decode(SPACE_SRGB, F(-1, 100), ex) == F(-1, 100) / F("12.92"), "sRGB below zero, inside the knee")
+    check(decode(SPACE_SRGB, F(-1, 2), ex) == -decode(SPACE_SRGB, F(1, 2), ex), "sRGB decode is odd")
+    check(encode(SPACE_SRGB, F(-1, 2), ex) == -encode(SPACE_SRGB, F(1, 2), ex), "sRGB encode is odd")
     check(abs(float(decode(SPACE_P3_GAMMA, F(1, 2), ex)) - 0.5 ** 2.2) < 1e-15, "gamma decode")
     check(decode(SPACE_P3_GAMMA, F(-1, 2), ex) == -decode(SPACE_P3_GAMMA, F(1, 2), ex), "gamma is odd")
     check(decode(SPACE_P3_GAMMA, ZERO, ex) == 0 and encode(SPACE_P3_GAMMA, ZERO, ex) == 0, "gamma of zero")

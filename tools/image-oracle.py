@@ -159,7 +159,9 @@ def _decode(x, sp):
     if t == 1:
         y = x
     elif t == 2:
-        y = x / D("12.92") if x <= D("0.04045") else ((x + D("0.055")) / D("1.055")) ** D("2.4")
+        a = abs(x)
+        v = a / D("12.92") if a <= D("0.04045") else ((a + D("0.055")) / D("1.055")) ** D("2.4")
+        y = -v if x < 0 else v
     elif t == 3:
         g = D(sp[2])
         y = D(0) if x == 0 else (abs(x) ** g if x > 0 else -(abs(x) ** g))
@@ -173,7 +175,9 @@ def _encode(y, sp):
     if t == 1:
         x = y
     elif t == 2:
-        x = D("12.92") * y if y <= D("0.0031308") else D("1.055") * y ** (D(1) / D("2.4")) - D("0.055")
+        a = abs(y)
+        v = D("12.92") * a if a <= D("0.0031308") else D("1.055") * a ** (D(1) / D("2.4")) - D("0.055")
+        x = -v if y < 0 else v
     elif t == 3:
         g = D(sp[2])
         x = D(0) if y == 0 else (abs(y) ** (D(1) / g) if y > 0 else -(abs(y) ** (D(1) / g)))

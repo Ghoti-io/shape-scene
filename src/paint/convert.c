@@ -136,11 +136,22 @@ static double signed_pow(double x, double e) {
   return x < 0.0 ? -gmath_pow(-x, e) : gmath_pow(x, e);
 }
 
+/** N2: the sRGB decode at and above zero. */
+static double srgb_decode(double x) {
+  return x <= SRGB_DECODE_KNEE ? x / SRGB_SLOPE : gmath_pow((x + SRGB_OFFSET) / SRGB_SCALE, SRGB_EXPONENT);
+}
+
+/** N2: the sRGB encode at and above zero. */
+static double srgb_encode(double y) {
+  return y <= SRGB_ENCODE_KNEE ? y * SRGB_SLOPE : SRGB_SCALE * gmath_pow(y, 1.0 / SRGB_EXPONENT) - SRGB_OFFSET;
+}
+
 /** N2: an encoded component to linear light. */
 static double decode(const GSHSCENE_Color_Space * space, double x) {
   switch (space->transfer) {
     case GCOL_TRANSFER_SRGB:
-      return x <= SRGB_DECODE_KNEE ? x / SRGB_SLOPE : gmath_pow((x + SRGB_OFFSET) / SRGB_SCALE, SRGB_EXPONENT);
+      /* Odd about zero. */
+      return x < 0.0 ? -srgb_decode(-x) : srgb_decode(x);
     case GCOL_TRANSFER_GAMMA:
       return signed_pow(x, space->gamma);
     default: /* linear */
@@ -152,7 +163,7 @@ static double decode(const GSHSCENE_Color_Space * space, double x) {
 static double encode(const GSHSCENE_Color_Space * space, double y) {
   switch (space->transfer) {
     case GCOL_TRANSFER_SRGB:
-      return y <= SRGB_ENCODE_KNEE ? y * SRGB_SLOPE : SRGB_SCALE * gmath_pow(y, 1.0 / SRGB_EXPONENT) - SRGB_OFFSET;
+      return y < 0.0 ? -srgb_encode(-y) : srgb_encode(y);
     case GCOL_TRANSFER_GAMMA:
       return signed_pow(y, 1.0 / space->gamma);
     default: /* linear */

@@ -148,7 +148,9 @@ inline double decode(const Space & s, double x) {
     return x;
   }
   if (s.transfer == 2) {
-    return x <= 0.04045 ? x / 12.92 : gmath_pow((x + 0.055) / 1.055, 2.4);
+    const double a = x < 0 ? -x : x;
+    const double v = a <= 0.04045 ? a / 12.92 : gmath_pow((a + 0.055) / 1.055, 2.4);
+    return x < 0 ? -v : v;
   }
   return x == 0.0 ? 0.0 : sign_of(x) * gmath_pow(x < 0 ? -x : x, s.gamma);
 }
@@ -158,7 +160,9 @@ inline double encode(const Space & s, double y) {
     return y;
   }
   if (s.transfer == 2) {
-    return y <= 0.0031308 ? y * 12.92 : 1.055 * gmath_pow(y, 1.0 / 2.4) - 0.055;
+    const double a = y < 0 ? -y : y;
+    const double v = a <= 0.0031308 ? a * 12.92 : 1.055 * gmath_pow(a, 1.0 / 2.4) - 0.055;
+    return y < 0 ? -v : v;
   }
   return y == 0.0 ? 0.0 : sign_of(y) * gmath_pow(y < 0 ? -y : y, 1.0 / s.gamma);
 }
