@@ -164,7 +164,7 @@ def position_block():
             for g, e in zip(got, want):
                 assert oracle.ulp_distance(g, float(e)) <= 1, (name, i, j)
         edges = oracle.cell_edges(p, i, j)
-        rows.append("    {\"%s\", %s, %s, %d, %d, %s}" % (name, hexs((p.x, p.y, p.w, p.h)), hexs((p.xs, p.ys)), i, j, hexr(edges)))
+        rows.append("    {\"%s\", {%s}, {%s}, %d, %d, {%s}}" % (name, hexs((p.x, p.y, p.w, p.h)), hexs((p.xs, p.ys)), i, j, hexr(edges)))
     return ("// The cell (left, top, right, bottom) of copy (i, j): the exact rational rounded to the nearest double.\n"
             "static const VPosition kPositions[] = {\n%s};\n\nstatic const int kPositionCount = %d;\n" % (",\n".join(rows), len(rows)))
 

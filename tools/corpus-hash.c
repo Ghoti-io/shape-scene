@@ -264,7 +264,7 @@ static GSHGEOM_Map random_map(void) {
   ta[1] = entry();
   tb[0] = entry();
   tb[1] = entry();
-  GSHGEOM_Map a, b, composed;
+  GSHGEOM_Map a, b, composed = {0};
   if (gshgeom_map_from_matrix(2, ma, ta, &a) != GSHGEOM_OK || gshgeom_map_from_matrix(2, mb, tb, &b) != GSHGEOM_OK ||
       gshgeom_map_compose(&a, &b, &composed) != GSHGEOM_OK) {
     fail("map");
