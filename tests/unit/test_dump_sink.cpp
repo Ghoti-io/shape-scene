@@ -2142,7 +2142,7 @@ TEST(DumpSink, FrameBytesAndTheTestSinksReasons) {
   // A failing write of the last line of a render that had already failed keeps the first failure.
   gshscene_cancel_init(&cancel);
   auto counting = make_stream();
-  counting->fail_at = 1L << 40;
+  counting->fail_at = LONG_MAX;
   GSHSCENE_Render_Request rc = req;
   rc.target = &counting->target;
   ASSERT_EQ(render_job(sink.sink, rc).result, GSHSCENE_ERR_CANCELLED);

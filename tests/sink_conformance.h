@@ -30,6 +30,7 @@
 #include "test_helpers.h"
 
 #include <algorithm>
+#include <climits>
 #include <cstdint>
 #include <cstring>
 #include <functional>
@@ -1580,7 +1581,7 @@ TEST_P(SinkConformance, EveryWriteToAStreamCanFail) {
       writes = surface->writes;
       ASSERT_EQ(writes, 0) << "counting starts when fail_at is set";
       auto counting = make_stream();
-      counting->fail_at = 1L << 40;
+      counting->fail_at = LONG_MAX;
       ASSERT_EQ(run(f(), sink.sink, request_for(list, *counting, report.report)).result, GSHSCENE_OK);
       writes = counting->writes;
     }
