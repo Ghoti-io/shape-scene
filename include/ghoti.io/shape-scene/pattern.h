@@ -227,8 +227,8 @@ GSHSCENE_API GSHSCENE_Result gshscene_pattern_cell(const GSHSCENE_Pattern * patt
  * @brief The extent of a pattern (PT15): `out = {left, top, right, bottom}` in pattern space, the box that a copy's drawing is clipped to.
  *
  * The cell `[x, x + w] x [y, y + h]` for a pattern whose `overflow` is 0.  For one whose `overflow` is 1, the cell widened to hold everything the
- * tile can paint (a conservative box: each fill's region and each stroke's region outset by its pen, under the maps of the instances that
- * hold them; clips and masks are ignored), found once when the pattern is interned.  The copy `(i, j)`'s extent is this box translated by
+ * tile can paint (a conservative box: each fill's region, each stroke's region outset by its pen and each projective item's image of
+ * its polygon, under the maps of the instances that hold them; clips and masks are ignored), found once when the pattern is interned.  The copy `(i, j)`'s extent is this box translated by
  * `(i x_step, j y_step)`.
  *
  * @return ::GSHSCENE_OK; ::GSHSCENE_ERR_INVALID (NULL, not a pattern); ::GSHSCENE_ERR_LIMIT (`overflow` is 1 and the tile's extent is not known:

@@ -356,8 +356,57 @@ static GSHSCENE_Result box_mapped(const GSHGEOM_Map * map, const GSHGEOM_Bounds 
 }
 
 /**
+ * Write at @p at the maps @p unit adds for the items of the level under it, as the planning pass composes them (sink.c), and
+ * return how many: an instance's map; a mask's placement, or for a filter's picture the group's own map, the identity
+ * (MK6, FL25); a pattern's two.  At most two.  A projective item's picture restarts the chain and is the walk's own to do.
+ */
+static size_t level_maps(const GSHSCENE_Item * unit, GSHGEOM_Map * at) {
+  if (unit->kind == GSHSCENE_ITEM_INSTANCE) {
+    at[0] = unit->map;
+    return 1;
+  }
+  if (unit->kind == GSHSCENE_ITEM_GROUP_PUSH && gshscene_group_picture(unit->group.soft_mask, unit->group.filter)) {
+    at[0] = unit->group.soft_mask ? unit->group.soft_mask_map : unit->map;
+    return 1;
+  }
+  if ((unit->kind == GSHSCENE_ITEM_FILL || unit->kind == GSHSCENE_ITEM_STROKE) && unit->paint.kind == GSHSCENE_PAINT_PATTERN) {
+    at[0] = unit->map;
+    at[1] = unit->paint.resource->u.pattern.p.map;
+    return 2;
+  }
+  return 0;
+}
+
+/**
+ * Add to @p box the image of @p unit's polygon under its homography and the @p count maps of the instances that hold it
+ * (PJ2; @p unit is a projective item).  The affine maps after `H` leave `W` alone, and `W > 0` at every vertex (PJ3).
+ */
+static GSHSCENE_Result box_add_projective(const GSHSCENE_Item * unit, const GSHGEOM_Map * maps, size_t count, GSHGEOM_Bounds * box) {
+  GSHGEOM_Map identity;
+  gshgeom_map_identity(2, &identity);
+  double p[9];
+  if (gshscene_projective_compose(unit, maps, count, &identity, p) != GSHSCENE_OK) {
+    return GSHSCENE_ERR_UNSUPPORTED;
+  }
+  for (uint32_t v = 0; v < unit->projective.vertex_count; v++) {
+    const double x = unit->projective.polygon[2u * v], y = unit->projective.polygon[2u * v + 1u];
+    const double w = p[6] * x + p[7] * y + p[8];
+    GSHGEOM_Bounds pt;
+    memset(&pt, 0, sizeof pt);
+    pt.min.x = pt.max.x = (p[0] * x + p[1] * y + p[2]) / w;
+    pt.min.y = pt.max.y = (p[3] * x + p[4] * y + p[5]) / w;
+    if (!gshscene_finite(pt.min.x) || !gshscene_finite(pt.min.y)) {
+      return GSHSCENE_ERR_LIMIT;
+    }
+    box_add(box, &pt);
+  }
+  return GSHSCENE_OK;
+}
+
+/**
  * PT15: a conservative box, in the tile's own space, of everything the tile can paint: each fill's region and each stroke's
- * region outset by its pen (SK10), under the maps of the instances that hold it.  Clips and masks are ignored (a box that is too large costs
+ * region outset by its pen (SK10) and each projective item's image of its polygon (PJ5), under the maps of the instances that
+ * hold it.  Clips and masks are ignored (a box that is too large costs
  * copies, never pixels).  ::GSHSCENE_OK with @p box possibly empty, or a non-OK result when some unit's extent is not known: a
  * device-width pen (its outset depends on the whole chain to the target), a hatch, a bound the maps cannot take, or a tile
  * nested past the levels the walk has.
@@ -411,20 +460,15 @@ static GSHSCENE_Result tile_box(const GSHSCENE_Resource * tile_resource, GSHGEOM
         return GSHSCENE_ERR_UNSUPPORTED;
       }
       box_add(box, &b);
+    } else if (unit->kind == GSHSCENE_ITEM_PROJECTIVE) {
+      const GSHSCENE_Result added = box_add_projective(unit, maps, prefix, box);
+      if (added != GSHSCENE_OK) {
+        return added;
+      }
+      walk.pending = 1; /* its picture paints texels, not the tile: the walk steps over it */
+      continue;
     }
-    /* The maps a level adds, as the planning pass adds them and gshscene_pattern_tile_refused does. */
-    if (unit->kind == GSHSCENE_ITEM_INSTANCE) {
-      maps[prefix] = unit->map;
-      base[count] = prefix + 1;
-    } else if (unit->kind == GSHSCENE_ITEM_GROUP_PUSH && unit->group.soft_mask) {
-      maps[prefix] = unit->group.soft_mask_map;
-      base[count] = prefix + 1;
-    } else if ((unit->kind == GSHSCENE_ITEM_FILL || unit->kind == GSHSCENE_ITEM_STROKE) &&
-               unit->paint.kind == GSHSCENE_PAINT_PATTERN) {
-      maps[prefix] = unit->map;
-      maps[prefix + 1] = unit->paint.resource->u.pattern.p.map;
-      base[count] = prefix + 2;
-    }
+    base[count] = prefix + level_maps(unit, maps + prefix);
   }
   return GSHSCENE_OK;
 }
@@ -642,6 +686,11 @@ int gshscene_pattern_tile_refused(const GSHSCENE_Sink_Caps * caps, const GSHSCEN
   uint64_t memory[GSHSCENE_PATTERN_CHECK_LEVELS * 2];
   GSHGEOM_Map maps[GSHSCENE_PATTERN_CHECK_MAPS];
   size_t base[GSHSCENE_PATTERN_CHECK_LEVELS + 1];
+  /* The chain a level's units are judged with: the maps from from[l] to the level's base, under the target map at[l].  A
+   * projective item's picture restarts it, on its texel grid (PJ4, PJ9). */
+  size_t from[GSHSCENE_PATTERN_CHECK_LEVELS + 1];
+  const GSHGEOM_Map * at[GSHSCENE_PATTERN_CHECK_LEVELS + 1];
+  GSHGEOM_Map texels[GSHSCENE_PATTERN_CHECK_LEVELS + 1];
   size_t n = 0;
   for (; n < instance_count; n++) {
     maps[n] = instance_maps[n];
@@ -649,6 +698,8 @@ int gshscene_pattern_tile_refused(const GSHSCENE_Sink_Caps * caps, const GSHSCEN
   maps[n++] = item->map;
   maps[n++] = pattern->u.pattern.p.map;
   base[0] = n;
+  from[0] = 0;
+  at[0] = target_map;
   GSHSCENE_Expansion walk;
   if (gshscene_expansion_init(&walk, tile, memory, sizeof memory) != GSHSCENE_OK) {
     return 1;
@@ -665,22 +716,21 @@ int gshscene_pattern_tile_refused(const GSHSCENE_Sink_Caps * caps, const GSHSCEN
     if (prefix + 2 > GSHSCENE_PATTERN_CHECK_MAPS) {
       return 1;
     }
-    if (gshscene_caps_disposition_unit(caps, unit, maps, prefix, target_map, target_space, palette).entry_class ==
+    if (gshscene_caps_disposition_unit(caps, unit, maps + from[count - 1], prefix - from[count - 1], at[count - 1], target_space, palette).entry_class ==
         GSHSCENE_ENTRY_REFUSED) {
       return 1;
     }
-    /* The maps a level adds, as the planning pass adds them (sink.c): an instance's, a mask's placement, a pattern's two. */
-    if (unit->kind == GSHSCENE_ITEM_INSTANCE) {
-      maps[prefix] = unit->map;
-      base[count] = prefix + 1;
-    } else if (unit->kind == GSHSCENE_ITEM_GROUP_PUSH && unit->group.soft_mask) {
-      maps[prefix] = unit->group.soft_mask_map;
-      base[count] = prefix + 1;
-    } else if ((unit->kind == GSHSCENE_ITEM_FILL || unit->kind == GSHSCENE_ITEM_STROKE) &&
-               unit->paint.kind == GSHSCENE_PAINT_PATTERN) {
-      maps[prefix] = unit->map;
-      maps[prefix + 1] = unit->paint.resource->u.pattern.p.map;
-      base[count] = prefix + 2;
+    if (unit->kind == GSHSCENE_ITEM_PROJECTIVE) {
+      gshgeom_map_identity(2, &texels[count]);
+      texels[count].t[0] = -(double)unit->projective.window[0];
+      texels[count].t[1] = -(double)unit->projective.window[1];
+      base[count] = prefix;
+      from[count] = prefix;
+      at[count] = &texels[count];
+    } else {
+      base[count] = prefix + level_maps(unit, maps + prefix);
+      from[count] = from[count - 1];
+      at[count] = at[count - 1];
     }
   }
   return 0;

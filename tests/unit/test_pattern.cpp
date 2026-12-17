@@ -1438,6 +1438,40 @@ TEST(PatternSink, TheTilesUnitsSeeTheMapsOfTheChainIncludingThePatternsOwn) {
       << "the pattern's map makes the tile's stroke anisotropic: the check saw the chain";
 }
 
+TEST(PatternSink, AProjectiveItemInTheTileRestartsTheChainForItsPicture) {
+  // PJ9: the items of a projective item's picture are judged with the chain of their own placements and a target map that
+  // is the translation of the window, so the pattern's anisotropic map is not in the stroke's chain.
+  World w;
+  GSHSCENE_Stroke_Style st;
+  gshscene_stroke_style_init(&st);
+  const GSHSCENE_Resource * style = nullptr;
+  ASSERT_EQ(gshscene_store_intern_stroke_style(w.s.store, &st, &style), GSHSCENE_OK);
+  Ref style_ref(style);
+  Ref stroked(make_picture(w.s.store, [&](GSHSCENE_List * l) {
+    EXPECT_EQ(gshscene_list_stroke(l, w.sq.get(), style, nullptr, nullptr, 0, 0.0), GSHSCENE_OK);
+  }));
+  const int32_t window[4] = {0, 0, 4, 4};
+  const double identity[9] = {1, 0, 0, 0, 1, 0, 0, 0, 1};
+  const double poly[6] = {0, 0, 4, 0, 4, 4};
+  Ref tile(make_picture(w.s.store, [&](GSHSCENE_List * l) {
+    EXPECT_EQ(gshscene_list_projective(l, stroked.get(), window, identity, poly, 3, GSHSCENE_IMAGE_FILTER_NEAREST,
+                  GSHSCENE_IMAGE_FILTER_NEAREST, 0, 0.0),
+        GSHSCENE_OK);
+  }));
+  GSHSCENE_Pattern anisotropic = w.base(tile.get());
+  anisotropic.map = scale_map(1.0, 4.0);
+  Ref pattern;
+  ASSERT_EQ(w.intern(anisotropic, &pattern), GSHSCENE_OK);
+  GSHSCENE_Sink_Caps caps = all_caps(true);
+  caps.flags |= GSHSCENE_CAP_PROJECTIVE;
+  caps.flags &= ~GSHSCENE_CAP_STROKE_EXPAND;
+  caps.stroke_native = GSHSCENE_STROKE_NATIVE_ALL & ~GSHSCENE_STROKE_NATIVE_WIDTH_LOCAL_ANISOTROPIC;
+  GSHGEOM_Map id;
+  gshgeom_map_identity(2, &id);
+  Unit unit(w.s.store, w.sq.get(), &id, pattern.get());
+  EXPECT_EQ(dispose(caps, unit.item).entry_class, (GSHSCENE_Entry_Class)0);
+}
+
 TEST(PatternSink, ASolidTintNeedsNoPaletteAndAMissingPaletteEntryComesBeforeATileThatIsRefused) {
   World w;
   GSHGEOM_Map fine = scale_map(2.0, 3.0);

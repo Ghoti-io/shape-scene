@@ -190,6 +190,48 @@ TEST(PatternOverflow, TheExtentIsTheCellWidenedToWhatTheTilePaints) {
   EXPECT_EQ(gshscene_pattern_extent(w.sq.get(), e), GSHSCENE_ERR_INVALID) << "not a pattern";
 }
 
+TEST(PatternOverflow, AProjectiveItemIsInTheExtentByTheImageOfItsPolygonNotByItsPicture) {
+  World w;
+  // The picture paints [0, 4]^2 of its own space, which is texels: the tile paints only the image of the polygon.
+  Ref inner = w.picture_of_square(nullptr);
+  const int32_t window[4] = {0, 0, 4, 4};
+  const double half[6] = {2, 2, 4, 2, 4, 4};
+  const double affine[9] = {2, 0, 6, 0, 2, 7, 0, 0, 1};
+  auto tile_of = [&](const double * h) {
+    return Ref(make_picture(w.s.store, [&](GSHSCENE_List * l) {
+      EXPECT_EQ(gshscene_list_projective(l, inner.get(), window, h, half, 3, GSHSCENE_IMAGE_FILTER_NEAREST,
+                    GSHSCENE_IMAGE_FILTER_NEAREST, 0, 0.0),
+          GSHSCENE_OK);
+    }));
+  };
+  Ref tile = tile_of(affine);
+  ASSERT_TRUE(tile.get());
+  Ref r;
+  double e[4];
+  ASSERT_EQ(w.intern(w.pattern(tile.get(), 2, 2, 1), &r), GSHSCENE_OK);
+  ASSERT_EQ(gshscene_pattern_extent(r.get(), e), GSHSCENE_OK);
+  EXPECT_EQ(e[0], 0.0);
+  EXPECT_EQ(e[1], 0.0);
+  EXPECT_EQ(e[2], 14.0) << "2 * 4 + 6";
+  EXPECT_EQ(e[3], 15.0) << "2 * 4 + 7";
+  // With a perspective divide, W = 1 - x / 8: (4, 4) lands on (8, 8).
+  const double perspective[9] = {1, 0, 0, 0, 1, 0, -0.125, 0, 1};
+  Ref foreshortened = tile_of(perspective);
+  ASSERT_EQ(w.intern(w.pattern(foreshortened.get(), 2, 2, 1), &r), GSHSCENE_OK);
+  ASSERT_EQ(gshscene_pattern_extent(r.get(), e), GSHSCENE_OK);
+  EXPECT_EQ(e[2], 8.0);
+  EXPECT_EQ(e[3], 8.0);
+  // An instance's map is over the homography.
+  GSHGEOM_Map move = translate(-20.0, 1.0);
+  Ref outer(make_picture(w.s.store, [&](GSHSCENE_List * l) { gshscene_list_instance(l, tile.get(), &move, 0, 0); }));
+  ASSERT_EQ(w.intern(w.pattern(outer.get(), 2, 2, 1), &r), GSHSCENE_OK);
+  ASSERT_EQ(gshscene_pattern_extent(r.get(), e), GSHSCENE_OK);
+  EXPECT_EQ(e[0], -10.0) << "2 * 2 + 6 - 20";
+  EXPECT_EQ(e[1], 0.0);
+  EXPECT_EQ(e[2], 2.0);
+  EXPECT_EQ(e[3], 16.0);
+}
+
 TEST(PatternOverflow, AStrokeIsOutsetByItsPenAndADeviceWidthIsUnknown) {
   World w;
   GSHSCENE_Stroke_Style st;
