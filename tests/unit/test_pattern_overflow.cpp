@@ -305,6 +305,128 @@ TEST(PatternOverflow, AHatchInTheTileHasNoKnownExtent) {
 
 namespace {
 
+GSHGEOM_Map scale_map(double sx, double sy) {
+  GSHGEOM_Map m;
+  gshgeom_map_scale(2, sx, sy, 1.0, &m);
+  return m;
+}
+
+/** A filter of one primitive of @p kind over the previous result (the source graphic), with the given region mode and region. */
+const GSHSCENE_Resource * filter_resource(GSHSCENE_Store * store, uint32_t kind, uint32_t region_mode, const double region[4]) {
+  static const GSHSCENE_Filter_Input previous = {GSHSCENE_FILTER_INPUT_PREVIOUS, 0};
+  GSHSCENE_Filter_Primitive prim;
+  std::memset(&prim, 0, sizeof prim);
+  prim.kind = kind;
+  prim.input_count = 1;
+  prim.inputs = &previous;
+  if (kind == GSHSCENE_FILTER_GAUSSIAN_BLUR) {
+    prim.sx = prim.sy = 2.0;
+  } else {
+    prim.dx = 9.0;  // an offset's reach
+    prim.dy = 7.0;
+  }
+  GSHSCENE_Filter f;
+  std::memset(&f, 0, sizeof f);
+  f.region_mode = region_mode;
+  if (region) {
+    std::memcpy(f.region, region, sizeof f.region);
+  }
+  f.color_space = GSHSCENE_FILTER_SPACE_LINEAR_RGB;
+  f.primitive_count = 1;
+  f.primitives = &prim;
+  const GSHSCENE_Resource * out = nullptr;
+  return gshscene_store_intern_filter(store, &f, &out) == GSHSCENE_OK ? out : nullptr;
+}
+
+}  // namespace
+
+TEST(PatternOverflow, AFilterPaintsInsideItsRegionAndThatIsInTheExtent) {
+  // A group of the square [0, 4]^2 whose filter reaches past it: a blur and an offset both take their source outside the square, and what
+  // they paint there is clipped by the filter's region and by nothing else (Filter Effects 1, the filter region).  Before the region was in
+  // the box the extent was the square, and the copies whose extent did not meet a pixel the filter had painted were never drawn.
+  World w;
+  const double region[4] = {-3, -2, 12, 10};  // x in [-3, 9], y in [-2, 8]
+  for (uint32_t kind : {(uint32_t)GSHSCENE_FILTER_GAUSSIAN_BLUR, (uint32_t)GSHSCENE_FILTER_OFFSET}) {
+    Ref filter(filter_resource(w.s.store, kind, GSHSCENE_FILTER_REGION_EXPLICIT, region));
+    ASSERT_TRUE(filter.get());
+    GSHSCENE_Group g = make_group(1.0);
+    g.filter = filter.get();
+    Ref tile(make_picture(w.s.store, [&](GSHSCENE_List * l) {
+      EXPECT_EQ(gshscene_list_group_push(l, &g, 0, 0.0), GSHSCENE_OK);
+      EXPECT_EQ(gshscene_list_fill(l, w.sq.get(), nullptr, GSHGEOM_FILL_NONZERO, nullptr, 0, 0), GSHSCENE_OK);
+      EXPECT_EQ(gshscene_list_group_pop(l), GSHSCENE_OK);
+    }));
+    ASSERT_TRUE(tile.get());
+    Ref r;
+    double e[4];
+    ASSERT_EQ(w.intern(w.pattern(tile.get(), 2, 2, 1), &r), GSHSCENE_OK);
+    ASSERT_EQ(gshscene_pattern_extent(r.get(), e), GSHSCENE_OK) << "an explicit region is known";
+    EXPECT_EQ(e[0], -3.0);
+    EXPECT_EQ(e[1], -2.0);
+    EXPECT_EQ(e[2], 9.0);
+    EXPECT_EQ(e[3], 8.0);
+  }
+}
+
+TEST(PatternOverflow, AFiltersRegionIsPutThroughTheMapsOfTheInstancesThatHoldIt) {
+  World w;
+  const double region[4] = {-3, -2, 12, 10};
+  Ref filter(filter_resource(w.s.store, GSHSCENE_FILTER_GAUSSIAN_BLUR, GSHSCENE_FILTER_REGION_EXPLICIT, region));
+  ASSERT_TRUE(filter.get());
+  GSHSCENE_Group g = make_group(1.0);
+  g.filter = filter.get();
+  Ref inner(make_picture(w.s.store, [&](GSHSCENE_List * l) {
+    EXPECT_EQ(gshscene_list_group_push(l, &g, 0, 0.0), GSHSCENE_OK);
+    EXPECT_EQ(gshscene_list_fill(l, w.sq.get(), nullptr, GSHGEOM_FILL_NONZERO, nullptr, 0, 0), GSHSCENE_OK);
+    EXPECT_EQ(gshscene_list_group_pop(l), GSHSCENE_OK);
+  }));
+  GSHGEOM_Map scale = scale_map(2.0, 3.0);
+  GSHGEOM_Map move = translate(100.0, -50.0);
+  Ref middle(make_picture(w.s.store, [&](GSHSCENE_List * l) { gshscene_list_instance(l, inner.get(), &scale, 0, 0); }));
+  Ref outer(make_picture(w.s.store, [&](GSHSCENE_List * l) { gshscene_list_instance(l, middle.get(), &move, 0, 0); }));
+  ASSERT_TRUE(outer.get());
+  Ref r;
+  double e[4];
+  ASSERT_EQ(w.intern(w.pattern(outer.get(), 2, 2, 1), &r), GSHSCENE_OK);
+  ASSERT_EQ(gshscene_pattern_extent(r.get(), e), GSHSCENE_OK);
+  // The region is [-3, 9] x [-2, 8] in the group's space: scaled by (2, 3), then moved, [94, 118] x [-56, -26]; the cell [0, 2]^2 is joined.
+  EXPECT_EQ(e[0], 0.0) << "the cell: the region starts at 2 * -3 + 100, past it";
+  EXPECT_EQ(e[1], -56.0) << "3 * -2 - 50";
+  EXPECT_EQ(e[2], 118.0) << "2 * 9 + 100";
+  EXPECT_EQ(e[3], 2.0) << "the cell: the region ends at 3 * 8 - 50, before it";
+}
+
+TEST(PatternOverflow, AFilterWhoseRegionIsAutoHasNoKnownExtentAndAnEmptyRegionDrawsNothing) {
+  World w;
+  const double none[4] = {0, 0, 0, 0};
+  Ref autof(filter_resource(w.s.store, GSHSCENE_FILTER_GAUSSIAN_BLUR, GSHSCENE_FILTER_REGION_AUTO, none));
+  ASSERT_TRUE(autof.get());
+  const double flat[4] = {-30, -30, 0, 50};  // a zero side: the group draws nothing (D-FL3)
+  Ref empty(filter_resource(w.s.store, GSHSCENE_FILTER_OFFSET, GSHSCENE_FILTER_REGION_EXPLICIT, flat));
+  ASSERT_TRUE(empty.get());
+  auto extent_of = [&](const GSHSCENE_Resource * filter, double e[4]) {
+    GSHSCENE_Group g = make_group(1.0);
+    g.filter = filter;
+    Ref tile(make_picture(w.s.store, [&](GSHSCENE_List * l) {
+      EXPECT_EQ(gshscene_list_group_push(l, &g, 0, 0.0), GSHSCENE_OK);
+      EXPECT_EQ(gshscene_list_fill(l, w.sq.get(), nullptr, GSHGEOM_FILL_NONZERO, nullptr, 0, 0), GSHSCENE_OK);
+      EXPECT_EQ(gshscene_list_group_pop(l), GSHSCENE_OK);
+    }));
+    Ref r;
+    EXPECT_EQ(w.intern(w.pattern(tile.get(), 2, 2, 1), &r), GSHSCENE_OK) << "unknown is not invalid: the pattern interns";
+    return gshscene_pattern_extent(r.get(), e);
+  };
+  double e[4];
+  EXPECT_EQ(extent_of(autof.get(), e), GSHSCENE_ERR_LIMIT) << "the sink derives the region, and a flood or a tile fills all of it";
+  ASSERT_EQ(extent_of(empty.get(), e), GSHSCENE_OK);
+  EXPECT_EQ(e[0], 0.0);
+  EXPECT_EQ(e[1], 0.0);
+  EXPECT_EQ(e[2], 4.0) << "the group's content only";
+  EXPECT_EQ(e[3], 4.0);
+}
+
+namespace {
+
 GSHSCENE_Sink_Caps caps_of(uint32_t flags) {
   GSHSCENE_Sink_Caps caps;
   std::memset(&caps, 0, sizeof caps);

@@ -462,8 +462,12 @@ foreground or palette damages the fills whose tile or tint reads it, through ins
 every lattice position, the copies composited in lattice order, later over earlier, and what is painted is still limited to the fill that uses
 the pattern. Which copies reach a pixel is decided by the pattern's *extent*, the cell widened to the box of everything the tile paints, found
 once when the pattern is interned from each fill's region, each stroke's region outset by its pen and each projective item's image of its
-polygon, under the maps of the instances that hold them. Clips and masks are ignored (a box too large costs copies, never pixels); a stroke with a device width, a hatch and a bound the maps cannot
-take have no known extent, and the unit is then drawn clipped and reported `APPROXIMATED`, `PATTERN_OVERFLOW`, as it is for a sink without
+polygon, and each filtered group's filter region, under the maps of the instances that hold them. A filter paints only inside its region
+(Filter Effects 1's filter region; D-FL3, FL20), however far a blur, an offset, a tile or a flood would take its source, so an `EXPLICIT`
+region, taken in the space of the group's items (D-FL2) and put through the instances' maps, bounds all that the filter paints, and the content
+of the group is in the box by its own units. Clips and masks are ignored (a box too large costs copies, never pixels); a stroke with a device
+width, a hatch, a filter whose region is `AUTO` (the sink derives it from the content and the primitives' reach, and a flood or a tile fills all of
+it) and a bound the maps cannot take have no known extent, and the unit is then drawn clipped and reported `APPROXIMATED`, `PATTERN_OVERFLOW`, as it is for a sink without
 `CAP_PATTERN_OVERFLOW`. The field is in the hash and the dump only when 1, so a clipped pattern is the handle and the text it always was.
 Resvg, Inkscape, Chrome and Firefox all clip the tile whatever the attribute says, so no oracle draws it; the definition is SVG 2's text and the
 gates are references derived by hand.

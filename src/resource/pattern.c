@@ -404,12 +404,50 @@ static GSHSCENE_Result box_add_projective(const GSHSCENE_Item * unit, const GSHG
 }
 
 /**
+ * Add to @p box what the filter of @p unit (a group push) can paint: its region, under the @p count maps of the instances that
+ * hold the group (D-FL2: the filter's space is the group's items' space and no map of the group's own is carried).  The filter's
+ * result is clipped to its region (Filter Effects 1, the filter region; D-FL3, FL20), so the region bounds the whole of it
+ * however far a blur, an offset, a tile, a flood or a light would have taken the source; the content the group holds is in the
+ * box by its own units.  A region with an empty side draws nothing.  An `AUTO` region is the sink's to derive from the content
+ * and the primitives' reach (a flood or a tile fills all of it), so what it paints is not bounded here: ::GSHSCENE_ERR_UNSUPPORTED.
+ */
+static GSHSCENE_Result box_add_filter(const GSHSCENE_Item * unit, const GSHGEOM_Map * maps, size_t count, GSHGEOM_Bounds * box) {
+  GSHSCENE_Filter filter;
+  if (gshscene_resource_filter(unit->group.filter, &filter) != GSHSCENE_OK) {
+    return GSHSCENE_ERR_UNSUPPORTED;
+  }
+  if (filter.region_mode != GSHSCENE_FILTER_REGION_EXPLICIT) {
+    return GSHSCENE_ERR_UNSUPPORTED;
+  }
+  if (!(filter.region[2] > 0.0) || !(filter.region[3] > 0.0)) {
+    return GSHSCENE_OK;
+  }
+  GSHGEOM_Map composed;
+  GSHGEOM_Bounds region, b;
+  memset(&region, 0, sizeof region);
+  region.min.x = filter.region[0];
+  region.min.y = filter.region[1];
+  region.max.x = filter.region[0] + filter.region[2];
+  region.max.y = filter.region[1] + filter.region[3];
+  if (count == 0) {
+    gshgeom_map_identity(2, &composed); /* a group that no instance holds: its space is the tile's */
+  }
+  if (!gshscene_finite(region.max.x) || !gshscene_finite(region.max.y) ||
+      (count != 0 && gshgeom_map_compose_chain(maps, count, NULL, &composed) != GSHGEOM_OK) ||
+      box_mapped(&composed, &region, &b) != GSHSCENE_OK) {
+    return GSHSCENE_ERR_UNSUPPORTED;
+  }
+  box_add(box, &b);
+  return GSHSCENE_OK;
+}
+
+/**
  * PT15: a conservative box, in the tile's own space, of everything the tile can paint: each fill's region and each stroke's
- * region outset by its pen (SK10) and each projective item's image of its polygon (PJ5), under the maps of the instances that
- * hold it.  Clips and masks are ignored (a box that is too large costs
+ * region outset by its pen (SK10), each projective item's image of its polygon (PJ5) and each filtered group's filter region,
+ * under the maps of the instances that hold it.  Clips and masks are ignored (a box that is too large costs
  * copies, never pixels).  ::GSHSCENE_OK with @p box possibly empty, or a non-OK result when some unit's extent is not known: a
- * device-width pen (its outset depends on the whole chain to the target), a hatch, a bound the maps cannot take, or a tile
- * nested past the levels the walk has.
+ * device-width pen (its outset depends on the whole chain to the target), a hatch, a filter whose region is `AUTO`, a bound
+ * the maps cannot take, or a tile nested past the levels the walk has.
  */
 static GSHSCENE_Result tile_box(const GSHSCENE_Resource * tile_resource, GSHGEOM_Bounds * box) {
   const GSHSCENE_List * tile = gshscene_resource_picture(tile_resource);
@@ -467,6 +505,12 @@ static GSHSCENE_Result tile_box(const GSHSCENE_Resource * tile_resource, GSHGEOM
       }
       walk.pending = 1; /* its picture paints texels, not the tile: the walk steps over it */
       continue;
+    }
+    if (unit->kind == GSHSCENE_ITEM_GROUP_PUSH && unit->group.filter) {
+      const GSHSCENE_Result added = box_add_filter(unit, maps, prefix, box);
+      if (added != GSHSCENE_OK) {
+        return added;
+      }
     }
     base[count] = prefix + level_maps(unit, maps + prefix);
   }
