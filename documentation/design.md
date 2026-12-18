@@ -20,6 +20,16 @@ The dependency rules and the determinism gates that bind this library are in the
 comment and in `tools/`: `check-fp-contract`, `check-edges`, `check-libm` and `check-no-x87`, each shown
 to fail on a planted violation by `make check-gates`.
 
+The tests are shown to fail on planted defects by `make check-planted` (`tools/check-planted.py`): each plant is one literal
+replacement in a source or a public header, and one of the tests it names must fail on the library built with it, while the
+unplanted build passes them all.  The generated plants (`tools/scene-plants.json`, `tools/sink-plants.json`) are addressed by
+the line their text is on.  A plant that does not apply to the sources as they are proves nothing, so `make check-plant-anchors`,
+which is part of `make test` and builds nothing, applies every plant to the text it names and fails, naming the plant, when that
+text occurs other than once, when the replacement changes nothing, or when a test it names does not exist; it is itself shown to
+refuse a no-op, a never-matching, an ambiguous and a moved anchor.  After a source edit moves lines, `tools/relocate-plants.py`
+puts the line-addressed plants back and takes out, with the reason, the ones whose line was edited, and
+`tools/gen-scene-plants.py --lines` writes the candidates for the edited lines, to be swept and kept when a test catches them.
+
 ## Resources
 
 A resource is immutable content, held by handle. `GSHSCENE_Store` interns by content: the table is

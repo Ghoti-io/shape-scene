@@ -267,7 +267,7 @@
 "bk-156-del",
 "srcl",
 "src/resource/stroke.c",
-"156:out->dash_offset = 0.0;",
+"167:out->dash_offset = 0.0;",
 ";",
 [
 "testStroke",
@@ -288,7 +288,7 @@
 "bk-157-del",
 "srcl",
 "src/resource/stroke.c",
-"157:out->dash_scope = GSHSCENE_STROKE_DASH_PER_SUBPATH;",
+"168:out->dash_scope = GSHSCENE_STROKE_DASH_PER_SUBPATH;",
 ";",
 [
 "testStroke",
@@ -309,7 +309,7 @@
 "bk-246-lt",
 "srcl",
 "src/resource/stroke.c",
-"246:<",
+"302:<",
 "<=",
 [
 "testStroke",
@@ -330,7 +330,7 @@
 "bk-282-str",
 "srcl",
 "src/resource/stroke.c",
-"282:w",
+"341:w",
 "Z",
 [
 "testStroke",
@@ -351,7 +351,7 @@
 "bk-289-str",
 "srcl",
 "src/resource/stroke.c",
-"289:j",
+"348:j",
 "Z",
 [
 "testStroke",
@@ -372,7 +372,7 @@
 "bk-294-str",
 "srcl",
 "src/resource/stroke.c",
-"294:c",
+"342:c",
 "Z",
 [
 "testStroke",
@@ -414,7 +414,7 @@
 "bk-302-str",
 "srcl",
 "src/resource/stroke.c",
-"302:d",
+"361:d",
 "Z",
 [
 "testStroke",
@@ -435,7 +435,7 @@
 "bk-307-str",
 "srcl",
 "src/resource/stroke.c",
-"307:a",
+"366:a",
 "Z",
 [
 "testStroke",
@@ -456,7 +456,7 @@
 "bk-308-str",
 "srcl",
 "src/resource/stroke.c",
-"308:d",
+"361:d",
 "Z",
 [
 "testStroke",
@@ -497,37 +497,8 @@
 "bl-512-del",
 "srcl",
 "src/list/list.c",
-"512:out->composite = GSHSCENE_COMPOSITE_SRC_OVER;",
+"515:out->composite = GSHSCENE_COMPOSITE_SRC_OVER;",
 ";",
-[
-"testBytes",
-"testCore",
-"testStore",
-"testScene_limits",
-"testOrder",
-"testList",
-"testColor",
-"testDump",
-"testComposite",
-"testPaint_scene",
-"testEmit",
-"testPalette",
-"testGradient",
-"testColor_bound",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"testImage_paint",
-"testMask"
-]
-],
-[
-"bl-929-gt",
-"srcl",
-"src/list/list.c",
-"929:re > li",
-"re >= li",
 [
 "testBytes",
 "testCore",
@@ -555,7 +526,7 @@
 "rp-250-gt",
 "srcl",
 "src/sink/report.c",
-"250:nt > re",
+"273:nt > re",
 "nt >= re",
 [
 "testDump_sink",
@@ -577,7 +548,7 @@
 "rp-298-lt",
 "srcl",
 "src/sink/report.c",
-"298:<",
+"322:<",
 "<=",
 [
 "testDump_sink",
@@ -599,7 +570,7 @@
 "ds-278-gt",
 "srcl",
 "src/sink/dump_sink.c",
-"278:>",
+"291:>",
 ">=",
 [
 "testDump_sink",
@@ -621,7 +592,7 @@
 "ds-280-gt",
 "srcl",
 "src/sink/dump_sink.c",
-"280:>",
+"293:>",
 ">=",
 [
 "testDump_sink",
@@ -643,7 +614,7 @@
 "ds-422-lt",
 "srcl",
 "src/sink/dump_sink.c",
-"422:<",
+"435:<",
 "<=",
 [
 "testDump_sink",
@@ -665,7 +636,7 @@
 "ds-629-gt",
 "srcl",
 "src/sink/dump_sink.c",
-"629:>",
+"635:>",
 ">=",
 [
 "testDump_sink",
@@ -709,7 +680,7 @@
 "ds-631-lt",
 "srcl",
 "src/sink/dump_sink.c",
-"631:<",
+"637:<",
 "<=",
 [
 "testDump_sink",
@@ -731,7 +702,7 @@
 "ds-632-lt",
 "srcl",
 "src/sink/dump_sink.c",
-"632:<",
+"645:<",
 "<=",
 [
 "testDump_sink",
@@ -753,7 +724,7 @@
 "ds-642-lt",
 "srcl",
 "src/sink/dump_sink.c",
-"642:<",
+"644:<",
 "<=",
 [
 "testDump_sink",
@@ -775,7 +746,7 @@
 "ds-643-lt",
 "srcl",
 "src/sink/dump_sink.c",
-"643:<",
+"645:<",
 "<=",
 [
 "testDump_sink",
@@ -797,7 +768,7 @@
 "ds-644-gt",
 "srcl",
 "src/sink/dump_sink.c",
-"644:>",
+"657:>",
 ">=",
 [
 "testDump_sink",
@@ -819,7 +790,7 @@
 "ds-645-gt",
 "srcl",
 "src/sink/dump_sink.c",
-"645:>",
+"658:>",
 ">=",
 [
 "testDump_sink",

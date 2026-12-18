@@ -17,6 +17,15 @@ the tests that are meant to catch it against the result, and requires one of
 them to fail.  The unplanted build is the control: every test must pass on it,
 which is what makes a failure mean the defect and not the build.
 
+A plant that does not apply proves nothing, and one that stops applying after a source edit looks like any other until the
+sweep reaches it.  So every run begins by applying each plant's replacement to the text it names, with no build:
+``python3 tools/check-planted.py --anchors`` (``make check-plant-anchors``, in ``make test``) fails, naming each plant, when the
+text occurs other than once (the line's fragment, for a line-addressed plant), when the replacement changes nothing but
+whitespace, when the file or a test named is not there, when an id is used twice, and when tools/argued-plants.json or
+tools/equivalent-plants.json names a plant that is not one.  ``--anchors-selftest`` shows the check refusing each of these.
+When the line-addressed plants of tools/scene-plants.json and tools/sink-plants.json have only moved, tools/relocate-plants.py
+puts them back; one whose line was edited needs the generator (tools/gen-scene-plants.py) and a sweep.
+
 A plant is a replacement in a source file (``src``) or in a public header
 (``hdr``: the whole library is rebuilt with the changed header ahead of the
 real one on the include path; the tests keep the real one, which is how a
@@ -567,9 +576,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
+# --anchors and --anchors-selftest build nothing and need none of the build's environment: they only read the sources.
+ANCHORS = "--anchors" in sys.argv or "--anchors-selftest" in sys.argv
+
+
 def env(name, default=None):
     value = os.environ.get(name, default)
     if value is None:
+        if ANCHORS:
+            return ""
         sys.exit("check-planted: %s is not set (run it with `make check-planted`)" % name)
     return value
 
@@ -668,7 +683,7 @@ PLANTS = [
     ('st-store-unref-keeps-store', 'src', ST, '  GCU_MUTEX_DESTROY(store->lock);\n  gshscene_free(&alloc, store);', '  GCU_MUTEX_DESTROY(store->lock);', S),
     ('st-create-null-out', 'src', ST, '  if (!out) {\n    return GSHSCENE_ERR_INVALID;\n  }\n  if (limits && limits->max_clip_members > GSHSCENE_CLIP_MEMBERS_CEILING) {', '  if (limits && limits->max_clip_members > GSHSCENE_CLIP_MEMBERS_CEILING) {', S),
     ('st-create-default-alloc', 'src', ST, '  if (!alloc) {\n    alloc = gshscene_allocator_default();\n  }\n  GSHSCENE_Store * store', '  GSHSCENE_Store * store', S),
-    ('st-create-store-oom', 'src', ST, '  if (!store) {\n    return GSHSCENE_ERR_OOM;\n  }\n  store->alloc = *alloc;', '  store->alloc = *alloc;', S),
+    ('st-create-store-oom', 'src', ST, '  if (!store) {\n    return GSHSCENE_ERR_OOM;\n  }\n  store->serial = next_serial();', '  store->serial = next_serial();', S),
     ('st-create-buckets-oom-leaks-store', 'src', ST, '  if (!store->buckets) {\n    gshscene_free(&store->alloc, store);\n    return GSHSCENE_ERR_OOM;\n  }', '  if (!store->buckets) {\n    return GSHSCENE_ERR_OOM;\n  }', S),
     ('st-create-ignores-limits', 'src', ST, '  gshscene_limits_effective(limits, &store->limits);', '  (void)limits;\n  gshscene_limits_default(&store->limits);', S + R),
     ('st-create-index-fn', 'src', ST, '  store->index_fn = index_hash;\n', '  (void)index_hash;\n', S),
@@ -709,11 +724,11 @@ PLANTS = [
     ('st-intern-second-hit-uncounted', 'src', ST, '    store->hits++;\n    GCU_MUTEX_UNLOCK(store->lock);\n    gshscene_store_discard_resource(built);\n    *out = found;', '    GCU_MUTEX_UNLOCK(store->lock);\n    gshscene_store_discard_resource(built);\n    *out = found;', S),
     ('st-intern-no-second-lookup', 'src', ST, '  found = lookup(store, probe, index);\n  if (found) {\n    store->hits++;\n    GCU_MUTEX_UNLOCK(store->lock);\n    gshscene_store_discard_resource(built);', '  found = NULL;\n  if (found) {\n    store->hits++;\n    GCU_MUTEX_UNLOCK(store->lock);\n    gshscene_store_discard_resource(built);', S),
     ('st-intern-second-hit-leaks-built', 'src', ST, '    GCU_MUTEX_UNLOCK(store->lock);\n    gshscene_store_discard_resource(built);\n    *out = found;', '    GCU_MUTEX_UNLOCK(store->lock);\n    *out = found;', S),
-    ('st-intern-limit-inclusive', 'src', ST, '  if (store->live >= store->limits.max_resources || !fits(store, probe->bytes)) {', '  if (store->live > store->limits.max_resources || !fits(store, probe->bytes)) {', S),
-    ('st-intern-limit-ignored', 'src', ST, '  if (store->live >= store->limits.max_resources || !fits(store, probe->bytes)) {', '  if (0 || !fits(store, probe->bytes)) {', S),
+    ('st-intern-limit-inclusive', 'src', ST, 'store->live >= store->limits.max_resources ||', 'store->live > store->limits.max_resources ||', S),
+    ('st-intern-limit-ignored', 'src', ST, 'if (store->live >= store->limits.max_resources || !fits(store, probe->bytes) ||', 'if (0 || !fits(store, probe->bytes) ||', S),
     ('st-intern-limit-leaks-built', 'src', ST, '    GCU_MUTEX_UNLOCK(store->lock);\n    gshscene_store_discard_resource(built);\n    return GSHSCENE_ERR_LIMIT;', '    GCU_MUTEX_UNLOCK(store->lock);\n    return GSHSCENE_ERR_LIMIT;', S),
     ('st-intern-limit-wrong-code', 'src', ST, '    gshscene_store_discard_resource(built);\n    return GSHSCENE_ERR_LIMIT;', '    gshscene_store_discard_resource(built);\n    return GSHSCENE_ERR_OOM;', S),
-    ('st-intern-id-from-zero', 'src', ST, '  built->id = ++store->next_id;', '  built->id = store->next_id++;', S),
+    ('st-intern-id-from-zero', 'src', ST, 'built->id = (store->serial << 32) | ++store->next_id;', 'built->id = (store->serial << 32) | store->next_id++;', S),
     ('st-intern-no-link', 'src', ST, '  built->next = store->buckets[slot];\n', '', S),
     ('st-intern-no-live', 'src', ST, '  store->live++;\n', '', S),
     ('st-intern-grow-eager', 'src', ST, '  if (store->live > store->bucket_count) {\n    grow(store);\n  }', '  if (store->live >= store->bucket_count) {\n    grow(store);\n  }', S),
@@ -994,7 +1009,7 @@ PLANTS = [
     ('ls-append-no-expansion', 'src', LS, '  list->expansion = total;\n', '', L),
     ('ls-append-picture-depth-compare', 'src', LS, '  if (item_picture_depth(item) > list->picture_depth) {', '  if (item_picture_depth(item) < list->picture_depth) {', R),
     ('ls-append-picture-depth-store', 'src', LS, '    list->picture_depth = item_picture_depth(item);', '    list->picture_depth = 0;', R),
-    ('ls-append-picture-depth-kind', 'src', LS, '  if (item->kind == GSHSCENE_ITEM_INSTANCE) {\n    return item->resource->u.picture.depth;', '  if (item->resource) {\n    return item->resource->u.picture.depth;', L + R),
+    ('ls-append-picture-depth-kind', 'src', LS, '  if (item->kind == GSHSCENE_ITEM_INSTANCE || item->kind == GSHSCENE_ITEM_PROJECTIVE) {\n    return item->resource->u.picture.depth;', '  if (item->resource) {\n    return item->resource->u.picture.depth;', L + R),
     ('ls-check-resource-null', 'src', LS, '  if (!resource || resource->store != list->store) {\n    return GSHSCENE_ERR_INVALID;\n  }\n  if (resource->kind == GSHSCENE_RESOURCE_PATH', '  if (resource->store != list->store) {\n    return GSHSCENE_ERR_INVALID;\n  }\n  if (resource->kind == GSHSCENE_RESOURCE_PATH', L),
     ('ls-check-resource-store', 'src', LS, '  if (!resource || resource->store != list->store) {', '  (void)list;\n  if (!resource) {', L),
     ('ls-check-resource-path', 'src', LS, 'resource->kind == GSHSCENE_RESOURCE_PATH && (takes & TAKES_PATH)', 'resource->kind == GSHSCENE_RESOURCE_PATH', L),
@@ -1043,9 +1058,9 @@ PLANTS = [
     ('ls-group-push-closed', 'src', LS, 'GSHSCENE_Result gshscene_list_group_push(GSHSCENE_List * list, const GSHSCENE_Group * group, int32_t layer, double depth) {\n  if (!list || list->closed) {', 'GSHSCENE_Result gshscene_list_group_push(GSHSCENE_List * list, const GSHSCENE_Group * group, int32_t layer, double depth) {\n  if (!list) {', L),
     ('ls-group-push-layer', 'src', LS, '  item.layer = layer;\n  result = list_append(list, &item);\n  if (result == GSHSCENE_OK) {\n    list->stack[list->depth++] = PUSH_GROUP;', '  (void)layer;\n  result = list_append(list, &item);\n  if (result == GSHSCENE_OK) {\n    list->stack[list->depth++] = PUSH_GROUP;', L),
     ('ls-group-push-kind', 'src', LS, '    list->stack[list->depth++] = PUSH_GROUP;', '    list->stack[list->depth++] = PUSH_CLIP;', L),
-    ('ls-instance-resource-check', 'src', LS, '  GSHSCENE_Result result = check_resource(list, picture, TAKES_PICTURE);', '  GSHSCENE_Result result = GSHSCENE_OK;', L),
-    ('ls-instance-resource', 'src', LS, '  item.resource = picture;\n  item.layer = layer;', '  item.layer = layer;', L),
-    ('ls-instance-layer', 'src', LS, '  item.resource = picture;\n  item.layer = layer;', '  item.resource = picture;\n  (void)layer;', L),
+    ('ls-instance-resource-check', 'src', LS, '  item_init(&item, GSHSCENE_ITEM_INSTANCE);\n  GSHSCENE_Result result = check_resource(list, picture, TAKES_PICTURE);', '  item_init(&item, GSHSCENE_ITEM_INSTANCE);\n  GSHSCENE_Result result = GSHSCENE_OK;', L),
+    ('ls-instance-resource', 'src', LS, '    return result;\n  }\n  item.resource = picture;\n  item.layer = layer;', '    return result;\n  }\n  item.layer = layer;', L),
+    ('ls-instance-layer', 'src', LS, '    return result;\n  }\n  item.resource = picture;\n  item.layer = layer;', '    return result;\n  }\n  item.resource = picture;\n  (void)layer;', L),
     ('ls-is-closed-null', 'src', LS, '  return list ? list->closed : 0;', '  return list->closed;', L),
     ('ls-count-null', 'src', LS, '  return list ? list->count : 0;', '  return list->count;', L),
     ('ls-item-null', 'src', LS, '  if (!list || !out || index >= list->count) {', '  if (!out || index >= list->count) {', L),
@@ -1054,7 +1069,7 @@ PLANTS = [
     ('ls-expansion-null', 'src', LS, '  return list ? list->expansion : 0;', '  return list->expansion;', L),
     ('ls-bytes-null', 'src', LS, '  return list ? list->bytes : 0;', '  return list->bytes;', L),
     ('ls-copy-limits', 'src', LS, 'gshscene_list_create_effective(alloc, &source->limits, source->store, &copy);', 'gshscene_list_create_effective(alloc, &(GSHSCENE_Limits){0}, source->store, &copy);', R),
-    ('ls-copy-last-item', 'src', LS, '  for (size_t i = 0; result == GSHSCENE_OK && i < source->count; i++) {\n    result = list_append(copy, item_at(source, i));', '  for (size_t i = 0; result == GSHSCENE_OK && i + 1 < source->count; i++) {\n    result = list_append(copy, item_at(source, i));', R),
+    ('ls-copy-last-item', 'src', LS, '  for (size_t i = 0; result == GSHSCENE_OK && i < source->count; i++) {', '  for (size_t i = 0; result == GSHSCENE_OK && i + 1 < source->count; i++) {', R),
     ('ls-copy-closed', 'src', LS, '  copy->closed = 1;\n  *out = copy;', '  *out = copy;', R),
     ('ls-eq-map-dim', 'src', LS, '  if (a->dim != b->dim || a->kind != b->kind) {', '  if (a->kind != b->kind) {', L),
     ('ls-eq-map-kind', 'src', LS, '  if (a->dim != b->dim || a->kind != b->kind) {', '  if (a->dim != b->dim) {', L),
@@ -1159,8 +1174,8 @@ PLANTS += [
 ]
 PLANTS += [
     ('vs-hash-kind', 'src', IH, '#define VERSION_HASH_KIND UINT32_C(0x4e454353)', '#define VERSION_HASH_KIND UINT32_C(0x4e454354)', ["testScene_dump"]),
-    ('df-range-limit-high', 'src', DF, '#define RANGE_LIMIT 4.0e18', '#define RANGE_LIMIT 4.0e30', ["testDiff"]),
-    ('df-range-limit-low', 'src', DF, '#define RANGE_LIMIT 4.0e18', '#define RANGE_LIMIT 4.0e3', ["testDiff"]),
+    ('df-range-limit-high', 'src', 'src/rounding.h', '#define RANGE_LIMIT 4.0e18', '#define RANGE_LIMIT 4.0e30', ["testDiff"]),
+    ('df-range-limit-low', 'src', 'src/rounding.h', '#define RANGE_LIMIT 4.0e18', '#define RANGE_LIMIT 4.0e3', ["testDiff"]),
 ]
 
 
@@ -1346,7 +1361,7 @@ PLANTS += [
     ('ls-hash-clip-depth', 'src', LS, '        gshgeom_hash_u8(&h, (uint8_t)item->fill_rule);\n        gshgeom_hash_i32(&h, item->layer);\n        gshgeom_hash_f64(&h, item->depth);\n        break;\n      case GSHSCENE_ITEM_GROUP_PUSH:', '        gshgeom_hash_u8(&h, (uint8_t)item->fill_rule);\n        gshgeom_hash_i32(&h, item->layer);\n        break;\n      case GSHSCENE_ITEM_GROUP_PUSH:', D),
     ('ls-hash-group-blend', 'src', LS, '        gshscene_space_hash(&h, &item->group.blend_space);\n        gshscene_group_hash_composite(', '        gshscene_group_hash_composite(', D),
     ('ls-hash-group-composite-width', 'src', LS, '    gshgeom_hash_u8(h, (uint8_t)composite); /* the spelling', '    gshgeom_hash_u32(h, (uint32_t)composite); /* the spelling', D),
-    ('ls-hash-group-composite', 'src', LS, '        gshscene_group_hash_composite(&h, item->group.composite, item->group.isolation, item->group.knockout,\n            item->group.soft_mask, &item->group.soft_mask_map);\n', '', D),
+    ('ls-hash-group-composite', 'src', LS, '        gshscene_group_hash_composite(&h, item->group.composite, item->group.isolation, item->group.knockout,\n            item->group.soft_mask, &item->group.soft_mask_map, item->group.filter, item->group.filter_mode);\n', '', D),
     ('ls-hash-group-ordering-width', 'src', LS, '        gshgeom_hash_u32(&h, item->group.ordering);\n        gshgeom_hash_i32(&h, item->layer);', '        gshgeom_hash_u8(&h, (uint8_t)item->group.ordering);\n        gshgeom_hash_i32(&h, item->layer);', D),
     ('ls-hash-group-depth', 'src', LS, '        gshgeom_hash_i32(&h, item->layer);\n        gshgeom_hash_f64(&h, item->depth);\n        break;\n      case GSHSCENE_ITEM_INSTANCE:', '        gshgeom_hash_i32(&h, item->layer);\n        break;\n      case GSHSCENE_ITEM_INSTANCE:', D),
     ('ls-hash-instance-layer', 'src', LS, '      case GSHSCENE_ITEM_INSTANCE:\n        hash_resource_and_map(&h, item);\n        gshgeom_hash_i32(&h, item->layer);\n        gshgeom_hash_f64(&h, item->depth);\n        break;', '      case GSHSCENE_ITEM_INSTANCE:\n        hash_resource_and_map(&h, item);\n        gshgeom_hash_f64(&h, item->depth);\n        break;', D),
@@ -1585,7 +1600,7 @@ PLANTS += [
     ('hdr-target-kinds', 'hdr', HS, '  GSHSCENE_TARGET_STREAM = 2,', '  GSHSCENE_TARGET_STREAM = 5,', SINKT),
     ('hdr-seamless', 'hdr', HS, '#define GSHSCENE_TARGET_SEAMLESS (UINT32_C(1) << 0)', '#define GSHSCENE_TARGET_SEAMLESS (UINT32_C(1) << 3)', SINKT),
     ('hdr-render-strict', 'hdr', HS, '#define GSHSCENE_RENDER_STRICT (UINT32_C(1) << 0)', '#define GSHSCENE_RENDER_STRICT (UINT32_C(1) << 2)', SINKT),
-    ('hdr-cap-flags', 'hdr', HS, '#define GSHSCENE_CAP_FLAGS_ALL ((UINT32_C(1) << 20) - 1)', '#define GSHSCENE_CAP_FLAGS_ALL ((UINT32_C(1) << 19) - 1)', SINKT),
+    ('hdr-cap-flags', 'hdr', HS, '#define GSHSCENE_CAP_FLAGS_ALL ((UINT32_C(1) << 25) - 1)', '#define GSHSCENE_CAP_FLAGS_ALL ((UINT32_C(1) << 24) - 1)', SINKT),
     ('hdr-cancel-units', 'hdr', HS, '  GSHSCENE_CANCEL_BEFORE_SUBMIT = 2,', '  GSHSCENE_CANCEL_BEFORE_SUBMIT = 3,', SINKT),
     ('rp-tag', 'src', RP, '#define REPORT_TAG UINT32_C(0x54525052)', '#define REPORT_TAG UINT32_C(0x54525053)', ['testDump_sink']),
     ('rp-format', 'src', RP, '#define REPORT_FORMAT 1u', '#define REPORT_FORMAT 2u', ['testDump_sink']),
@@ -1714,7 +1729,7 @@ PLANTS += [
     ('pal-plan-kind', 'src', SK, '  if (painted && item->paint.kind == GSHSCENE_PAINT_PALETTE) {', '  if (painted) {', PT + ["testDump_sink"]),
     ('pal-plan-reason', 'src', SK, 'palette, &resolved) != GSHSCENE_OK) {\n      d.entry_class = GSHSCENE_ENTRY_REFUSED;\n      d.reason = GSHSCENE_REASON_PALETTE_ENTRY;', 'palette, &resolved) != GSHSCENE_OK) {\n      d.entry_class = GSHSCENE_ENTRY_REFUSED;\n      d.reason = GSHSCENE_REASON_ITEM_KIND;', PT + ["testDump_sink"]),
     ('pal-plan-refuse', 'src', SK, '    if (gshscene_paint_resolve(&item->paint, &unused, palette, &resolved) != GSHSCENE_OK) {', '    if (0 && gshscene_paint_resolve(&item->paint, &unused, palette, &resolved) != GSHSCENE_OK) {', PT + ["testDump_sink"]),
-    ('pal-plan-list', 'src', SK, '&job->caps, item, maps, outer, &job->target.map, &job->target_space, gshscene_list_palette(list));', '&job->caps, item, maps, outer, &job->target.map, &job->target_space, NULL);', ["testDump_sink"]),
+    ('pal-plan-list', 'src', SK, '&job->caps, item, mp, no, target, &job->target_space, gshscene_list_palette(list));', '&job->caps, item, mp, no, target, &job->target_space, NULL);', ["testDump_sink"]),
     ('pal-test-sink-list', 'src', DS, '&run->job->target.map,\n      &run->job->target_space, gshscene_list_palette(run->job->request.list));', '&run->job->target.map,\n      &run->job->target_space, NULL);', ["testDump_sink"]),
     # truncate
     ('tr-closed', 'src', LS, '  if (!list || list->closed || count > list->count) {', '  if (!list || count > list->count) {', PT),
@@ -1723,9 +1738,9 @@ PLANTS += [
     ('tr-set-count', 'src', LS, '  list->count = count;\n  /* What recording', '  /* What recording', PT),
     ('tr-depth', 'src', LS, '  list->expansion = 0;\n  list->depth = 0;\n  for (size_t i = 0; i < count; i++) {', '  list->expansion = 0;\n  for (size_t i = 0; i < count; i++) {', PT),
     ('tr-expansion', 'src', LS, '  list->expansion = 0;\n  list->depth = 0;\n  for (size_t i = 0; i < count; i++) {', '  list->depth = 0;\n  for (size_t i = 0; i < count; i++) {', PT),
-    ('tr-nonflat', 'src', LS, '    note_item(list, item);\n    int instance', '    int instance', PT),
+    ('tr-nonflat', 'src', LS, '    note_item(list, item);\n    size_t picture = item_picture_depth(item);', '    size_t picture = item_picture_depth(item);', PT),
     ('tr-picture-depth', 'src', LS, '    list->picture_depth = picture > list->picture_depth ? picture : list->picture_depth;', '    (void)picture;', PT + ["testResource"]),
-    ('tr-instance-weight', 'src', LS, 'instance ? saturating_add(1u, gshscene_list_expansion(gshscene_resource_picture(item->resource))) : 1u);', '(instance && 0) ? 0u : 1u);', PT),
+    ('tr-instance-weight', 'src', LS, 'item->kind == GSHSCENE_ITEM_INSTANCE ? saturating_add(1u, gshscene_list_expansion(gshscene_resource_picture(item->resource))) : 1u);', '(item->kind == GSHSCENE_ITEM_INSTANCE && 0) ? 0u : 1u);', PT),
     ('tr-push', 'src', LS, '      list->stack[list->depth++] = item->kind == GSHSCENE_ITEM_CLIP_PUSH ? PUSH_CLIP : PUSH_GROUP;', '      list->stack[list->depth++] = PUSH_GROUP;', PT),
     ('tr-pop', 'src', LS, '    } else if (item->kind == GSHSCENE_ITEM_CLIP_POP || item->kind == GSHSCENE_ITEM_GROUP_POP) {\n      list->depth--;', '    } else if (item->kind == GSHSCENE_ITEM_CLIP_POP) {\n      list->depth--;', PT),
     # fixed.c
@@ -1872,9 +1887,9 @@ PLANTS += [
     ('gl-note-none-reports', 'src', GL, '  if (route->hint_mode == GSHSCENE_HINT_NONE) {\n    return;\n  }', '', GLT),
     ('gl-note-limit-is-unavailable', 'src', GL, '  if (result == GSHSCENE_ERR_LIMIT) {\n    note_set(note, GSHSCENE_ENTRY_REFUSED, GSHSCENE_REASON_RESOURCE_LIMIT);', '  if (0) {\n    note_set(note, GSHSCENE_ENTRY_REFUSED, GSHSCENE_REASON_RESOURCE_LIMIT);', ['testGlyph']),
     ('gl-note-oom-is-a-refusal', 'src', GL, '  if (result == GSHSCENE_ERR_OOM) {\n    return result;\n  }\n  if (result == GSHSCENE_ERR_LIMIT)', '  if (result == GSHSCENE_ERR_LIMIT)', ['testGlyph']),
-    ('rule-S6-glyph-route', 'src', SK, '    if (!tile_refused && plan_route(job, item, maps, outer + 1, &route) && route.entry_class) {', '    if (0) {', GLT + ['testSink']),
-    ('rule-S6-glyph-instance-maps', 'src', SK, "      int is_mask = item->kind == GSHSCENE_ITEM_GROUP_PUSH;\n      maps[outer] = is_mask ? item->group.soft_mask_map : item->map;", "      int is_mask = item->kind == GSHSCENE_ITEM_GROUP_PUSH;", GLT),
-    ('rule-S6-glyph-target-map', 'src', SK, '  if (gshgeom_map_compose_chain(maps, count, &job->target.map, &composed) != GSHGEOM_OK) {', '  if (gshgeom_map_compose_chain(maps, count, NULL, &composed) != GSHGEOM_OK) {', GLT),
+    ('rule-S6-glyph-route', 'src', SK, '    if (!tile_refused && plan_route(job, item, mp, no + 1, target, &route) && route.entry_class) {', '    if (0) {', GLT + ['testSink']),
+    ('rule-S6-glyph-instance-maps', 'src', SK, "        maps[outer] = is_group && item->group.soft_mask ? item->group.soft_mask_map : item->map; /* a group's own map is the identity */\n        base[count] = outer + 1;", '        base[count] = outer + 1;', GLT),
+    ('rule-S6-glyph-target-map', 'src', SK, '  if (gshgeom_map_compose_chain(maps, count, target, &composed) != GSHGEOM_OK) {\n    return 0;', '  if (gshgeom_map_compose_chain(maps, count, NULL, &composed) != GSHGEOM_OK) {\n    return 0;', GLT),
     ('rule-S6-glyph-refusal-skips', 'src', SK, '      if (route.entry_class == GSHSCENE_ENTRY_REFUSED) {\n        (*refused)++;', '      if (0) {\n        (*refused)++;', GLT),
     ('rule-S6-glyph-entry-second', 'src', SK, '  return gshscene_report_add(job->request.report, entry_class, reason, chain, chain_count, glyph, 0.0);', '  return gshscene_report_add(job->request.report, entry_class, reason, chain, chain_count, glyph * 0u, 0.0);', GLT),
     ('ds-glyph-scratch', 'src', DS, '#define GLYPH_BYTES ((size_t)65536)', '#define GLYPH_BYTES ((size_t)4096)', ['testDump_sink']),
@@ -2047,8 +2062,8 @@ PLANTS += [
     ('gs-disp-space-reason', 'src', SK, '    d.reason = GSHSCENE_REASON_INTERPOLATION_SPACE;', '    d.reason = GSHSCENE_REASON_BLEND_SPACE;', GTD),
     ('gs-plan-notice', 'src', SK, '    if (notice) {\n      result = gshscene_report_add', '    if (0) {\n      result = gshscene_report_add', GTD),
     ('gs-plan-class', 'src', SK, 'gshscene_report_add(report, GSHSCENE_ENTRY_NOTICE, notice,', 'gshscene_report_add(report, GSHSCENE_ENTRY_APPROXIMATED, notice,', GTD),
-    ('gs-plan-instances', 'src', SK, 'gshscene_paint_notice(item, maps, outer, &job->target.map);', 'gshscene_paint_notice(item, maps, 0, &job->target.map);', GTD),
-    ('gs-plan-target', 'src', SK, 'gshscene_paint_notice(item, maps, outer, &job->target.map);', 'gshscene_paint_notice(item, maps, outer, NULL);', GTD),
+    ('gs-plan-instances', 'src', SK, 'gshscene_paint_notice(item, mp, no, target);', 'gshscene_paint_notice(item, mp, 0, target);', GTD),
+    ('gs-plan-target', 'src', SK, 'gshscene_paint_notice(item, mp, no, target);', 'gshscene_paint_notice(item, mp, no, NULL);', GTD),
     ('rp-class-notice', 'src', RP, '      return "notice";', '      return "notices";', ["testReport"]),
     ('rp-reason-gradient', 'src', RP, '      return "gradient";', '      return "gradients";', ["testReport"]),
     ('rp-reason-space', 'src', RP, '      return "interpolation-space";', '      return "interpolation";', ["testReport"]),
@@ -2057,9 +2072,9 @@ PLANTS += [
     ('ds-notice', 'src', DS, '      if (notice) {\n        snprintf', '      if (0) {\n        snprintf', GTD),
     ('ds-notice-class', 'src', DS, '(int)GSHSCENE_ENTRY_NOTICE, (int)notice);\n        emit_text(run, run->line, &failed);\n        return failed;\n      }\n', '(int)GSHSCENE_ENTRY_REFUSED, (int)notice);\n        emit_text(run, run->line, &failed);\n        return failed;\n      }\n', GTD),
     ('ds-notice-instances', 'src', DS, 'gshscene_paint_notice(item, run->maps, count - 1, &run->job->target.map);', 'gshscene_paint_notice(item, run->maps, 0, &run->job->target.map);', GTD),
-    ('ds-record-once', 'src', DS, '  uint64_t id = gshscene_resource_id(gradient);\n  for (size_t i = 0; i < run->gradient_count; i++) {\n    if (run->gradients[i] == id) {', '  uint64_t id = gshscene_resource_id(gradient);\n  for (size_t i = 0; i < run->gradient_count; i++) {\n    if (0) {', GTD),
+    ('ds-record-once', 'src', DS, '  uint64_t id = dump_id(gradient);\n  for (size_t i = 0; i < run->gradient_count; i++) {\n    if (run->gradients[i] == id) {', '  uint64_t id = dump_id(gradient);\n  for (size_t i = 0; i < run->gradient_count; i++) {\n    if (0) {', GTD),
     ('ds-record-remember', 'src', DS, '  run->gradients[run->gradient_count++] = id;\n  size_t n = gradient->u.gradient.g.stop_count;', '  size_t n = gradient->u.gradient.g.stop_count;', GTD),
-    ('ds-record-id', 'src', DS, 'item->kind == GSHSCENE_ITEM_FILL && item->paint.kind == GSHSCENE_PAINT_GRADIENT) {\n        snprintf(run->line, LINE_BYTES, " grad=%" PRIu64, gshscene_resource_id(item->paint.resource));', 'item->kind == GSHSCENE_ITEM_FILL && item->paint.kind == GSHSCENE_PAINT_GRADIENT) {\n        snprintf(run->line, LINE_BYTES, " grad=%" PRIu64, gshscene_resource_hash(item->paint.resource));', GTD),
+    ('ds-record-id', 'src', DS, 'item->kind == GSHSCENE_ITEM_FILL && item->paint.kind == GSHSCENE_PAINT_GRADIENT) {\n        snprintf(run->line, LINE_BYTES, " grad=%" PRIu64, dump_id(item->paint.resource));', 'item->kind == GSHSCENE_ITEM_FILL && item->paint.kind == GSHSCENE_PAINT_GRADIENT) {\n        snprintf(run->line, LINE_BYTES, " grad=%" PRIu64, gshscene_resource_hash(item->paint.resource));', GTD),
     ('ds-record-fill-only', 'src', DS, '      if (item->kind == GSHSCENE_ITEM_FILL && item->paint.kind == GSHSCENE_PAINT_GRADIENT) {\n        GSHSCENE_Result r = gradient_record', '      if (0) {\n        GSHSCENE_Result r = gradient_record', GTD),
     ('ds-record-foreground', 'src', DS, '  gshscene_list_foreground(list, &foreground);\n', '  gshscene_color_init(&foreground);\n', GTD),
     ('ds-record-stops', 'src', DS, '        gshgeom_f64_bits(s->rgba[2]), gshgeom_f64_bits(s->rgba[3]));', '        gshgeom_f64_bits(s->rgba[2]), gshgeom_f64_bits(s->rgba[2]));', GTD),
@@ -2245,14 +2260,14 @@ PLANTS += [
     ('sk11-h-native-round', 'hdr', HSK, '#define GSHSCENE_STROKE_NATIVE_JOIN_ROUND (UINT32_C(1) << 1)', '#define GSHSCENE_STROKE_NATIVE_JOIN_ROUND (UINT32_C(1) << 2)', K),
     ('sk11-h-native-anisotropic', 'hdr', HSK, '#define GSHSCENE_STROKE_NATIVE_WIDTH_LOCAL_ANISOTROPIC (UINT32_C(1) << 9)', '#define GSHSCENE_STROKE_NATIVE_WIDTH_LOCAL_ANISOTROPIC (UINT32_C(1) << 8)', K),
     ('sk11-h-native-degenerate', 'hdr', HSK, '#define GSHSCENE_STROKE_NATIVE_DEGENERATE_DRAW (UINT32_C(1) << 15)', '#define GSHSCENE_STROKE_NATIVE_DEGENERATE_DRAW (UINT32_C(1) << 14)', K),
-    ('sk11-h-native-all', 'hdr', HSK, '#define GSHSCENE_STROKE_NATIVE_ALL ((UINT32_C(1) << 16) - 1)', '#define GSHSCENE_STROKE_NATIVE_ALL ((UINT32_C(1) << 15) - 1)', ["testDump_sink", "testSink", "testStroke"]),
+    ('sk11-h-native-all', 'hdr', HSK, '#define GSHSCENE_STROKE_NATIVE_ALL ((UINT32_C(1) << 18) - 1)', '#define GSHSCENE_STROKE_NATIVE_ALL ((UINT32_C(1) << 17) - 1)', ["testDump_sink", "testSink", "testStroke"]),
     ('sk4-h-item-kind', 'hdr', HL, '  GSHSCENE_ITEM_STROKE = 7,', '  GSHSCENE_ITEM_STROKE = 100,', ["testStroke", "testList"]),
     ('sk13-h-node-kind', 'hdr', HVS, '  GSHSCENE_NODE_STROKE = 4,', '  GSHSCENE_NODE_STROKE = 100,', ["testStroke", "testNode"]),
     ('sk1-h-resource-kind', 'hdr', HR, '  GSHSCENE_RESOURCE_STROKE_STYLE = 8,', '  GSHSCENE_RESOURCE_STROKE_STYLE = 100,', ["testStroke", "testResource"]),
     ('sk12-h-bytes-per-dash', 'hdr', HR, '#define GSHSCENE_BYTES_PER_DASH ((size_t)16)', '#define GSHSCENE_BYTES_PER_DASH ((size_t)8)', ["testStroke", "testBytes"]),
     ('sk11-h-reasons-exchanged', 'hdr', HRP, '  GSHSCENE_REASON_STROKE_STYLE = 28,    ///< Refused, per stroke: a feature of its style the sink neither emits nor expands; `second` names the missing ones (stroke.h, SK11).\n  GSHSCENE_REASON_STROKE_ZERO_WIDTH = 29, ///< Notice, per stroke: its width is 0, so it draws nothing (stroke.h, SK8).', '  GSHSCENE_REASON_STROKE_ZERO_WIDTH = 28, ///< Notice, per stroke: its width is 0, so it draws nothing (stroke.h, SK8).\n  GSHSCENE_REASON_STROKE_STYLE = 29,    ///< Refused, per stroke: a feature of its style the sink neither emits nor expands; `second` names the missing ones (stroke.h, SK11).', ["testReport", "testStroke"]),
     ('s20-h-cap-expand', 'hdr', HS, '#define GSHSCENE_CAP_STROKE_EXPAND (UINT32_C(1) << 12)', '#define GSHSCENE_CAP_STROKE_EXPAND (UINT32_C(1) << 11)', ["testSink", "testStroke"]),
-    ('s20-h-cap-flags-all', 'hdr', HS, '#define GSHSCENE_CAP_FLAGS_ALL ((UINT32_C(1) << 20) - 1)', '#define GSHSCENE_CAP_FLAGS_ALL ((UINT32_C(1) << 19) - 1)', ["testDump_sink", "testSink", "testStroke"]),
+    ('s20-h-cap-flags-all', 'hdr', HS, '#define GSHSCENE_CAP_FLAGS_ALL ((UINT32_C(1) << 25) - 1)', '#define GSHSCENE_CAP_FLAGS_ALL ((UINT32_C(1) << 24) - 1)', ["testDump_sink", "testSink", "testStroke"]),
     # SK1 to SK3 in the library: the format, the canonical form, the hash's order
     ('sk12-format', 'src', SKC, '#define STROKE_FORMAT_VERSION 1u', '#define STROKE_FORMAT_VERSION 2u', K),
     ('sk3-zero-sign', 'src', SKC, '  return x == 0.0 ? 0.0 : x;', '  return x;', K),
@@ -2266,7 +2281,7 @@ PLANTS += [
     ('sk3-zeros-kept', 'src', SKC, '  if (!any) {\n    return 0; /* none, or every length zero: solid */\n  }', '', K),
     ('sk2-bounds-on-canonical', 'src', SKC, '  if (!bounded(style) || count > most) {', '  if (count > most) {', K),
     ('sk2-limit-elements', 'src', SKC, '  size_t most = store->limits.max_resource_elements < GSHSCENE_STROKE_DASHES_MAX ? store->limits.max_resource_elements\n                                                                                 : GSHSCENE_STROKE_DASHES_MAX;', '  size_t most = GSHSCENE_STROKE_DASHES_MAX;', K),
-    ('sk2-profile-accepted', 'src', SKC, '    return GSHSCENE_ERR_UNSUPPORTED; /* D8: reserved until a profile is defined */', '    return GSHSCENE_OK; /* D8: reserved until a profile is defined */', K),
+    # Removed, sk2-profile-accepted: the refusal of every width profile (reserved until one was defined) was replaced by the width profile resource (c6cdd1c): a style may now name one, and the check that stands in its place (the profile is a width profile of the same store) is mutated by the generated bk- plants.
     ('sk2-profile-first', 'src', SKC, '  if (in->width < 0.0) {\n    return GSHSCENE_ERR_INVALID;\n  }\n  if (in->width_profile) {', '  if (in->width_profile) {\n    return GSHSCENE_ERR_UNSUPPORTED;\n  }\n  if (in->width < 0.0) {\n    return GSHSCENE_ERR_INVALID;\n  }\n  if (in->width_profile) {', K),
     ('sk12-hash-order', 'src', SKC, '  gshgeom_hash_u8(&h, (uint8_t)s->cap);\n  gshgeom_hash_u8(&h, (uint8_t)s->degenerate);', '  gshgeom_hash_u8(&h, (uint8_t)s->degenerate);\n  gshgeom_hash_u8(&h, (uint8_t)s->cap);', K),
     ('sk12-hash-kind', 'src', SKC, '  gshgeom_hash_u32(&h, (uint32_t)GSHSCENE_RESOURCE_STROKE_STYLE);', '  gshgeom_hash_u32(&h, (uint32_t)GSHSCENE_RESOURCE_GRADIENT);', K),
@@ -2278,9 +2293,9 @@ PLANTS += [
     ('sk10-miter-clip-plus-one', 'src', SKC, '    f = s->miter_limit + 1.0;', '    f = s->miter_limit;', KD),
     ('sk10-miter', 'src', SKC, '    f = s->miter_limit; /* the miter', '    f = 1.0; /* the miter', KD),
     ('sk10-square-cap', 'src', SKC, '    f = 1.5; /* a square cap', '    f = 1.0; /* a square cap', KD),
-    ('sk10-half-width', 'src', SKC, '  return (s->width * 0.5) * f * a * pixel * STROKE_ROUND_UP;', '  return (s->width * 0.25) * f * a * pixel * STROKE_ROUND_UP;', KD),
+    ('sk10-half-width', 'src', SKC, '  return (s->width * factor * 0.5) * f * a * pixel * STROKE_ROUND_UP;', '  return (s->width * factor * 0.25) * f * a * pixel * STROKE_ROUND_UP;', KD),
     ('sk10-alignment-doubled', 'src', SKC, ' ? 1.0 : 2.0; /* a hatch', ' ? 1.0 : 1.0; /* a hatch', KD),
-    ('sk10-pixel', 'src', SKC, '  return (s->width * 0.5) * f * a * pixel * STROKE_ROUND_UP;', '  return (s->width * 0.5) * f * a * (pixel > 0.0 ? 1.0 : 0.0) * STROKE_ROUND_UP;', KS),
+    ('sk10-pixel', 'src', SKC, '  return (s->width * factor * 0.5) * f * a * pixel * STROKE_ROUND_UP;', '  return (s->width * factor * 0.5) * f * a * (pixel > 0.0 ? 1.0 : 0.0) * STROKE_ROUND_UP;', KS),
     ('sk10-round-up', 'src', SKC, '#define STROKE_ROUND_UP (1.0 + 0x1p-50)', '#define STROKE_ROUND_UP (1.0 - 0x1p-50)', KD),
     ('sk10-add-up-nearest', 'src', SKC, '  return e > 0.0 ? next_up(s) : s;', '  return e > 0.0 ? s : s;', KD),
     ('sk10-next-up-sign', 'src', SKC, '  bits = x > 0.0 ? bits + 1u : bits - 1u;', '  bits = bits + 1u;', KD),
@@ -2296,14 +2311,14 @@ PLANTS += [
     ('sk11-instances-ignored', 'src', SKC, '  GSHGEOM_Map acc = instance_count ? instance_maps[0] : *item_map;', '  GSHGEOM_Map acc = *item_map;\n  instance_count = 0;', K),
     ('sk11-degenerate-butt', 'src', SKC, ' && s->cap != (uint32_t)GSHSCENE_STROKE_CAP_BUTT) {', ') {', K),
     # S20 in the planning pass and the test sink
-    ('rule-S20-expand-ignored', 'src', SK, '  if (item->kind == GSHSCENE_ITEM_STROKE && !(caps->flags & GSHSCENE_CAP_STROKE_EXPAND)) {', '  if (item->kind == GSHSCENE_ITEM_STROKE) {', KS),
+    ('rule-S20-expand-ignored', 'src', SK, '    if (!(caps->flags & GSHSCENE_CAP_STROKE_EXPAND)) {\n      /* every missing feature refuses */', '    if (1) {\n      /* every missing feature refuses */', KS),
     ('rule-S20-native-ignored', 'src', SK, '        gshscene_stroke_required(item, instance_maps, instance_count, target_map) & ~caps->stroke_native;', '        gshscene_stroke_required(item, instance_maps, instance_count, target_map);', KS),
     ('rule-S20-no-chain', 'src', SK, '        gshscene_stroke_required(item, instance_maps, instance_count, target_map) & ~caps->stroke_native;', '        gshscene_stroke_required(item, instance_maps, instance_count & 0u, target_map) & ~caps->stroke_native;', KS),
-    ('rule-S20-missing-unnamed', 'src', SK, '        gshscene_stroke_required(item, instance_maps, instance_count, target_map) & ~caps->stroke_native;\n    if (missing) {\n      d.entry_class = GSHSCENE_ENTRY_REFUSED;\n      d.reason = GSHSCENE_REASON_STROKE_STYLE;\n      d.detail = missing;', '        gshscene_stroke_required(item, instance_maps, instance_count, target_map) & ~caps->stroke_native;\n    if (missing) {\n      d.entry_class = GSHSCENE_ENTRY_REFUSED;\n      d.reason = GSHSCENE_REASON_STROKE_STYLE;\n      d.detail = 1;', KS),
-    ('rule-S20-reason', 'src', SK, '        gshscene_stroke_required(item, instance_maps, instance_count, target_map) & ~caps->stroke_native;\n    if (missing) {\n      d.entry_class = GSHSCENE_ENTRY_REFUSED;\n      d.reason = GSHSCENE_REASON_STROKE_STYLE;', '        gshscene_stroke_required(item, instance_maps, instance_count, target_map) & ~caps->stroke_native;\n    if (missing) {\n      d.entry_class = GSHSCENE_ENTRY_REFUSED;\n      d.reason = GSHSCENE_REASON_ITEM_KIND;', KS),
+    ('rule-S20-missing-unnamed', 'src', SK, '      d.reason = GSHSCENE_REASON_STROKE_STYLE;\n      d.detail = missing;\n      return d;\n    }\n  }\n  /* HX14', '      d.reason = GSHSCENE_REASON_STROKE_STYLE;\n      d.detail = 1;\n      return d;\n    }\n  }\n  /* HX14', KS),
+    ('rule-S20-reason', 'src', SK, '      d.entry_class = GSHSCENE_ENTRY_REFUSED;\n      d.reason = GSHSCENE_REASON_STROKE_STYLE;\n      d.detail = missing;\n      return d;\n    }\n  }\n  /* HX14', '      d.entry_class = GSHSCENE_ENTRY_REFUSED;\n      d.reason = GSHSCENE_REASON_ITEM_KIND;\n      d.detail = missing;\n      return d;\n    }\n  }\n  /* HX14', KS),
     ('rule-S20-paint-unchecked', 'src', SK, '  int painted = item->kind == GSHSCENE_ITEM_FILL || item->kind == GSHSCENE_ITEM_STROKE;', '  int painted = item->kind == GSHSCENE_ITEM_FILL;', KS + ["testGradient", "testPalette"]),
     ('rule-S20-notice-as-gradient', 'src', SK, '    GSHSCENE_Reason notice = tile_refused ? (GSHSCENE_Reason)0\n', '    GSHSCENE_Reason notice = 0\n', KS),
-    ('rule-S20-detail-dropped', 'src', SK, 'chain, count, (size_t)d.detail, 0.0);', 'chain, count, 0, 0.0);', KS),
+    ('rule-S20-detail-dropped', 'src', SK, 'count, part ? 0 : (size_t)d.detail,', 'count, 0,', KS),
     ('rule-S20-caps-unchecked', 'src', SK, ' || (c.stroke_native & ~GSHSCENE_STROKE_NATIVE_ALL)', '', ["testSink", "testStroke"]),
     ('ds-s20-expand-all', 'src', DS, '      gshscene_stroke_required(item, run->maps, count - 1, &run->job->target.map) & ~run->job->caps.stroke_native;', '      gshscene_stroke_required(item, run->maps, count - 1, &run->job->target.map);', ["testDump_sink"]),
     ('ds-s20-style-every-time', 'src', DS, '    if (run->styles[i] == id) {\n      return GSHSCENE_OK;', '    if (0 && run->styles[i] == id) {\n      return GSHSCENE_OK;', ["testDump_sink"]),
@@ -2692,16 +2707,16 @@ PLANTS += [
      'const double scalars[6] = {in->x, in->y, in->w, in->h, in->x_step, in->x};',
      ['testPattern']),
     ('pt-repeat-x', 'src', 'src/resource/pattern.c',
-     'if (in->repeat_x > 1u || in->repeat_y > 1u || in->has_tint > 1u) {',
-     'if (in->repeat_y > 1u || in->has_tint > 1u) {',
+     'if (in->repeat_x > 1u || in->repeat_y > 1u || in->has_tint > 1u || in->overflow > 1u) {',
+     'if (in->repeat_y > 1u || in->has_tint > 1u || in->overflow > 1u) {',
      ['testPattern']),
     ('pt-repeat-y', 'src', 'src/resource/pattern.c',
-     'if (in->repeat_x > 1u || in->repeat_y > 1u || in->has_tint > 1u) {',
-     'if (in->repeat_x > 1u || in->has_tint > 1u) {',
+     'if (in->repeat_x > 1u || in->repeat_y > 1u || in->has_tint > 1u || in->overflow > 1u) {',
+     'if (in->repeat_x > 1u || in->has_tint > 1u || in->overflow > 1u) {',
      ['testPattern']),
     ('pt-has-tint-range', 'src', 'src/resource/pattern.c',
-     'if (in->repeat_x > 1u || in->repeat_y > 1u || in->has_tint > 1u) {',
-     'if (in->repeat_x > 1u || in->repeat_y > 1u) {',
+     'if (in->repeat_x > 1u || in->repeat_y > 1u || in->has_tint > 1u || in->overflow > 1u) {',
+     'if (in->repeat_x > 1u || in->repeat_y > 1u || in->overflow > 1u) {',
      ['testPattern']),
     ('pt-repeat-x-bound', 'src', 'src/resource/pattern.c',
      'if (in->repeat_x > 1u || in->repeat_y',
@@ -3012,8 +3027,8 @@ PLANTS += [
      'a->repeat_x != b->repeat_x ||',
      ['testPattern']),
     ('pt-eq-has-tint', 'src', 'src/resource/pattern.c',
-     ' || a->has_tint != b->has_tint ||\n      a->map.dim',
-     ' ||\n      a->map.dim',
+     'a->has_tint != b->has_tint || a->overflow',
+     'a->overflow',
      ['testPattern']),
     ('pt-eq-map-entries', 'src', 'src/resource/pattern.c',
      '      if (!bits_equal(a->map.m[i][j], b->map.m[i][j])) {',
@@ -3080,8 +3095,8 @@ PLANTS += [
      '    } else if (0) {\n      scan_tile(',
      ['testPattern']),
     ('pt-scan-mask', 'src', 'src/resource/pattern.c',
-     '    } else if (item->kind == GSHSCENE_ITEM_GROUP_PUSH && item->group.soft_mask) {\n      scan_tile(',
-     '    } else if (0) {\n      scan_tile(',
+     '    } else if (item->kind == GSHSCENE_ITEM_GROUP_PUSH && gshscene_group_picture(item->group.soft_mask, item->group.filter)) {\n      scan_tile(gshscene_resource_picture(gshscene_group_picture',
+     '    } else if (0) {\n      scan_tile(gshscene_resource_picture(gshscene_group_picture',
      ['testPattern']),
     ('pt-scan-tint-foreground', 'src', 'src/resource/pattern.c',
      '    foreground = foreground || gshscene_paint_reads_foreground(&s->p.tint);',
@@ -3144,8 +3159,8 @@ PLANTS += [
      'HEX(gshgeom_f64_bits(t->rgba[2])), HEX(gshgeom_f64_bits(t->rgba[2]))) < 0 ||',
      ['testPattern']),
     ('pt-dump-colored', 'src', 'src/resource/pattern.c',
-     '  if (!p->has_tint) {\n    if (fputs("-\\n", out) == EOF) {',
-     '  if (0) {\n    if (fputs("-\\n", out) == EOF) {',
+     '  if (!p->has_tint) {\n    if (fputs("-", out) == EOF) {',
+     '  if (0) {\n    if (fputs("-", out) == EOF) {',
      ['testPattern']),
     ('pt-dump-repeat', 'src', 'src/resource/pattern.c',
      'p->repeat_x,\n          p->repeat_y, HEX',
@@ -3493,8 +3508,8 @@ PLANTS += [
      'p->tint.entry >= palette->u.palette.count)) {\n      d.entry_class = GSHSCENE_ENTRY_REFUSED;\n      d.reason = GSHSCENE_REASON_PATTERN;',
      ['testPattern']),
     ('pt-wrapper-class', 'src', 'src/sink/sink.c',
-     '  if (!d.entry_class && caps && item &&',
-     '  if (caps && item &&',
+     'each once). */\n  if (!d.entry_class && caps && item &&',
+     'each once). */\n  if (caps && item &&',
      ['testPattern']),
     ('pt-wrapper-fill', 'src', 'src/sink/sink.c',
      '(item->kind == GSHSCENE_ITEM_FILL || item->kind == GSHSCENE_ITEM_STROKE) &&\n      item->paint.kind == GSHSCENE_PAINT_PATTERN && item->paint.resource &&\n      item->paint.resource->kind == GSHSCENE_RESOURCE_PATTERN &&\n      gshscene_pattern_tile_refused',
@@ -3509,8 +3524,8 @@ PLANTS += [
      '      0) {\n    d.entry_class = GSHSCENE_ENTRY_REFUSED;',
      ['testPattern']),
     ('pt-wrapper-reason', 'src', 'src/sink/sink.c',
-     '    d.entry_class = GSHSCENE_ENTRY_REFUSED;\n    d.reason = GSHSCENE_REASON_PATTERN;\n  }\n  return d;',
-     '    d.entry_class = GSHSCENE_ENTRY_REFUSED;\n    d.reason = GSHSCENE_REASON_PALETTE_ENTRY;\n  }\n  return d;',
+     '    d.reason = GSHSCENE_REASON_PATTERN;\n  }\n  /* PT15:',
+     '    d.reason = GSHSCENE_REASON_PALETTE_ENTRY;\n  }\n  /* PT15:',
      ['testPattern']),
     ('pt-walk-enters-tile', 'src', 'src/sink/sink.c',
      '  if (walk->plan && (item->kind == GSHSCENE_ITEM_FILL || item->kind == GSHSCENE_ITEM_STROKE) &&\n      item->paint.kind == GSHSCENE_PAINT_PATTERN',
@@ -3561,8 +3576,8 @@ PLANTS += [
      '    size_t outer = count - 1; /* the maps of the enclosing levels */',
      ['testPattern', 'testDump_sink']),
     ('pt-plan-base-root', 'src', 'src/sink/sink.c',
-     '  base[0] = 0;\n',
-     '  base[0] = 1;\n',
+     'is not silent */\n  base[0] = 0;\n',
+     'is not silent */\n  base[0] = 1;\n',
      ['testPattern', 'testDump_sink']),
     ('pt-plan-pattern-maps', 'src', 'src/sink/sink.c',
      '      maps[outer] = item->map;\n      maps[outer + 1] = item->paint.resource->u.pattern.p.map;\n      base[count] = outer + 2;',
@@ -3577,16 +3592,16 @@ PLANTS += [
      '      result = GSHSCENE_OK;',
      ['testPattern', 'testDump_sink']),
     ('pt-plan-instance-base', 'src', 'src/sink/sink.c',
-     '      maps[outer] = is_mask ? item->group.soft_mask_map : item->map;\n      base[count] = outer + 1;',
-     '      maps[outer] = is_mask ? item->group.soft_mask_map : item->map;\n      base[count] = outer;',
+     '        base[count] = outer + 1;\n        from[count] = first;',
+     '        base[count] = outer;\n        from[count] = first;',
      ['testPattern', 'testDump_sink']),
     ('pt-plan-else-pattern', 'src', 'src/sink/sink.c',
      '    } else if (pattern) {\n      /* PT13: the tile is drawn',
      '    } else if (0) {\n      /* PT13: the tile is drawn',
      ['testPattern', 'testDump_sink']),
     ('pt-plan-scratch', 'src', 'src/sink/sink.c',
-     '      report, gshscene_sat_add(at_maps, gshscene_sat_mul(gshscene_sat_mul(levels, 2u), sizeof(GSHGEOM_Map))));',
-     '      report, gshscene_sat_add(at_maps, gshscene_sat_mul(levels, sizeof(GSHGEOM_Map))));',
+     'gshscene_sat_mul(gshscene_sat_mul(levels, 3u), sizeof(GSHGEOM_Map))));',
+     'gshscene_sat_mul(levels, sizeof(GSHGEOM_Map))));',
      ['testPattern', 'testDump_sink']),
     ('pt-skip-tiled', 'src', 'src/sink/sink_internal.h',
      '  int tiled = (item->kind == GSHSCENE_ITEM_FILL || item->kind == GSHSCENE_ITEM_STROKE) &&\n      item->paint.kind == GSHSCENE_PAINT_PATTERN;',
@@ -3597,8 +3612,8 @@ PLANTS += [
      '  int tiled = (item->kind == GSHSCENE_ITEM_FILL) &&',
      ['testPattern', 'testDump_sink']),
     ('pt-skip-instance', 'src', 'src/sink/sink_internal.h',
-     '    skip->instance = item->kind == GSHSCENE_ITEM_INSTANCE || tiled;',
-     '    skip->instance = item->kind == GSHSCENE_ITEM_INSTANCE;',
+     '    skip->instance = item->kind == GSHSCENE_ITEM_INSTANCE || item->kind == GSHSCENE_ITEM_PROJECTIVE || tiled;',
+     '    skip->instance = item->kind == GSHSCENE_ITEM_INSTANCE || item->kind == GSHSCENE_ITEM_PROJECTIVE;',
      ['testPattern', 'testDump_sink']),
     ('pt-sink-flag', 'src', 'src/sink/dump_sink.c',
      '  caps->flags |= GSHSCENE_CAP_PATTERN;',
@@ -3633,7 +3648,7 @@ PLANTS += [
      'gshgeom_f64_bits(p.w), gshgeom_f64_bits(p.h), gshgeom_f64_bits(p.y_step), gshgeom_f64_bits(p.x_step), p.repeat_x,',
      ['testPattern', 'testDump_sink']),
     ('pt-sink-fill-key', 'src', 'src/sink/dump_sink.c',
-     '        snprintf(run->line, LINE_BYTES, " pat=%" PRIu64, gshscene_resource_id(item->paint.resource));\n        emit_text(run, run->line, &failed);\n        copies_record(run, item, count, &box, &failed);\n',
+     '        snprintf(run->line, LINE_BYTES, " pat=%" PRIu64, dump_id(item->paint.resource));\n        emit_text(run, run->line, &failed);\n        copies_record(run, item, count, &box, &failed);\n',
      '        copies_record(run, item, count, &box, &failed);\n',
      ['testPattern', 'testDump_sink']),
     ('pt-sink-fill-record', 'src', 'src/sink/dump_sink.c',
@@ -3641,7 +3656,7 @@ PLANTS += [
      '      }',
      ['testPattern', 'testDump_sink']),
     ('pt-sink-stroke-key', 'src', 'src/sink/dump_sink.c',
-     '    snprintf(run->line, LINE_BYTES, " pat=%" PRIu64, gshscene_resource_id(item->paint.resource));\n    emit_text(run, run->line, &failed);\n    Box sbox',
+     '    snprintf(run->line, LINE_BYTES, " pat=%" PRIu64, dump_id(item->paint.resource));\n    emit_text(run, run->line, &failed);\n    Box sbox',
      '    Box sbox',
      ['testPattern', 'testDump_sink']),
     ('pt-sink-stroke-record', 'src', 'src/sink/dump_sink.c',
@@ -4376,7 +4391,7 @@ PLANTS += [
     ('mk-q-hash-without-mask', 'src', LS, '  if (soft_mask) {\n    gshgeom_hash_u64(h, placement_hash(soft_mask_map)); /* MK13: the placement follows the mask */\n  }\n',
      '  gshgeom_hash_u64(h, placement_hash(soft_mask_map));\n', MG),
     ('mk-q-dump', 'src', LS, '  if (written >= 0 && soft_mask) {\n    written = fprintf(out, " maskmap=%016llx", (unsigned long long)placement_hash(soft_mask_map));\n  }\n', '  (void)soft_mask_map;\n', MG),
-    ('mk-q-equal', 'src', LS, ' && map_equal(&a->group.soft_mask_map, &b->group.soft_mask_map);', ';', MG),
+    ('mk-q-equal', 'src', LS, 'a->group.soft_mask == b->group.soft_mask && map_equal(&a->group.soft_mask_map, &b->group.soft_mask_map) &&', 'a->group.soft_mask == b->group.soft_mask &&', MG),
     ('mk-q-canonical', 'src', LS, '  if (group->soft_mask) {\n    out->soft_mask_map = placement; /* one spelling: the identity is spelled as a 2D identity */\n  }\n', '', MG),
     ('mk-q-without-mask', 'src', LS, '  if (!group->soft_mask && placed && !map_equal(&placement, &identity)) {\n    return GSHSCENE_ERR_INVALID;\n  }\n', '', MG),
     ('mk-q-kind-without-dim', 'src', LS, '  } else if (group->soft_mask_map.kind != 0) {\n    return GSHSCENE_ERR_INVALID;\n  }', '  }', MG),
@@ -4385,12 +4400,12 @@ PLANTS += [
      '    placement = group->soft_mask_map;', MG),
     ('mk-q-slot-kind', 'src', LS, '(group->soft_mask->kind != GSHSCENE_RESOURCE_MASK || group->soft_mask->store != store)', '(group->soft_mask->store != store)', MG),
     ('mk-q-slot-store', 'src', LS, '(group->soft_mask->kind != GSHSCENE_RESOURCE_MASK || group->soft_mask->store != store)', '(group->soft_mask->kind != GSHSCENE_RESOURCE_MASK || (store && 0))', MG),
-    ('mk-node-equal-mask', 'src', ND, '          a->soft_mask != b->soft_mask || !map_equal(&a->soft_mask_map, &b->soft_mask_map)) {', '          !map_equal(&a->soft_mask_map, &b->soft_mask_map)) {', MG + ["testDiff"]),
-    ('mk-node-equal-placement', 'src', ND, '          a->soft_mask != b->soft_mask || !map_equal(&a->soft_mask_map, &b->soft_mask_map)) {', '          a->soft_mask != b->soft_mask) {', MG + ["testDiff"]),
+    ('mk-node-equal-mask', 'src', ND, 'a->soft_mask != b->soft_mask || !map_equal(&a->soft_mask_map, &b->soft_mask_map) || a->filter != b->filter ||', '!map_equal(&a->soft_mask_map, &b->soft_mask_map) || a->filter != b->filter ||', MG + ["testDiff"]),
+    ('mk-node-equal-placement', 'src', ND, 'a->soft_mask != b->soft_mask || !map_equal(&a->soft_mask_map, &b->soft_mask_map) || a->filter != b->filter ||', 'a->soft_mask != b->soft_mask || a->filter != b->filter ||', MG + ["testDiff"]),
     ('mk-node-canonical', 'src', ND, '      if (canonical.soft_mask) {\n        node.soft_mask_map = canonical.soft_mask_map;\n      }\n', '', MG + ["testNode"]),
     ('mk-node-init-identity', 'src', ND, '  gshgeom_map_identity(2, &node->soft_mask_map);\n', '', MG + ["testNode"]),
-    ('mk-node-hash-wrong-map', 'src', ND, 'p->knockout, p->soft_mask, &p->soft_mask_map);', 'p->knockout, p->soft_mask, &p->map);', MG + ["testNode"]),
-    ('mk-node-group-fields', 'src', ND, 'in->isolation, in->knockout,\n          in->soft_mask, in->soft_mask_map};', 'in->isolation, in->knockout,\n          in->soft_mask, in->map};', MG + ["testNode"]),
+    ('mk-node-hash-wrong-map', 'src', ND, 'p->soft_mask, &p->soft_mask_map, p->filter, p->filter_mode);', 'p->soft_mask, &p->map, p->filter, p->filter_mode);', MG + ["testNode"]),
+    ('mk-node-group-fields', 'src', ND, 'in->soft_mask, in->soft_mask_map, in->filter, in->filter_mode};', 'in->soft_mask, in->map, in->filter, in->filter_mode};', MG + ["testNode"]),
     ('mk-emit-placement-dropped', 'src', EM, '      if (gshgeom_map_compose(base, &p->soft_mask_map, &g.soft_mask_map) != GSHGEOM_OK) {', '      g.soft_mask_map = *base;\n      if (0) {', MG + ["testEmit"]),
     ('mk-emit-base-dropped', 'src', EM, '      if (gshgeom_map_compose(base, &p->soft_mask_map, &g.soft_mask_map) != GSHGEOM_OK) {', '      g.soft_mask_map = p->soft_mask_map;\n      if (0) {', MG + ["testEmit"]),
     ('mk-emit-order-swapped', 'src', EM, '      if (gshgeom_map_compose(base, &p->soft_mask_map, &g.soft_mask_map) != GSHGEOM_OK) {', '      if (gshgeom_map_compose(&p->soft_mask_map, base, &g.soft_mask_map) != GSHGEOM_OK) {', MG + ["testEmit"]),
@@ -4441,13 +4456,13 @@ PLANTS += [
     ('mk-plan-spaces-luminance', 'src', SK, 'gshscene_space_equal(&r.render_space, enclosing) && gshscene_space_equal(&r.luminance_space, enclosing) &&', 'gshscene_space_equal(&r.render_space, enclosing) &&', MSK),
     ('mk-plan-spaces-render', 'src', SK, 'gshscene_space_equal(&r.render_space, enclosing) && gshscene_space_equal(&r.luminance_space, enclosing) &&', 'gshscene_space_equal(&r.luminance_space, enclosing) &&', MSK),
     ('mk-plan-spaces-target', 'src', SK, '        gshscene_color_space_is_target(&group->group.blend_space) ? target_space : &group->group.blend_space;', '        ((void)target_space, &group->group.blend_space);', MSK),
-    ('mk-plan-enters-masks', 'src', SK, '  if (walk->plan && item->kind == GSHSCENE_ITEM_GROUP_PUSH && item->group.soft_mask) {', '  if (item->kind == GSHSCENE_ITEM_GROUP_PUSH && item->group.soft_mask) {', MSK),
-    ('mk-plan-enters-nothing', 'src', SK, '  walk.plan = 1; /* MK9, PT13: the plan alone enters a mask\'s picture and a pattern\'s tile, so a refusal inside one is not silent */\n', '', MSK),
-    ('mk-plan-chain-is-mask', 'src', SK, '      int is_mask = item->kind == GSHSCENE_ITEM_GROUP_PUSH;\n      maps[outer] = is_mask ?', '      int is_mask = 0;\n      maps[outer] = is_mask ?', MSK),
-    ('mk-plan-chain-placement', 'src', SK, '      maps[outer] = is_mask ? item->group.soft_mask_map : item->map;', '      maps[outer] = item->map;', MSK),
+    ('mk-plan-enters-masks', 'src', SK, '  if (walk->plan && item->kind == GSHSCENE_ITEM_GROUP_PUSH && gshscene_group_picture(item->group.soft_mask, item->group.filter)) {', '  if (item->kind == GSHSCENE_ITEM_GROUP_PUSH && gshscene_group_picture(item->group.soft_mask, item->group.filter)) {', MSK),
+    ('mk-plan-enters-nothing', 'src', SK, "  walk.plan = 1; /* MK9, PT13, PJ9: the plan alone enters a mask's picture, a pattern's tile and a projective item's picture, so a refusal inside one is not silent */\n", '', MSK),
+    ('mk-plan-chain-is-mask', 'src', SK, '      int is_group = item->kind == GSHSCENE_ITEM_GROUP_PUSH;\n', '      int is_group = 0;\n', MSK),
+    ('mk-plan-chain-placement', 'src', SK, 'maps[outer] = is_group && item->group.soft_mask ? item->group.soft_mask_map : item->map;', 'maps[outer] = item->map;', MSK),
     # MK14: the test sink's mask records, once per handle
-    ('mk-ds-record-once', 'src', DS, '  uint64_t id = gshscene_resource_id(mask);\n  for (size_t i = 0; i < run->gradient_count; i++) {\n    if (run->gradients[i] == id) {',
-     '  uint64_t id = gshscene_resource_id(mask);\n  for (size_t i = 0; i < run->gradient_count; i++) {\n    if (0) {', MSK),
+    ('mk-ds-record-once', 'src', DS, '  uint64_t id = dump_id(mask);\n  for (size_t i = 0; i < run->gradient_count; i++) {\n    if (run->gradients[i] == id) {',
+     '  uint64_t id = dump_id(mask);\n  for (size_t i = 0; i < run->gradient_count; i++) {\n    if (0) {', MSK),
     ('mk-ds-record-remember', 'src', DS, '  run->gradients[run->gradient_count++] = id;\n  const GSHSCENE_Mask * m = &mask->u.mask.m;', '  const GSHSCENE_Mask * m = &mask->u.mask.m;', MSK),
     ('mk-ds-record-after-group', 'src', DS, '      if (item->group.soft_mask) {\n        GSHSCENE_Result mr = mask_record(run, item->group.soft_mask, &failed);', '      if (item->group.soft_mask && item->group.soft_mask_map.dim == 0) {\n        GSHSCENE_Result mr = mask_record(run, item->group.soft_mask, &failed);', MSK),
     ('mk-ds-record-picture-hash', 'src', DS, 'id, gshscene_resource_hash(mask), gshscene_resource_hash(m->picture), m->mode, m->coefficients, m->acts_on,', 'id, gshscene_resource_hash(mask), gshscene_resource_hash(mask), m->mode, m->coefficients, m->acts_on,', MSK),
@@ -4482,7 +4497,7 @@ PLANTS += [
      'if (0) {',
      ['testClip_union']),
     ('cu-hash-omits-rule', 'src', 'src/resource/clip_union.c',
-     '    gshgeom_hash_u8(&h, (uint8_t)keyed[i].m.rule);\n',
+     '      gshgeom_hash_u8(&h, (uint8_t)keyed[i].m.rule); /* a plain member: as before the inner clips existed */\n',
      '',
      ['testClip_union']),
     ('cu-hash-omits-map', 'src', 'src/resource/clip_union.c',
@@ -4502,23 +4517,20 @@ PLANTS += [
      '(uint32_t)GSHSCENE_RESOURCE_PATTERN);\n  gshgeom_hash_u64(&h, (uint64_t)count);',
      ['testClip_union']),
     ('cu-limit-off-by-one', 'src', 'src/resource/clip_union.c',
-     'if (count > store->limits.max_clip_members) {',
-     'if (count >= store->limits.max_clip_members) {',
+     'if (count > store->limits.max_clip_members ||',
+     'if (count >= store->limits.max_clip_members ||',
      ['testClip_union']),
     ('cu-3d-member-accepted', 'src', 'src/resource/clip_union.c',
-     '    if (map.dim != 2 ||\n',
-     '    if (0 ||\n',
+     '  if (map.dim != 2) {\n    *unsupported = 1;',
+     '  if (0) {\n    *unsupported = 1;',
      ['testClip_union']),
-    ('cu-font-run-accepted', 'src', 'src/resource/clip_union.c',
-     '(m->resource->kind == GSHSCENE_RESOURCE_GLYPH_RUN && m->resource->u.glyphs.run.source == GSHSCENE_GLYPHS_FROM_FONT)',
-     '0',
-     ['testClip_union']),
+    # Removed, cu-font-run-accepted: a glyph run from a font is a supported union member since af83b63 (the union reports its glyphs by part), so region_check no longer marks one unsupported and the clause this plant removed is gone.
     ('cu-rule-unchecked', 'src', 'src/resource/clip_union.c',
-     '(unsigned)m->rule >= (unsigned)GSHGEOM_FILL_RULE_COUNT',
+     '(unsigned)rule >= (unsigned)GSHGEOM_FILL_RULE_COUNT',
      '0',
      ['testClip_union']),
     ('cu-any-resource-member', 'src', 'src/resource/clip_union.c',
-     '(m->resource->kind != GSHSCENE_RESOURCE_PATH && m->resource->kind != GSHSCENE_RESOURCE_GLYPH_RUN)',
+     '(resource->kind != GSHSCENE_RESOURCE_PATH && resource->kind != GSHSCENE_RESOURCE_GLYPH_RUN)',
      '0',
      ['testClip_union']),
     ('cu-bytes-per-member', 'src', 'src/resource/clip_union.c',
@@ -4606,20 +4618,20 @@ PLANTS += [
      '      0 ||',
      ['testSink']),
     ('cu-list-one-member-kept', 'src', 'src/list/list.c',
-     'if (gshscene_resource_clip_union_count(resource) == 1) {',
-     'if (gshscene_resource_clip_union_count(resource) == 0) {',
+     'if (gshscene_resource_clip_union_count(resource) == 1 &&',
+     'if (gshscene_resource_clip_union_count(resource) == 0 &&',
      ['testClip_union']),
     ('cu-list-item-rule-kept', 'src', 'src/list/list.c',
-     '    item.fill_rule = GSHGEOM_FILL_NONZERO;\n    if (gshscene_resource_clip_union_count',
-     '    if (gshscene_resource_clip_union_count',
+     '    item.fill_rule = GSHGEOM_FILL_NONZERO;\n    GSHSCENE_Clip_Member only;',
+     '    GSHSCENE_Clip_Member only;',
      ['testClip_union']),
     ('cu-store-ceiling-unchecked', 'src', 'src/store/store.c',
      '  if (limits && limits->max_clip_members > GSHSCENE_CLIP_MEMBERS_CEILING) {',
      '  if (0) {',
      ['testClip_union']),
     ('cu-ds-records-ignored-bit', 'src', 'src/sink/dump_sink.c',
-     '  if (!(run->sink->config.records & GSHSCENE_DUMP_RECORD_CLIP_UNION)) {',
-     '  if (0) {',
+     '  const int text = (run->sink->config.records & GSHSCENE_DUMP_RECORD_CLIP_UNION) != 0;',
+     '  const int text = 1;',
      ['testDump_sink']),
     ('cu-ds-member-index', 'src', 'src/sink/dump_sink.c',
      '"m %llu res=%s:%016" PRIx64 " map=%016" PRIx64 " rule=%d\\n", (unsigned long long)i,',
@@ -4729,8 +4741,11 @@ def replay_run(objs, d, target="record"):
 
 def apply_line(text, spec, new, label):
     """A plant addressed by line: spec is "LINE:FRAGMENT"; FRAGMENT must occur exactly once on that line."""
-    number, fragment = spec.split(":", 1)
+    number, _, fragment = spec.partition(":")
     lines = text.split("\n")
+    # A line past the end is a plant that names code no longer there; line 0 would be the last line by Python's indexing.
+    if not number.isdigit() or not fragment or not 1 <= int(number) <= len(lines):
+        raise RuntimeError("plant %s: %r is not a line of the file (it has %d) and a fragment" % (label, spec[:60], len(lines)))
     line = lines[int(number) - 1]
     n = line.count(fragment)
     if n != 1:
@@ -5194,7 +5209,7 @@ PLANTS += [
     ('hx-sink-palette-count', 'src', 'src/sink/sink.c', 'u.hatch.palette_need;\n    if (need && (!palette || palette->kind != GSHSCENE_RESOURCE_PALETTE || need > palette->u.palette.count)) {', 'u.hatch.palette_need;\n    if (need && (!palette || palette->kind != GSHSCENE_RESOURCE_PALETTE || need >= palette->u.palette.count)) {', HXT),
     ('hx-sink-expand', 'src', 'src/sink/sink.c', 'if (hatched && !(caps->flags & GSHSCENE_CAP_STROKE_EXPAND)) {', 'if (hatched) {', HXT),
     ('hx-sink-detail', 'src', 'src/sink/sink.c', 'gshscene_hatch_required(item, instance_maps, instance_count, target_map) & ~caps->stroke_native;', 'gshscene_hatch_required(item, instance_maps, instance_count, target_map) & ~0u;', HXT),
-    ('hx-dump-caps', 'src', 'src/sink/dump_sink.c', 'caps->flags |= GSHSCENE_CAP_CLIP_UNION | GSHSCENE_CAP_CLIP_UNION_GENERAL | GSHSCENE_CAP_HATCH;', 'caps->flags |= GSHSCENE_CAP_CLIP_UNION | GSHSCENE_CAP_CLIP_UNION_GENERAL;', HXT),
+    ('hx-dump-caps', 'src', 'src/sink/dump_sink.c', 'caps->flags |= GSHSCENE_CAP_CLIP_UNION | GSHSCENE_CAP_CLIP_UNION_GENERAL | GSHSCENE_CAP_CLIP_UNION_INNER | GSHSCENE_CAP_HATCH;', 'caps->flags |= GSHSCENE_CAP_CLIP_UNION | GSHSCENE_CAP_CLIP_UNION_GENERAL | GSHSCENE_CAP_CLIP_UNION_INNER;', HXT),
     ('hx-dump-box-unit', 'src', 'src/sink/dump_sink.c', 'gshscene_hatch_bounds(gshscene_hatch_style(item->paint.resource), &region, &map, run->job->target.unit, &hb)', 'gshscene_hatch_bounds(gshscene_hatch_style(item->paint.resource), &region, &map, GSHSCENE_UNIT_PIXEL, &hb)', HXT),
     ('hx-dump-lines', 'src', 'src/sink/dump_sink.c', '*lines = gshgeom_hatch_pieces_lines(pieces);', '*lines = 0;', HXT),
     ('hx-dump-has', 'src', 'src/sink/dump_sink.c', '  if (gshgeom_hatch_pieces_count(pieces) != 0) {\n    *hash', '  if (1) {\n    *hash', HXT),
@@ -5270,7 +5285,7 @@ PLANTS += [
     ('fp-release', 'src', FLC, '  gshscene_resource_release(f->picture);\n', '', FPT),
     ('fp-copy-picture', 'src', CP, '      f.picture = copy_held(dst, f.picture, &held, &r); /* FL25 */', '', FPT),
     ('fp-required', 'src', FLC, '  if (f->picture) {\n    need |= GSHSCENE_FILTER_NATIVE_PICTURE;\n  }', '', FPT),
-    ('fp-all-bit', 'hdr', "include/ghoti.io/shape-scene/filter.h", ' | GSHSCENE_FILTER_NATIVE_BACKDROP | GSHSCENE_FILTER_NATIVE_PICTURE)', ' | GSHSCENE_FILTER_NATIVE_BACKDROP)', FPT + ["testDump_sink"]),
+    ('fp-all-bit', 'hdr', "include/ghoti.io/shape-scene/filter.h", ' | GSHSCENE_FILTER_NATIVE_PICTURE | GSHSCENE_FILTER_NATIVE_EDGE_MIRROR)', ' | GSHSCENE_FILTER_NATIVE_EDGE_MIRROR)', FPT + ["testDump_sink"]),
     ('fp-mask-conflict', 'src', LS, '  if (group->soft_mask && group->filter && group->filter->u.filter.f.picture) {', '  if (0) {', FPT),
     ('fp-group-picture-filter', 'src', IN, '  return filter ? filter->u.filter.f.picture : NULL;', '  return filter ? NULL : NULL;', FPT),
     ('fp-plan-walk', 'src', SK, '    picture = gshscene_resource_picture(gshscene_group_picture(item->group.soft_mask, item->group.filter));\n  }', '  }', FPT),
@@ -5347,7 +5362,165 @@ PLANTS += [
     ('pkc-context-takes-a-map', 'src', PICK, '|| params->target.dim != 0) {\n    return GSHSCENE_ERR_INVALID; /* the target is the context', '|| 0) {\n    return GSHSCENE_ERR_INVALID; /* the target is the context', PK),
 ]
 
+ORACLE_TESTS = ("selftest", "vectors", "gselftest", "gvectors")
+SPECIAL_TESTS = ("fuzz-replay", "fuzz-render", "probe")
+
+
+def _test_known(test):
+    """A test a plant names is a unit test that has a source, a replay or the probe, or an oracle's check."""
+    if test in SPECIAL_TESTS or test in ORACLE_TESTS:
+        return True
+    if not test.startswith("test"):
+        return False
+    snake = re.sub(r"(?<!^)(?=[A-Z])", "_", test[len("test"):]).lower()
+    return (ROOT / "tests" / "unit" / ("test_%s.cpp" % snake)).is_file()
+
+
+def _squeeze(text):
+    """The text without the whitespace the compiler ignores: whitespace inside a string or character literal is kept."""
+    return re.sub(r"""("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\s+""", lambda m: m.group(1) or "", text)
+
+
+def anchor_problems(plants, equivalent):
+    """Every way a plant can fail to be a plant, found without building anything: (id, what).
+
+    A plant whose text no longer matches mutates nothing, and a sweep that cannot apply it proves nothing about the
+    test it names.  Each is checked here exactly as do_plant applies it: the text (or the line's fragment) occurs
+    exactly once, the replacement changes it by more than whitespace, the file is there, the tests named are tests.
+    ``equivalent`` are the plants of tools/equivalent-plants.json (they are not run by the sweep, but
+    PLANT_OBJ_EQUIV=check applies them, so they go stale the same way)."""
+    problems = []
+    where = ""
+
+    def bad(pid, what):
+        problems.append((pid, what + where))
+
+    seen = {}
+    texts = {}
+    for origin, group in (("plant", plants), ("equivalent-plants.json", equivalent)):
+        where = "" if origin == "plant" else " [tools/equivalent-plants.json]"
+        for p in group:
+            if len(p) != 6:
+                bad(str(p[0]) if p else "?", "%s: not a six-field plant" % origin)
+                continue
+            pid, kind, fname, old, new, tests = p
+            if origin == "plant":
+                if pid in seen:
+                    bad(pid, "the id is used twice")
+                seen[pid] = 1
+            if kind not in ("src", "srcl", "hdr", "tst", "orc"):
+                bad(pid, "unknown kind %r" % kind)
+                continue
+            path = ROOT / "tools" / Path(fname).name if kind == "orc" else ROOT / fname
+            if path not in texts:
+                texts[path] = path.read_text() if path.is_file() else None
+            text = texts[path]
+            if text is None:
+                bad(pid, "%s does not exist" % fname)
+                continue
+            try:
+                apply_line(text, old, new, pid) if kind == "srcl" else apply(text, old, new, pid)
+            except (RuntimeError, ValueError) as e:
+                bad(pid, str(e).split(":\n")[0].split(pid + ": ", 1)[-1] + " in " + fname)
+                continue
+            if _squeeze(old.partition(":")[2] if kind == "srcl" else old) == _squeeze(new):
+                bad(pid, "the replacement changes only whitespace")
+            if kind == "srcl" and not re.fullmatch(r"[0-9]+:.+", old, re.S):
+                bad(pid, "a line-addressed plant needs LINE:FRAGMENT")
+            if not tests:
+                bad(pid, "names no test to catch it")
+            for t in tests:
+                if not _test_known(t):
+                    bad(pid, "names %r, which is no test" % t)
+    where = ""
+    for pid in ARGUED:
+        if pid not in seen:
+            bad(pid, "is in tools/argued-plants.json and is no plant")
+    return problems
+
+
+def anchors_main():
+    """--anchors: fail, naming each plant, unless every plant applies exactly once.  No build, a second or two."""
+    import json as _json
+    with open(ROOT / "tools" / "equivalent-plants.json") as _f:
+        equivalent = [tuple(x) for x in _json.load(_f)]
+    problems = anchor_problems(PLANTS, equivalent)
+    for pid, what in problems:
+        print("FAIL  %-34s %s" % (pid, what))
+    if problems:
+        print("check-plant-anchors: %d problems among %d plants and the %d of tools/equivalent-plants.json: "
+              "python3 tools/relocate-plants.py moves the line-addressed ones, then regenerate or re-anchor the rest"
+              % (len(problems), len(PLANTS), len(equivalent)))
+        return 1
+    print("ok    check-plant-anchors: all %d plants and the %d of tools/equivalent-plants.json apply exactly once and change the code"
+          % (len(PLANTS), len(equivalent)))
+    return 0
+
+
+def anchors_selftest():
+    """--anchors-selftest: the anchor check is seen to fail.  A valid plant passes (the control); each way of not being one,
+    seeded alone beside the real plants, adds a problem that names the seed; and the command itself, given a seeded table,
+    exits non-zero and prints the seed's id."""
+    import json as _json
+    import tempfile
+    base = next(p for p in PLANTS if p[1] == "src" and p[3] != p[4])
+    line_base = next(p for p in PLANTS if p[1] == "srcl")
+    number, fragment = line_base[3].split(":", 1)
+    seeds = [
+        ("seed-control", ["seed-control", "src", base[2], base[3], base[4], base[5]], True),
+        ("seed-no-op", ["seed-no-op", "src", base[2], base[3], base[3], base[5]], False),
+        ("seed-never-matches", ["seed-never-matches", "src", base[2], "\0 this text is in no source \0", "x", base[5]], False),
+        ("seed-ambiguous", ["seed-ambiguous", "src", base[2], "\n", "\n\n", base[5]], False),
+        ("seed-whitespace-only", ["seed-whitespace-only", "src", base[2], base[3], base[3] + " ", base[5]], False),
+        ("seed-line-moved", ["seed-line-moved", "srcl", line_base[2], "%d:%s" % (int(number) + 3, fragment), "x", line_base[5]], False),
+        ("seed-line-past-end", ["seed-line-past-end", "srcl", line_base[2], "99999999:x", "y", line_base[5]], False),
+        ("seed-line-zero", ["seed-line-zero", "srcl", line_base[2], "0:x", "y", line_base[5]], False),
+        ("seed-no-such-file", ["seed-no-such-file", "src", "src/no-such-file.c", base[3], "x", base[5]], False),
+        ("seed-no-test", ["seed-no-test", "src", base[2], base[3], base[3] + "0", []], False),
+        ("seed-unknown-test", ["seed-unknown-test", "src", base[2], base[3], base[3] + "0", ["testNoSuchTest"]], False),
+        ("seed-duplicate-id", [base[0]] + list(base[1:]), False),
+    ]
+    # What the real tables already refuse is not the seed's doing: only the problems a seed adds count.  With a sound table
+    # there are none, and the control must add none.
+    # The seed is judged beside one real plant (the duplicate id needs it), so the check is as quick as one plant's.
+    already = anchor_problems([base], [])
+    failures = 0
+    for name, plant, should_pass in seeds:
+        added = [p for p in anchor_problems([base, tuple(plant)], []) if p not in already]
+        if should_pass and added:
+            print("FAIL  %s: the control is refused: %s" % (name, added[0][1]))
+            failures += 1
+        elif not should_pass and not added:
+            print("FAIL  %s: the anchor check does not refuse it" % name)
+            failures += 1
+        else:
+            print("ok    %-22s %s" % (name, "accepted" if should_pass else "refused: " + added[0][1][:70]))
+    # End to end: the command, given a table with one no-op plant, fails and says which.
+    with tempfile.TemporaryDirectory() as tmp:
+        table = Path(tmp) / "seed.json"
+        table.write_text(_json.dumps([seeds[1][1]]))
+        environment = dict(os.environ)
+        environment["PLANT_EXTRA_JSON"] = str(table)
+        r = subprocess.run([sys.executable, str(Path(__file__).resolve()), "--anchors"], capture_output=True, text=True, env=environment)
+        if r.returncode == 0 or "seed-no-op" not in r.stdout:
+            print("FAIL  the command exits %d on a table with a no-op plant and %s" % (
+                r.returncode, "names it" if "seed-no-op" in r.stdout else "does not name it"))
+            failures += 1
+        else:
+            print("ok    the command exits %d on a table with a no-op plant and names it" % r.returncode)
+    print("check-plant-anchors selftest: %d seeds, %d wrong" % (len(seeds) + 1, failures))
+    return 1 if failures else 0
+
+
 def main():
+    if "--anchors" in sys.argv:
+        return anchors_main()
+    if "--anchors-selftest" in sys.argv:
+        return anchors_selftest()
+    # Before anything is built: every anchor applies exactly once.  A sweep that meets a plant it cannot apply has
+    # spent its builds on the others, and a plant that was never applied proves nothing about the test it names.
+    if anchors_main() != 0:
+        return 1
     known = 0
     shutil.rmtree(WORK, ignore_errors=True)
     WORK.mkdir(parents=True)
@@ -5389,10 +5562,6 @@ def main():
             return 1
     print("ok    control: %d tests, the probe and the fuzz replay pass on the unplanted build" % len(TESTS))
 
-    ids = [p[0] for p in PLANTS]
-    if len(set(ids)) != len(ids):
-        print("FAIL  duplicate plant ids")
-        return 1
     plants = [p for p in PLANTS if not ONLY or re.search(ONLY, p[0])]
     if PROBE_ONLY:
         plants = []

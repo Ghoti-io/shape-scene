@@ -24,9 +24,12 @@ edit that moves a line means regenerating and re-running the sweep:
   python3 tools/gen-scene-plants.py > /tmp/candidates.json
   PLANT_EXTRA_JSON=/tmp/candidates.json make check-planted PREFIX=...
 
-then keep the lines the sweep reports as ok (tools/keep-caught-plants.py).  After an edit that moved only some lines,
-``--new`` (with or without ``--sink``) writes just the candidates that the committed file does not already hold, and
-``keep-caught-plants.py --merge`` adds the ones the sweep caught to it.  (Strokes story S1 added src/resource/stroke.c, its tag ``bk``, and
+then keep the lines the sweep reports as ok (tools/keep-caught-plants.py).  After an edit, ``python3 tools/check-planted.py
+--anchors`` (``make check-plant-anchors``) says which plants no longer apply; ``python3 tools/relocate-plants.py --drop
+REMOVED.json`` moves the ones whose line only moved and takes out the rest, with the reason, and the lines that were edited or
+added; ``--lines REMOVED.json`` (with or without ``--sink``) writes the candidates on exactly those lines that the committed
+tables do not already hold, and ``keep-caught-plants.py --merge`` adds the ones the sweep caught to them.  ``--new`` alone
+writes every candidate that the committed tables do not hold, the survivors of earlier sweeps among them.  (Strokes story S1 added src/resource/stroke.c, its tag ``bk``, and
 the stroke lines of list.c and resource.c to the filters.)
 
 With --sink it writes the candidates of the sink contract's sources (story 13a, src/sink; and story 14a's
@@ -282,21 +285,43 @@ def main():
     else:
         allfiles = dict(FILES)
         allfiles.update(EXTRA)
+    only_lines = None
+    if "--lines" in sys.argv:
+        # The lines tools/relocate-plants.py --drop found edited or added since the plants were in step with the file.
+        only_lines = {f: [tuple(r) for r in rs] for f, rs in json.load(open(sys.argv[sys.argv.index("--lines") + 1]))["changed"].items()}
     for path, tag in allfiles.items():
         seen = {}
         for no, kind, frag, new in candidates(path):
+            if only_lines is not None and not any(lo <= no <= hi for lo, hi in only_lines.get(path, [])):
+                continue
             k = (no, kind)
             seen[k] = seen.get(k, 0) + 1
             pid = "%s-%d-%s%s" % (tag, no, {"op==": "eq", "op!=": "ne", "op<=": "le", "op>=": "ge", "op<": "lt", "op>": "gt", "op&&": "and", "op||": "or"}.get(kind, kind), "" if seen[k] == 1 else str(seen[k]))
             if pid in EXCL:
                 continue
             plants.append((pid, "srcl", path, "%d:%s" % (no, frag), new, TESTS_BY_FILE.get(path, TESTS_EXTRA)))
-    if "--new" in sys.argv:
-        # Only the candidates that the committed file (tools/sink-plants.json with --sink, else tools/scene-plants.json)
-        # does not hold: the ones to sweep after a source edit.
-        held_file = "sink-plants.json" if "--sink" in sys.argv else "scene-plants.json"
-        held = {json.dumps(e[:5]) for e in json.load(open(ROOT / "tools" / held_file))}
-        plants = [p for p in plants if json.dumps(list(p[:5])) not in held]
+    if "--new" in sys.argv or only_lines is not None:
+        # Only the candidates that the committed tables do not already hold (by what they change, not by id: a plant keeps
+        # its id when it moves, so a new candidate can carry the id of another): the ones to sweep after a source edit.  An
+        # id that another plant holds gets a suffix.
+        held = set()
+        ids = set()
+        for name in ("scene-plants.json", "sink-plants.json"):
+            for e in json.load(open(ROOT / "tools" / name)):
+                held.add((e[2], e[3], e[4]))
+                ids.add(e[0])
+        fresh = []
+        for p in plants:
+            if (p[2], p[3], p[4]) in held:
+                continue
+            pid = p[0]
+            n = 1
+            while pid in ids:
+                n += 1
+                pid = "%s.%d" % (p[0], n)
+            ids.add(pid)
+            fresh.append((pid,) + tuple(p[1:]))
+        plants = fresh
     json.dump(plants, sys.stdout)
 
 

@@ -36,9 +36,16 @@
 #   check-corpus-hash  the cross-target probe prints the hash committed in
 #                      tests/corpus/scene.hash (xarch/shape.sh and xwin/shape.sh
 #                      check the other targets)
-#   check-planted      NOT in TEST_GATES (it takes an hour at PLANT_JOBS=1):
+#   check-planted      NOT in TEST_GATES (it takes hours at PLANT_JOBS=1):
 #                      each planted defect in tools/check-planted.py must fail a
 #                      test, and the unplanted control must pass
+#   check-plant-anchors  (in TEST_GATES, builds nothing, about a second) every
+#                      planted defect names text that is in the sources exactly
+#                      once and changes it, and the check is seen to refuse a
+#                      no-op, a never-matching and an ambiguous anchor: what
+#                      stops a source edit from leaving the plants it moved
+#                      mutating nothing, which check-planted would find only
+#                      after its builds.  tools/relocate-plants.py repairs it
 #
 # The retained scene's gates (story 11), in TEST_GATES:
 #
@@ -303,7 +310,7 @@ TESTFLAGS := `PKG_CONFIG_PATH=$(PKG_CONFIG_LOOKUP_PATH) pkg-config --libs --cfla
 # check-symbols is right to reject in a shipping library.
 PLANT_JOBS ?= 4
 
-TEST_GATES ?= check-symbols check-aliasing check-stamps check-fp-contract check-edges check-libm check-no-x87 check-gates check-float-free check-vectors check-sink-vectors check-composite check-gradient check-image check-pattern check-clipunion check-corpus-hash check-publish-types check-fuzz-corpus fuzz-replay run-examples check-sanitizer-build
+TEST_GATES ?= check-symbols check-aliasing check-stamps check-fp-contract check-edges check-libm check-no-x87 check-gates check-float-free check-vectors check-sink-vectors check-composite check-gradient check-image check-pattern check-clipunion check-corpus-hash check-plant-anchors check-publish-types check-fuzz-corpus fuzz-replay run-examples check-sanitizer-build
 
 VALGRIND_FLAGS := --leak-check=full --show-leak-kinds=definite,indirect,possible --track-origins=yes --error-exitcode=1 --suppressions=tests/valgrind.supp
 
@@ -422,7 +429,7 @@ $(APP_DIR)/examples/%$(EXE_EXTENSION): examples/%.c $(APP_DIR)/$(STATIC_TARGET) 
 .PHONY: clean cloc docs docs-pdf examples coverage check-symbols check-stamps check-aliasing
 .PHONY: run-examples
 .PHONY: check-fp-contract check-edges check-libm check-no-x87 check-gates libver-gen
-.PHONY: check-vectors check-sink-vectors check-composite check-gradient check-image check-pattern check-clipunion check-corpus-hash check-planted check-publish-types check-fuzz-corpus fuzz-replay
+.PHONY: check-vectors check-sink-vectors check-composite check-gradient check-image check-pattern check-clipunion check-corpus-hash check-planted check-plant-anchors check-publish-types check-fuzz-corpus fuzz-replay
 .PHONY: check-sanitizer-build
 .PHONY: all install test test-quiet test-asan test-valgrind test-valgrind-quiet test-watch uninstall watch
 .PHONY: all-debug install-debug test-debug test-valgrind-debug test-watch-debug uninstall-debug watch-debug
@@ -638,6 +645,10 @@ check-planted: $(HASH_PROBE) $(LIBOBJECTS) $(TEST_EXECUTABLES) ## Fail unless ea
 	 PLANT_TESTS='$(TEST_NAMES)' PLANT_APP_DIR='$(APP_DIR)' PLANT_OBJ_DIR='$(OBJ_DIR)' \
 	 PLANT_LD_PATH='$(TEST_LD_PATH)' PLANT_WORK='$(BUILD_DIR)/planted' PLANT_JOBS='$(PLANT_JOBS)' \
 	 python3 tools/check-planted.py
+
+check-plant-anchors: ## Fail unless every planted defect applies to the sources exactly once (no build)
+	@python3 tools/check-planted.py --anchors
+	@python3 tools/check-planted.py --anchors-selftest
 
 check-gates: ## Prove each gate fails on its planted violation and passes its control
 	@CC='$(CC)' GATE_PROJECT='$(PROJECT)' GATE_ALLOWED='$(EDGES_ALLOWED)' GATE_LIBM_EXEMPT='$(LIBM_EXEMPT)' tools/check-gates.sh
