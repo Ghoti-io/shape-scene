@@ -1547,6 +1547,7 @@ TEST(ImagePaintCaps, APaletteTintNeedsTheEntryInThePaletteInForce) {
   GSHSCENE_Sink_Caps caps = full_caps();
   GSHSCENE_Disposition d = gshscene_caps_disposition(&caps, u.item, nullptr, 0, nullptr, nullptr, nullptr);
   EXPECT_EQ(d.reason, GSHSCENE_REASON_PALETTE_ENTRY) << "no palette at all";
+  EXPECT_EQ(d.entry_class, GSHSCENE_ENTRY_REFUSED) << "a reason with no refusal would draw the fill";
   const GSHSCENE_Color one[1] = {{{1, 0, 0, 1}, {}}};
   const GSHSCENE_Color two[2] = {{{1, 0, 0, 1}, {}}, {{0, 1, 0, 1}, {}}};
   const GSHSCENE_Resource * pal = nullptr;
@@ -1554,6 +1555,7 @@ TEST(ImagePaintCaps, APaletteTintNeedsTheEntryInThePaletteInForce) {
   Ref short_palette(pal);
   d = gshscene_caps_disposition(&caps, u.item, nullptr, 0, nullptr, nullptr, short_palette.get());
   EXPECT_EQ(d.reason, GSHSCENE_REASON_PALETTE_ENTRY) << "entry 1 of a palette of one";
+  EXPECT_EQ(d.entry_class, GSHSCENE_ENTRY_REFUSED);
   ASSERT_EQ(gshscene_store_intern_palette(f.store.store, 2, two, &pal), GSHSCENE_OK);
   Ref long_palette(pal);
   d = gshscene_caps_disposition(&caps, u.item, nullptr, 0, nullptr, nullptr, long_palette.get());

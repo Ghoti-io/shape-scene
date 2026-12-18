@@ -372,7 +372,7 @@
 "bk-294-str",
 "srcl",
 "src/resource/stroke.c",
-"342:c",
+"353:c",
 "Z",
 [
 "testStroke",
@@ -393,7 +393,7 @@
 "bk-298-str",
 "srcl",
 "src/resource/stroke.c",
-"298:d",
+"357:d",
 "Z",
 [
 "testStroke",
@@ -456,7 +456,7 @@
 "bk-308-str",
 "srcl",
 "src/resource/stroke.c",
-"361:d",
+"367:d",
 "Z",
 [
 "testStroke",
@@ -636,7 +636,7 @@
 "ds-629-gt",
 "srcl",
 "src/sink/dump_sink.c",
-"635:>",
+"642:>",
 ">=",
 [
 "testDump_sink",
@@ -658,7 +658,7 @@
 "ds-630-gt",
 "srcl",
 "src/sink/dump_sink.c",
-"630:>",
+"643:>",
 ">=",
 [
 "testDump_sink",
@@ -680,7 +680,7 @@
 "ds-631-lt",
 "srcl",
 "src/sink/dump_sink.c",
-"637:<",
+"644:<",
 "<=",
 [
 "testDump_sink",
@@ -724,7 +724,7 @@
 "ds-642-lt",
 "srcl",
 "src/sink/dump_sink.c",
-"644:<",
+"655:<",
 "<=",
 [
 "testDump_sink",
@@ -746,7 +746,7 @@
 "ds-643-lt",
 "srcl",
 "src/sink/dump_sink.c",
-"645:<",
+"656:<",
 "<=",
 [
 "testDump_sink",

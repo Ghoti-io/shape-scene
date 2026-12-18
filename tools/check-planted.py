@@ -1123,8 +1123,8 @@ PLANTS = [
     ('hdr-source-font', 'hdr', HR, '  GSHSCENE_GLYPHS_FROM_FONT = 0,', '  GSHSCENE_GLYPHS_FROM_FONT = 1,', D + R),
     ('hdr-item-fill', 'hdr', HL, '  GSHSCENE_ITEM_FILL = 1,       ///< Fill a resource under a map with a paint.', '  GSHSCENE_ITEM_FILL = 17,       ///< Fill a resource under a map with a paint.', L + D),
     ('hdr-item-clip-push', 'hdr', HL, "  GSHSCENE_ITEM_CLIP_PUSH = 2,  ///< Intersect the clip with a resource's region.", "  GSHSCENE_ITEM_CLIP_PUSH = 100,  ///< Intersect the clip with a resource's region.", L + D),
-    ('hdr-item-clip-pop', 'hdr', HL, '  GSHSCENE_ITEM_CLIP_POP = 3,   ///< End the innermost clip.', '  GSHSCENE_ITEM_CLIP_POP = 9,   ///< End the innermost clip.', L + D),
-    ('hdr-item-group-push', 'hdr', HL, '  GSHSCENE_ITEM_GROUP_PUSH = 4, ///< Begin an opacity group.', '  GSHSCENE_ITEM_GROUP_PUSH = 10, ///< Begin an opacity group.', L + D),
+    ('hdr-item-clip-pop', 'hdr', HL, '  GSHSCENE_ITEM_CLIP_POP = 3,   ///< End the innermost clip.', '  GSHSCENE_ITEM_CLIP_POP = 20,   ///< End the innermost clip.', L + D),
+    ('hdr-item-group-push', 'hdr', HL, '  GSHSCENE_ITEM_GROUP_PUSH = 4, ///< Begin an opacity group.', '  GSHSCENE_ITEM_GROUP_PUSH = 21, ///< Begin an opacity group.', L + D),
     ('hdr-item-group-pop', 'hdr', HL, '  GSHSCENE_ITEM_GROUP_POP = 5,  ///< End the innermost group and composite it.', '  GSHSCENE_ITEM_GROUP_POP = 11,  ///< End the innermost group and composite it.', L + D),
     ('hdr-item-instance', 'hdr', HL, '  GSHSCENE_ITEM_INSTANCE = 6,   ///< Draw a picture under a map.', '  GSHSCENE_ITEM_INSTANCE = 12,   ///< Draw a picture under a map.', L + D),
     ('hdr-paint-foreground', 'hdr', HP, '  GSHSCENE_PAINT_FOREGROUND = 2,', '  GSHSCENE_PAINT_FOREGROUND = 21,', L + ["testColor"]),
@@ -1669,7 +1669,7 @@ PT = ["testPalette"]
 PTD = ["testPalette", "testDump"]
 PLANTS += [
     # the constants and pinned values
-    ('pal-hdr-kind', 'hdr', HR, '  GSHSCENE_RESOURCE_PALETTE = 7,', '  GSHSCENE_RESOURCE_PALETTE = 18,', R),
+    ('pal-hdr-kind', 'hdr', HR, '  GSHSCENE_RESOURCE_PALETTE = 7,', '  GSHSCENE_RESOURCE_PALETTE = 30,', R),
     ('pal-hdr-max-entries', 'hdr', HR, '#define GSHSCENE_PALETTE_MAX_ENTRIES 65535u', '#define GSHSCENE_PALETTE_MAX_ENTRIES 65536u', PT),
     ('pal-hdr-bytes-per-color', 'hdr', HR, '#define GSHSCENE_BYTES_PER_COLOR ((size_t)48)', '#define GSHSCENE_BYTES_PER_COLOR ((size_t)40)', PT),
     ('pal-hdr-entry-max', 'hdr', HP, '#define GSHSCENE_PALETTE_ENTRY_MAX 0xFFFEu', '#define GSHSCENE_PALETTE_ENTRY_MAX 0xFFFFu', PT),
@@ -1889,7 +1889,7 @@ PLANTS += [
     ('gl-note-oom-is-a-refusal', 'src', GL, '  if (result == GSHSCENE_ERR_OOM) {\n    return result;\n  }\n  if (result == GSHSCENE_ERR_LIMIT)', '  if (result == GSHSCENE_ERR_LIMIT)', ['testGlyph']),
     ('rule-S6-glyph-route', 'src', SK, '    if (!tile_refused && plan_route(job, item, mp, no + 1, target, &route) && route.entry_class) {', '    if (0) {', GLT + ['testSink']),
     ('rule-S6-glyph-instance-maps', 'src', SK, "        maps[outer] = is_group && item->group.soft_mask ? item->group.soft_mask_map : item->map; /* a group's own map is the identity */\n        base[count] = outer + 1;", '        base[count] = outer + 1;', GLT),
-    ('rule-S6-glyph-target-map', 'src', SK, '  if (gshgeom_map_compose_chain(maps, count, target, &composed) != GSHGEOM_OK) {\n    return 0;', '  if (gshgeom_map_compose_chain(maps, count, NULL, &composed) != GSHGEOM_OK) {\n    return 0;', GLT),
+    ('rule-S6-glyph-target-map', 'src', SK, '  if (gshgeom_map_compose_chain(maps, count, target, &composed) != GSHGEOM_OK) {\n    return 0;', '  if (gshgeom_map_compose_chain(maps, count, ((void)target, NULL), &composed) != GSHGEOM_OK) {\n    return 0;', GLT),
     ('rule-S6-glyph-refusal-skips', 'src', SK, '      if (route.entry_class == GSHSCENE_ENTRY_REFUSED) {\n        (*refused)++;', '      if (0) {\n        (*refused)++;', GLT),
     ('rule-S6-glyph-entry-second', 'src', SK, '  return gshscene_report_add(job->request.report, entry_class, reason, chain, chain_count, glyph, 0.0);', '  return gshscene_report_add(job->request.report, entry_class, reason, chain, chain_count, glyph * 0u, 0.0);', GLT),
     ('ds-glyph-scratch', 'src', DS, '#define GLYPH_BYTES ((size_t)65536)', '#define GLYPH_BYTES ((size_t)4096)', ['testDump_sink']),
@@ -1922,7 +1922,7 @@ PLANTS += [
     ('gh-reason-gradient', 'hdr', HRP, '  GSHSCENE_REASON_GRADIENT = 21,', '  GSHSCENE_REASON_GRADIENT = 64,', ["testReport"]),
     ('gh-reason-space', 'hdr', HRP, '  GSHSCENE_REASON_INTERPOLATION_SPACE = 22,', '  GSHSCENE_REASON_INTERPOLATION_SPACE = 65,', ["testReport"]),
     ('gh-reason-invertible', 'hdr', HRP, '  GSHSCENE_REASON_MAP_NOT_INVERTIBLE = 23,', '  GSHSCENE_REASON_MAP_NOT_INVERTIBLE = 66,', ["testReport"]),
-    ('gh-reason-degenerate', 'hdr', HRP, '  GSHSCENE_REASON_GRADIENT_DEGENERATE = 24,', '  GSHSCENE_REASON_GRADIENT_DEGENERATE = 44,', ["testReport"]),
+    ('gh-reason-degenerate', 'hdr', HRP, '  GSHSCENE_REASON_GRADIENT_DEGENERATE = 24,', '  GSHSCENE_REASON_GRADIENT_DEGENERATE = 60,', ["testReport"]),
     ('gh-cap-spaces', 'hdr', HS, '#define GSHSCENE_CAP_GRADIENT_SPACES (UINT32_C(1) << 8)', '#define GSHSCENE_CAP_GRADIENT_SPACES (UINT32_C(1) << 7)', SINKT),
     ('gh-fixed-radial', 'hdr', HF, '#define GSHSCENE_FIXED_GRADIENT_RADIAL 2u', '#define GSHSCENE_FIXED_GRADIENT_RADIAL 3u', GT),
     # G1, G2: the resource's rules, its canonical form and its sort
@@ -2317,7 +2317,7 @@ PLANTS += [
     ('rule-S20-missing-unnamed', 'src', SK, '      d.reason = GSHSCENE_REASON_STROKE_STYLE;\n      d.detail = missing;\n      return d;\n    }\n  }\n  /* HX14', '      d.reason = GSHSCENE_REASON_STROKE_STYLE;\n      d.detail = 1;\n      return d;\n    }\n  }\n  /* HX14', KS),
     ('rule-S20-reason', 'src', SK, '      d.entry_class = GSHSCENE_ENTRY_REFUSED;\n      d.reason = GSHSCENE_REASON_STROKE_STYLE;\n      d.detail = missing;\n      return d;\n    }\n  }\n  /* HX14', '      d.entry_class = GSHSCENE_ENTRY_REFUSED;\n      d.reason = GSHSCENE_REASON_ITEM_KIND;\n      d.detail = missing;\n      return d;\n    }\n  }\n  /* HX14', KS),
     ('rule-S20-paint-unchecked', 'src', SK, '  int painted = item->kind == GSHSCENE_ITEM_FILL || item->kind == GSHSCENE_ITEM_STROKE;', '  int painted = item->kind == GSHSCENE_ITEM_FILL;', KS + ["testGradient", "testPalette"]),
-    ('rule-S20-notice-as-gradient', 'src', SK, '    GSHSCENE_Reason notice = tile_refused ? (GSHSCENE_Reason)0\n', '    GSHSCENE_Reason notice = 0\n', KS),
+    ('rule-S20-notice-as-gradient', 'src', SK, '        : item->kind == GSHSCENE_ITEM_STROKE ? gshscene_stroke_notice(item, mp, no, target)\n', '        : 0 ? gshscene_stroke_notice(item, mp, no, target)\n', KS),
     ('rule-S20-detail-dropped', 'src', SK, 'count, part ? 0 : (size_t)d.detail,', 'count, 0,', KS),
     ('rule-S20-caps-unchecked', 'src', SK, ' || (c.stroke_native & ~GSHSCENE_STROKE_NATIVE_ALL)', '', ["testSink", "testStroke"]),
     ('ds-s20-expand-all', 'src', DS, '      gshscene_stroke_required(item, run->maps, count - 1, &run->job->target.map) & ~run->job->caps.stroke_native;', '      gshscene_stroke_required(item, run->maps, count - 1, &run->job->target.map);', ["testDump_sink"]),
@@ -3680,9 +3680,9 @@ PHS = ["testPlaceholder", "testDump_sink", "testSink"]
 HVP = "include/ghoti.io/shape-scene/version.h"
 PLANTS += [
     # the pinned values (list.h, version.h, report.h)
-    ('ph1-h-item-kind', 'hdr', HL, '  GSHSCENE_ITEM_PLACEHOLDER = 8,', '  GSHSCENE_ITEM_PLACEHOLDER = 9,', PH + ["testStroke"]),
+    ('ph1-h-item-kind', 'hdr', HL, '  GSHSCENE_ITEM_PLACEHOLDER = 8,', '  GSHSCENE_ITEM_PLACEHOLDER = 22,', PH + ["testStroke"]),
     ('ph7-h-node-kind', 'hdr', HVP, '  GSHSCENE_NODE_PLACEHOLDER = 5,', '  GSHSCENE_NODE_PLACEHOLDER = 6,', PH + ["testNode"]),
-    ('ph4-h-reason', 'hdr', HRP, '  GSHSCENE_REASON_PLACEHOLDER = 31,', '  GSHSCENE_REASON_PLACEHOLDER = 45,', PH + ["testReport"]),
+    ('ph4-h-reason', 'hdr', HRP, '  GSHSCENE_REASON_PLACEHOLDER = 31,', '  GSHSCENE_REASON_PLACEHOLDER = 61,', PH + ["testReport"]),
     ('ph4-h-source-colr', 'hdr', HRP, '#define GSHSCENE_PLACEHOLDER_SOURCE_COLR 1u', '#define GSHSCENE_PLACEHOLDER_SOURCE_COLR 2u', ["testReport"]),
     ('ph4-h-code-unbounded', 'hdr', HRP, '#define GSHSCENE_PLACEHOLDER_COLR_UNBOUNDED 1u', '#define GSHSCENE_PLACEHOLDER_COLR_UNBOUNDED 200u', ["testReport"]),
     ('ph4-h-code-walk-limit', 'hdr', HRP, '#define GSHSCENE_PLACEHOLDER_COLR_WALK_LIMIT 3u', '#define GSHSCENE_PLACEHOLDER_COLR_WALK_LIMIT 4u', ["testReport"]),
@@ -4430,7 +4430,7 @@ PLANTS += [
     ('mk-hdr-transfer-table', 'hdr', HMK, '  GSHSCENE_TRANSFER_TABLE = 2,       ///<', '  GSHSCENE_TRANSFER_TABLE = 6,       ///<', MT),
     ('mk-hdr-transfer-stitching', 'hdr', HMK, '  GSHSCENE_TRANSFER_STITCHING = 3,   ///<', '  GSHSCENE_TRANSFER_STITCHING = 7,   ///<', MT),
     ('mk-hdr-kind', 'hdr', HR, '  GSHSCENE_RESOURCE_MASK = 11,     ///<', '  GSHSCENE_RESOURCE_MASK = 22,     ///<', MT + R),
-    ('mk-hdr-reason', 'hdr', HRP, '  GSHSCENE_REASON_MASK_FEATURE = 35,  ///<', '  GSHSCENE_REASON_MASK_FEATURE = 44,  ///<', MSK + ["testReport"]),
+    ('mk-hdr-reason', 'hdr', HRP, '  GSHSCENE_REASON_MASK_FEATURE = 35,  ///<', '  GSHSCENE_REASON_MASK_FEATURE = 62,  ///<', MSK + ["testReport"]),
     ('mk-hdr-native-alpha', 'hdr', HSK, '#define GSHSCENE_MASK_NATIVE_ALPHA (UINT32_C(1) << 0) ', '#define GSHSCENE_MASK_NATIVE_ALPHA (UINT32_C(1) << 13) ', MSK + MT),
     ('mk-hdr-native-luminance', 'hdr', HSK, '#define GSHSCENE_MASK_NATIVE_LUMINANCE (UINT32_C(1) << 1) ', '#define GSHSCENE_MASK_NATIVE_LUMINANCE (UINT32_C(1) << 13) ', MSK + MT),
     ('mk-hdr-native-backdrop', 'hdr', HSK, '#define GSHSCENE_MASK_NATIVE_BACKDROP (UINT32_C(1) << 2) ', '#define GSHSCENE_MASK_NATIVE_BACKDROP (UINT32_C(1) << 13) ', MSK + MT),
@@ -4527,7 +4527,7 @@ PLANTS += [
     # Removed, cu-font-run-accepted: a glyph run from a font is a supported union member since af83b63 (the union reports its glyphs by part), so region_check no longer marks one unsupported and the clause this plant removed is gone.
     ('cu-rule-unchecked', 'src', 'src/resource/clip_union.c',
      '(unsigned)rule >= (unsigned)GSHGEOM_FILL_RULE_COUNT',
-     '0',
+     '((void)rule, 0)',
      ['testClip_union']),
     ('cu-any-resource-member', 'src', 'src/resource/clip_union.c',
      '(resource->kind != GSHSCENE_RESOURCE_PATH && resource->kind != GSHSCENE_RESOURCE_GLYPH_RUN)',
@@ -5275,7 +5275,7 @@ PLANTS += [
     ('fp-slot-with-rendering', 'src', FLC, 'if (p->image || p->placement.dim != 0 || p->rendering != 0', 'if (p->image || p->placement.dim != 0', FPT),
     ('fp-use-range', 'src', FLC, 'if (p->use_picture > 1u) {', 'if (p->use_picture > 2u) {', FPT),
     ('fp-image-with-slot', 'src', FLC, 'if (p->slot != 0 || !p->image ||', 'if (!p->image ||', FPT),
-    ('fp-picture-unused', 'src', FLC, '  if (!used || f->picture->kind != GSHSCENE_RESOURCE_PICTURE', '  if (f->picture->kind != GSHSCENE_RESOURCE_PICTURE', FPT),
+    ('fp-picture-unused', 'src', FLC, '  if (!used || f->picture->kind != GSHSCENE_RESOURCE_PICTURE', '  if ((void)used, f->picture->kind != GSHSCENE_RESOURCE_PICTURE', FPT),
     ('fp-picture-store', 'src', FLC, 'f->picture->kind != GSHSCENE_RESOURCE_PICTURE || f->picture->store != store', 'f->picture->kind != GSHSCENE_RESOURCE_PICTURE || (f->picture->store != store && store == NULL)', FPT),
     ('fp-picture-instances', 'src', FLC, 'item->kind != GSHSCENE_ITEM_INSTANCE) {\n      return 0;', 'item->kind == 99) {\n      return 0;', FPT),
     ('fp-hash-slot', 'src', FLC, '      put32(o, p->slot);', '      put32(o, 0);', FPT),
