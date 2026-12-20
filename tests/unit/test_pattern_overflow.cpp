@@ -26,6 +26,7 @@
  * pen, an instance's map, an empty tile, and the tiles whose extent is not known), and the planning pass's disposition of a unit painted with it.
  */
 
+#include "../test_capture.h"
 #include "scene_fixtures.h"
 
 #include <cmath>
@@ -119,13 +120,9 @@ TEST(PatternOverflow, TheDumpNamesTheFieldOnlyWhenItIsSet) {
   ASSERT_EQ(w.intern(w.pattern(tile.get(), 2, 2, 0), &clipped), GSHSCENE_OK);
   ASSERT_EQ(w.intern(w.pattern(tile.get(), 2, 2, 1), &visible), GSHSCENE_OK);
   auto dump_of = [&](const GSHSCENE_Resource * r) {
-    char * text = nullptr;
-    size_t size = 0;
-    FILE * f = open_memstream(&text, &size);
-    EXPECT_EQ(gshscene_resource_dump(r, f), GSHSCENE_OK);
-    fclose(f);
-    std::string out(text, size);
-    free(text);
+    capture::Stream captured;
+    EXPECT_EQ(gshscene_resource_dump(r, captured.get()), GSHSCENE_OK);
+    std::string out = captured.finish();
     return out;
   };
   const std::string a = dump_of(clipped.get());

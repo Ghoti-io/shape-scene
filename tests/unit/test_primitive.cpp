@@ -709,6 +709,9 @@ TEST(Primitive, AFailureAtEveryAllocationLeavesTheStoreAsItWasAndLeaksNothing) {
 }
 
 TEST(Primitive, ADumpThatCannotBeWrittenIsAnIoErrorAtTheTagLineToo) {
+#ifdef _WIN32
+  GTEST_SKIP() << "needs fmemopen, a stream over a buffer of a chosen size, which the Windows C runtime does not have";
+#else
   StoreHolder s(nullptr, nullptr, all_zero);
   Ref r(prim(s.store, ellipse(5, 6, 2, 3, 1, 0)));
   ASSERT_NE(r.get(), nullptr);
@@ -734,6 +737,7 @@ TEST(Primitive, ADumpThatCannotBeWrittenIsAnIoErrorAtTheTagLineToo) {
   std::setvbuf(f, nullptr, _IONBF, 0);
   EXPECT_EQ(gshscene_resource_dump(r.get(), f), GSHSCENE_OK);
   std::fclose(f);
+#endif
 }
 
 TEST(Primitive, KindNamesArePinned) {

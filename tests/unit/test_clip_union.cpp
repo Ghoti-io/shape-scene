@@ -8,6 +8,7 @@
  * Copyright 2026 by Corey Pennycuff
  */
 
+#include "../test_capture.h"
 #include "../scene_fixtures.h"
 #include "../scene_helpers.h"
 #include "../alloc_tracker.h"
@@ -42,24 +43,16 @@ GSHGEOM_Map translated(double x, double y) {
 }
 
 std::string dump_of(const GSHSCENE_Resource * r) {
-  char * buf = nullptr;
-  size_t size = 0;
-  FILE * f = open_memstream(&buf, &size);
-  EXPECT_EQ(gshscene_resource_dump(r, f), GSHSCENE_OK);
-  fclose(f);
-  std::string s(buf, size);
-  free(buf);
+  capture::Stream captured;
+  EXPECT_EQ(gshscene_resource_dump(r, captured.get()), GSHSCENE_OK);
+  std::string s = captured.finish();
   return s;
 }
 
 std::string list_dump(const GSHSCENE_List * l) {
-  char * buf = nullptr;
-  size_t size = 0;
-  FILE * f = open_memstream(&buf, &size);
-  EXPECT_EQ(gshscene_list_dump(l, f), GSHSCENE_OK);
-  fclose(f);
-  std::string s(buf, size);
-  free(buf);
+  capture::Stream captured;
+  EXPECT_EQ(gshscene_list_dump(l, captured.get()), GSHSCENE_OK);
+  std::string s = captured.finish();
   return s;
 }
 

@@ -9,6 +9,7 @@
  * Copyright 2026 by Corey Pennycuff
  */
 
+#include "../test_capture.h"
 #include "sink_conformance.h"
 #include "scene_fixtures.h"
 
@@ -288,13 +289,9 @@ TEST(Report, TheFailureSaysWhy) {
   EXPECT_EQ(sum.failure.chain_count, 0u);
   EXPECT_STRNE(sum.failure.reason, "");
   auto dump = [](const GSHSCENE_Report * r) {
-    char * buffer = nullptr;
-    size_t size = 0;
-    FILE * f = open_memstream(&buffer, &size);
-    EXPECT_EQ(gshscene_report_dump(r, f), GSHSCENE_OK);
-    fclose(f);
-    std::string out(buffer, size);
-    free(buffer);
+    capture::Stream captured;
+    EXPECT_EQ(gshscene_report_dump(r, captured.get()), GSHSCENE_OK);
+    std::string out = captured.finish();
     return out;
   };
   EXPECT_NE(dump(report.report).find("\nfailure result=10 chain=- reason=cancelled before the first unit\n"), std::string::npos)

@@ -26,6 +26,7 @@
  * list that keeps a clipped one-member union, and the copy into another store.
  */
 
+#include "../test_capture.h"
 #include "scene_helpers.h"
 
 #include <algorithm>
@@ -102,13 +103,9 @@ GSHSCENE_Result intern_union(GSHSCENE_Store * s, const std::vector<GSHSCENE_Clip
 }
 
 std::string dump_of(const GSHSCENE_Resource * r) {
-  char * buf = nullptr;
-  size_t size = 0;
-  FILE * f = open_memstream(&buf, &size);
-  EXPECT_EQ(gshscene_resource_dump(r, f), GSHSCENE_OK);
-  fclose(f);
-  std::string s(buf, size);
-  free(buf);
+  capture::Stream captured;
+  EXPECT_EQ(gshscene_resource_dump(r, captured.get()), GSHSCENE_OK);
+  std::string s = captured.finish();
   return s;
 }
 

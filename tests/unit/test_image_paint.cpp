@@ -42,6 +42,11 @@
 #include <string>
 #include <vector>
 
+#ifndef M_PI
+// The C runtime MinGW compiles strict C++ against does not declare it.
+#define M_PI 3.14159265358979323846
+#endif
+
 using namespace scene;
 using namespace imgfx;
 

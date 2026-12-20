@@ -26,6 +26,7 @@
  * into another store.
  */
 
+#include "../test_capture.h"
 #include "scene_helpers.h"
 
 #include "../alloc_tracker.h"
@@ -58,13 +59,9 @@ GSHSCENE_Stroke_Style round_style(const GSHSCENE_Resource * profile, double widt
 }
 
 std::string dump_of(const GSHSCENE_Resource * r) {
-  char * buf = nullptr;
-  size_t size = 0;
-  FILE * f = open_memstream(&buf, &size);
-  EXPECT_EQ(gshscene_resource_dump(r, f), GSHSCENE_OK);
-  fclose(f);
-  std::string out(buf, size);
-  free(buf);
+  capture::Stream captured;
+  EXPECT_EQ(gshscene_resource_dump(r, captured.get()), GSHSCENE_OK);
+  std::string out = captured.finish();
   return out;
 }
 

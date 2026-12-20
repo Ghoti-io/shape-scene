@@ -9,6 +9,7 @@
  * Copyright 2026 by Corey Pennycuff
  */
 
+#include "../test_capture.h"
 #include "sink_conformance.h"
 #include "../alloc_tracker.h"
 #include <ghoti.io/shape-geometry/hash.h>
@@ -17,8 +18,10 @@
 
 #include <atomic>
 #include <cerrno>
+#ifndef _WIN32
 #include <dlfcn.h>
 #include <pthread.h>
+#endif
 #include <set>
 #include <deque>
 
@@ -307,13 +310,9 @@ struct Log {
 };
 
 std::string report_dump(const GSHSCENE_Report * report) {
-  char * buffer = nullptr;
-  size_t size = 0;
-  FILE * f = open_memstream(&buffer, &size);
-  EXPECT_EQ(gshscene_report_dump(report, f), GSHSCENE_OK);
-  fclose(f);
-  std::string out(buffer, size);
-  free(buffer);
+  capture::Stream captured;
+  EXPECT_EQ(gshscene_report_dump(report, captured.get()), GSHSCENE_OK);
+  std::string out = captured.finish();
   return out;
 }
 
@@ -4033,6 +4032,7 @@ TEST(DumpSink, AStrokeOrAHatchOfARunOrAPathThatTheMapOrThePointCapCannotHoldIsTh
   }
 }
 
+#ifndef _WIN32
 // The system's mutex initialisation, made to fail on demand: the executable's definition is the one the library's call resolves to, and every
 // other call is passed on to the system's.
 static std::atomic<int> g_mutex_init_failures{0};
@@ -4048,8 +4048,12 @@ extern "C" int pthread_mutex_init(pthread_mutex_t * mutex, const pthread_mutexat
   }
   return real(mutex, attr);
 }
+#endif
 
 TEST(DumpSink, ASinkWhoseMutexCannotBeMadeIsRefusedAsOutOfMemoryAndLeavesNothingBehind) {
+#ifdef _WIN32
+  GTEST_SKIP() << "a Windows SRWLOCK has no initialisation that can fail";
+#else
   tracker::Tracker t;
   GSHSCENE_Allocator alloc = tracker::allocator_for(&t);
   GSHSCENE_Dump_Sink_Config c = config_default();
@@ -4065,6 +4069,7 @@ TEST(DumpSink, ASinkWhoseMutexCannotBeMadeIsRefusedAsOutOfMemoryAndLeavesNothing
   EXPECT_EQ(r, GSHSCENE_OK);
   gshscene_sink_destroy(sink);
   EXPECT_TRUE(t.live.empty());
+#endif
 }
 
 TEST(DumpSink, TheWalkOfAListIsAlwaysMadeInTheBytesTheSinkCarvesForItSoItsInternalErrorIsUnreachable) {
@@ -4388,13 +4393,9 @@ TEST(DumpSink, TheMemberOfAnEntryIsInTheHashTheDumpAndTheOrder) {
   auto stream = make_stream();
   ReportRef report;
   ASSERT_EQ(render_job(sink.sink, request_for(f.list, *stream, report.report)).result, GSHSCENE_OK);
-  char * buffer = nullptr;
-  size_t size = 0;
-  FILE * out = open_memstream(&buffer, &size);
-  ASSERT_EQ(gshscene_report_dump(report.report, out), GSHSCENE_OK);
-  fclose(out);
-  std::string dump(buffer, size);
-  free(buffer);
+  capture::Stream captured;
+  ASSERT_EQ(gshscene_report_dump(report.report, captured.get()), GSHSCENE_OK);
+  std::string dump = captured.finish();
   const std::string want = " member=" + std::to_string(GSHSCENE_REPORT_MEMBER(member_index(f.u, text)));
   EXPECT_NE(dump.find(want), std::string::npos) << dump;
   EXPECT_EQ(gshscene_report_hash(report.report), restated_report_hash(report.report)) << "the spelling of report.h";

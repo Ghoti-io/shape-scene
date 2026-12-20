@@ -26,6 +26,7 @@
  * another store, and what a sink is asked for (::gshscene_filter_required, ::gshscene_filter_axis_aligned).
  */
 
+#include "../test_capture.h"
 #include "scene_helpers.h"
 
 #include "../alloc_tracker.h"
@@ -106,13 +107,9 @@ GSHSCENE_Result intern_filter(GSHSCENE_Store * s, const GSHSCENE_Filter & f, Ref
 }
 
 std::string dump_of(const GSHSCENE_Resource * r) {
-  char * buf = nullptr;
-  size_t size = 0;
-  FILE * f = open_memstream(&buf, &size);
-  EXPECT_EQ(gshscene_resource_dump(r, f), GSHSCENE_OK);
-  fclose(f);
-  std::string out(buf, size);
-  free(buf);
+  capture::Stream captured;
+  EXPECT_EQ(gshscene_resource_dump(r, captured.get()), GSHSCENE_OK);
+  std::string out = captured.finish();
   return out;
 }
 
@@ -750,13 +747,9 @@ TEST(Filter, AFilteredGroupHashesAndDumpsDifferentlyFromAPlainOne) {
     EXPECT_EQ(gshscene_list_group_push(l.list, &g, 0, 0.0), GSHSCENE_OK);
     EXPECT_EQ(gshscene_list_group_pop(l.list), GSHSCENE_OK);
     EXPECT_EQ(gshscene_list_close(l.list), GSHSCENE_OK);
-    char * buf = nullptr;
-    size_t size = 0;
-    FILE * f = open_memstream(&buf, &size);
-    EXPECT_EQ(gshscene_list_dump(l.list, f), GSHSCENE_OK);
-    fclose(f);
-    *dump = std::string(buf, size);
-    free(buf);
+    capture::Stream captured;
+    EXPECT_EQ(gshscene_list_dump(l.list, captured.get()), GSHSCENE_OK);
+    *dump = captured.finish();
     return gshscene_list_hash(l.list);
   };
   std::string plain_dump, a_dump, b_dump;
