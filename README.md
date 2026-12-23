@@ -1,171 +1,263 @@
 # Ghoti.io Shape Scene
 
-The shape family waist: resources and lists, and the versioned scene above them. It is part of the
+Describe a 2D picture once, then draw it as pixels, write it to a file, or ask
+which shape is under the mouse. A picture is made of shapes filled and stroked
+with colors, gradients, images and patterns, with clips, masks, blending, groups
+and filter effects such as blurs and shadows.
+
+Shape Scene holds the picture. It does not draw it: that is the job of an output
+library, described below.
+
+It is written in C17, works from C++, and is part of the
 [Ghoti.io suite](https://github.com/Ghoti-io/suite).
 
-## What is implemented
+**Contents:** [Which shape library do I need?](#which-shape-library-do-i-need) · [A first look](#a-first-look) · [How it fits together](#how-it-fits-together) · [Get it](#get-it) · [What's in the box](#whats-in-the-box) · [Good to know](#good-to-know) · [Learn more](#learn-more) · [Platforms](#platforms-and-status) · [Working on Shape Scene](#working-on-shape-scene)
 
-The waist: interned immutable resources, transient lists, and the immediate-mode recording path
-(no IDs, no versions, no scene); and above it, the retained scene.
+## Which shape library do I need?
 
-- **Resources** (`resource.h`). A store interns content, by hash and then by equality, so equal
-  content gets one reference-counted handle. Kinds: a model path, a glyph run (glyphs named by
-  a face resource and glyph id, or given as path outlines), a face (a font's face and instance,
-  bound to a glyph path provider), a palette (a table of colors), a gradient (linear, two-circle
-  radial or sweep, with a color line, an extend, an interpolation space and a gradient map), a
-  stroke style (`stroke.h`: a width in local or device space, a join and its miter limit, a cap,
-  what a subpath of zero length draws, dashes with their offset and scope, an alignment and its fill
-  rule, interned in a canonical form so one drawing is one handle), and a picture (a closed list,
-  frozen, which an instance draws under a map), and an image (`image.h`: a decoded raster's samples,
-  8, 12 or 16-bit integers or 32-bit floats as gray, RGB or RGBA, kept as imported and interned
-  by content in 64-by-64-texel tiles, copied in or taken from an owned raster), and an image paint
-  (`image_paint.h`: an image with an integer window, a map, an edge mode per axis, a magnify and a
-  minify filter, a filter space and a tint for a stencil), and a mask (`mask.h`: a picture read as
-  alpha or luminance, with a luminance coefficient set, the spaces it is rendered and measured in, a
-  backdrop color and a transfer function, acting on a group's opacity or its shape, interned by
-  content), and a pattern (`pattern.h`: a closed picture repeated on a lattice, with a cell, a step
-  and a repeat per axis, a map and an optional tint that makes it uncolored, whose copies are placed
-  by an exact product of the index and the step, so a million copies carry no accumulated error and
-  abutting cells share their edge). A stroke style's width profile is a resource (`stroke.h`, SW1 to SW9): the width tapers or swells along each subpath.
-- **Recording without floats** (`fixed.h`). Integer-only calls, for a front end whose headers
-  name no floating type: fills and clips of glyph runs under a design map of fixed-point ops,
-  palette and foreground paints, groups by operator, a palette from 8-bit entries, a gradient from
-  COLRv1's integers and a fill with it, and truncation
-  so that a lowering is all or nothing. Each handle has a
-  64-bit id that is never reused, and a release-listener API lets a sink's cache drop an entry
-  when the last reference goes. A store and its handles are thread-safe.
-- **Lists** (`list.h`). An arena-backed sequence of fills, strokes (a path or glyph run as
-  centerline, a stroke style and a paint: no mode flag, every format's stroke is fields of the
-  style), clips, groups, instances and placeholders (a unit that draws nothing and that every
-  sink reports: a front end's record of a construct it could not express), with a
-  map, a fill rule, a paint and a declared layer and depth on the items that take them. Closing
-  a list puts it in paint order (flat, overlay or depth groups) and records every resolved depth
-  tie. The maker owns it and frees it in one call; `reset` reuses the arena for the next frame.
-- **Paint, color and composition** (`paint.h`, `list.h`; the normative text is in
-  `documentation/design.md`). A solid paint is straight `double`s in a color space (four D65
-  gamuts, three transfers, from `color`); `currentColor` is a foreground paint that resolves
-  against the version's or list's foreground; a palette paint names an entry of the version's or
-  list's palette, an interned table of colors (a font's CPAL palette, for instance), and a fill
-  whose entry is missing is refused, never drawn in another color; a gradient paint names a gradient
-  resource, whose stops (solid, foreground or palette) are converted into its interpolation space by
-  one function every sink calls at draw time; a group has a blend space, an opacity, a composite
-  operator (a Porter-Duff operator, or one of W3C's fifteen blend modes, numbered as COLRv1 numbers
-  them: a per-draw blend is a group of one) and an ordering context; PDF's non-isolated and knockout groups
-  and a soft mask (a mask resource and its placement) are defined on the group, and a sink that does not composite them
-  refuses them with a reason (`shape-cpu` composites all three). Exact references (`tools/composite-oracle.py`,
-  `tools/gradient-oracle.py`) and committed known answers define what two sinks must agree on.
-- **Arcs and named primitives** (`primitive.h`; PS1 to PS4 and PR1 to PR13 in `documentation/design.md`). A path resource holds, copies,
-  compares, hashes and dumps arcs as the geometry library does, and `gshscene_store_intern_primitive` makes a rect, a rounded rect or an
-  ellipse (the four Canvas sign cases of `rect` and of `roundRect` as two flips) as a tagged path: the tag is content, set only there and never inferred, and
-  never changes what a sink draws. The test sink can record the tag (for a writer) and each arc's circle (for a toolpath). `examples/primitive.c`.
-- **Masks** (`mask.h`; MK1 to MK14 in `documentation/design.md`). The value of a mask at a pixel is a
-  function of the rendered mask picture: its alpha or its luminance over a backdrop, through a transfer
-  (identity, exponential, sampled table or a stitching of them, PDF's function types 0, 2 and 3), and
-  outside everything the picture draws it is the transfer of the backdrop. A group multiplies its opacity
-  or its shape by the value at its pop. The planning pass enters a mask's picture and refuses a mask by
-  the features a sink lacks (`MASK_FEATURE`). `tools/composite-oracle.py` restates the rules in exact
-  rationals and `tests/mask_vectors.h` commits known answers.
-- **Antialiasing of an item** (`list.h`). A fill and a stroke carry an `antialias`: the area of the shape in the pixel by default,
-  or `GSHSCENE_ANTIALIAS_NONE`, which covers a pixel whole or not at all by its center, with a stated rule for a center on an
-  edge (the bottom-right rule that Skia-based renderers use; `GSHSCENE_ANTIALIAS_NONE_TOP_LEFT` is the mirror, Cairo's), so that abutting shapes leave no gap and no overlap (SVG's `shape-rendering: crispEdges`, Canvas's pixel-aligned
-  drawing). It is on the item, not on a group, and a sink says by a capability whether it draws it.
-- **Hatches** (`hatch.h`). A hatch resource is the pattern-definition lines of a CAD hatch (an angle, an origin, an offset along and
-  across, and a dash pattern for each family, a stroke style for the pen and an ink); a fill painted with it draws the
-  families' lines trimmed to the fill's region, dashed and stroked. It is geometry, not a raster pattern: a plotter follows the
-  lines and a CAD writer emits the entity.
-- **Clip unions** (`clip_union.h`). A clip of several shapes, each with its own map and fill rule (SVG's `<clipPath>` of
-  several children, the glyphs of a PDF text clip), is the exact union of their regions, named by a clip push like any region.
-  `examples/clip_union.c`.
-- **Picking** (`pick.h`; PK1 to PK12 in `documentation/design.md`). Which items of a list, and so which nodes of a version, a point
-  of the device lattice lies on: topmost first, each with its chain and its instance path, decided in integers against the
-  polylines a sink fills, under every clip in force (unions with inner clips included) and through instances. Boundary
-  and undecided answers are reported as such, never guessed.
-- **Glyph path provider** (`glyph_provider.h`, `glyph.h`). A face resource binds a font's glyphs to the waist through a provider
-  whose header names no floating type, so that a sink draws a run from a font without including a font header.
-- **Hash and dump** of every resource and list, in `shape-geometry`'s spelling (FNV-1a 64 over
-  little-endian fields), the same on every target.
-- **Limits** on everything a caller can make unbounded, each asserted by its bound, including the
-  store's total bytes.
+[Shape Geometry](https://github.com/Ghoti-io/shape-geometry) describes single
+shapes: paths, curves and outlines. Shape Scene arranges them into a picture. An
+output then draws the picture: [Shape CPU](https://github.com/Ghoti-io/shape-cpu)
+into pixels, or [Shape DXF](https://github.com/Ghoti-io/shape-dxf) into a CAD
+file.
 
-The retained scene (`version.h`, `edit.h`, `scene.h`, `diff.h`):
+To see your picture you need this library and at least one output. The
+[Shape CPU README](https://github.com/Ghoti-io/shape-cpu#a-first-look) has a
+complete program that draws a picture and saves it as a PNG.
 
-- **Versions** are immutable and shareable: a tree of groups, shapes, strokes and instances with 64-bit IDs,
-  a key map from a front-end's keys to nodes, hidden nodes (definitions) and instances (`use`), each
-  occurrence keyed by its instance path. A version emits a list over interned resources, where an
-  instanced node is one picture, and hashes and dumps in the same spelling as the waist.
-- **Edits** are what a front-end or driver fills and returns unpublished; an upsert by key keeps IDs
-  when a document is lowered again. Only the application's **scene** publishes, alone or by merging
-  sibling edits that touch disjoint IDs (overlaps are refused, naming the IDs).
-  An **import** copies a subtree of any version (of this scene or another, over any store) into an edit with new IDs,
-  copying the resources it names into the edit's store with `gshscene_store_copy_resource`, atomically, and pointing the
-  instances inside it at their copies.
-- **Diff** names the added, removed and changed IDs and the conservative damage, in whole device
-  pixels, for a sink's map.
-- Structural limits (nodes, depth, occurrences, list items, push and picture nesting) are enforced
-  at publish; `make fuzz-replay` replays a committed corpus through the recording API.
+## A first look
 
-The sink contract (`sink.h`, `report.h`, `cancel.h`; the normative text, S1 to S20, is in
-`documentation/design.md`):
+This program, `click.c`, describes a card with a round badge on it. Then it finds
+out what was clicked, which needs no output library:
 
-- **A render** is a request (a closed list, a described target, a report, an optional cancel token,
-  workspace, progress and completion callbacks) handed to a sink through one interface: `begin`,
-  `poll` and an optional `wait`, with a one-call `gshscene_sink_render` for sinks that can block.
-  Capabilities are asked per sink and target. Targets are rasters or streams (a document a writer
-  sink emits, in units it states); GPU kinds are reserved.
-- **The report** is the caller's, reused across frames: what was refused, approximated, resolved
-  (depth ties) or noticed (a gradient or a stroke that draws nothing), keyed by list entry and resolvable to node IDs and instance paths for a version's
-  list, with a summary and a failure record; a dump and a hash in the family's spelling.
-- **Strict, cancel, conflation, caller memory**: a planning pass in the contract layer finds every
-  refusal the caps decide before the target is touched; cancel is cooperative at points each sink
-  declares, within a bound it declares; the reserved seam-free flag is refused; a caller-supplied
-  workspace makes a frame allocate nothing.
-- **Strokes at a sink**: a sink names the stroke features it emits as strokes and whether it can
-  expand a stroke exactly; a stroke whose features it lacks is expanded, or refused with an entry
-  naming them, so a writer keeps the centerline and a toolpath refuses what a pen cannot do.
-- **The test sink** (`dump_sink.h`) writes a dump of every unit and stamps marker rectangles, with
-  configurable capabilities; one conformance suite (`tests/sink_conformance.h`) runs against it now
-  (as a full sink, a writer and a toolpath among others) and against every later sink.
+```c
+#include <ghoti.io/shape-scene/shape-scene.h>
+#include <stdio.h>
 
-`examples/frame.c` records a frame in immediate mode; `examples/retained.c` is an application, a
-front-end and a driver; `examples/sink.c` renders a list through the sink contract with the test
-sink; `examples/gradient.c` interns, resolves and renders gradients; `examples/stroke.c` strokes an
-element after its fill and shows what a writer and a toolpath make of the strokes; `examples/image.c`
-imports rasters by copy and by take and shows what makes two images one; `examples/image_paint.c` paints
-a rectangle with an image, recognizes a drawn image as a writer does and shows what a sink's capabilities make of it;
-`examples/pattern.c` places the copy a million cells out, shows the edge two abutting cells share, and what a sink with and
-without the pattern capability, and a sink that cannot draw a unit in the tile, make of a pattern fill;
-`examples/mask.c` makes an SVG-style luminance mask and a PDF-style soft mask and shows the numbers every sink shares and
-the reasons a sink without a feature is refused with.
+int main(void) {
+  GSHSCENE_Store * store = NULL;
+  GSHSCENE_List * list = NULL;
+  const GSHSCENE_Resource * card = NULL;
+  const GSHSCENE_Resource * badge = NULL;
 
-## Not implemented
+  GSHSCENE_Primitive card_shape = {
+      .kind = GSHSCENE_PRIMITIVE_RECT, .w = 200, .h = 100};
+  GSHSCENE_Primitive badge_shape = {.kind = GSHSCENE_PRIMITIVE_ELLIPSE,
+      .cx = 200, .cy = 0, .rx = 20, .ry = 20};
+  GSHSCENE_Paint blue = {
+      .kind = GSHSCENE_PAINT_SOLID, .rgba = {0.1, 0.3, 0.8, 1.0}};
+  GSHSCENE_Paint red = {
+      .kind = GSHSCENE_PAINT_SOLID, .rgba = {0.9, 0.1, 0.1, 1.0}};
 
-- A width profile needs round joins, round caps, no dashes and center alignment; a butt or mitered stroke of varying width is not defined, and a sink that emits strokes natively (rather than by expansion) does not yet claim `STROKE_NATIVE_WIDTH_PROFILE`.
-- GPU target kinds are reserved; there is no GPU sink.
-- The seam-free flag of a render is reserved and refused.
-- A pattern's tile is clipped to its cell unless the pattern's `overflow` is 1 (SVG 2's `overflow="visible"`): then it is drawn
-  unclipped at every copy, later over earlier, by a sink with `CAP_PATTERN_OVERFLOW`; another sink clips it and the planning pass
-  says so (`APPROXIMATED`, `PATTERN_OVERFLOW`), as it does for a tile whose extent is not known. No renderer measured draws the
-  attribute (resvg, Inkscape, Chrome and Firefox clip), so the reference is SVG 2's text.
-- No filter effects (blur, shadows), no mesh gradients, and no file format of its own: the dump is a debugging spelling, and a
-  document is the business of a front end.
+  // The store keeps the shapes. The list says how to paint them, back to front.
+  GSHSCENE_Result r = gshscene_store_create(NULL, NULL, &store);
+  if (r == GSHSCENE_OK) {
+    r = gshscene_store_intern_primitive(store, &card_shape, &card);
+  }
+  if (r == GSHSCENE_OK) {
+    r = gshscene_store_intern_primitive(store, &badge_shape, &badge);
+  }
+  if (r == GSHSCENE_OK) {
+    r = gshscene_list_create(NULL, NULL, store, &list);
+  }
+  if (r == GSHSCENE_OK) {
+    r = gshscene_list_fill(list, card, NULL, GSHGEOM_FILL_NONZERO, &blue, 0, 0);
+  }
+  if (r == GSHSCENE_OK) {
+    r = gshscene_list_fill(list, badge, NULL, GSHGEOM_FILL_NONZERO, &red, 0, 0);
+  }
+  if (r == GSHSCENE_OK) {
+    r = gshscene_list_close(list);
+  }
 
-## Building
+  const char * names[] = {"card", "badge"};
+  const int clicks[][2] = {{20, 50}, {195, 5}, {300, 50}};
+  for (size_t i = 0; r == GSHSCENE_OK && i < 3; i++) {
+    int x = clicks[i][0];
+    int y = clicks[i][1];
+    // Points are counted in 1/64 of a pixel. This is the center of the pixel.
+    GSHSCENE_Pick_Params ask = {.point = {64 * x + 32, 64 * y + 32}};
+    GSHSCENE_Pick * pick = NULL;
+    r = gshscene_pick_list(NULL, list, &ask, &pick);
+    if (r != GSHSCENE_OK) {
+      break;
+    }
+    printf("(%d, %d):", x, y);
+    for (size_t j = 0; j < gshscene_pick_count(pick); j++) {
+      GSHSCENE_Pick_Entry hit;
+      if (gshscene_pick_entry(pick, j, &hit) == GSHSCENE_OK) {
+        printf(" %s", names[hit.chain[0]]);
+      }
+    }
+    printf("\n");
+    gshscene_pick_destroy(pick);
+  }
+  if (r != GSHSCENE_OK) {
+    fprintf(stderr, "%s\n", gshscene_result_string(r));
+  }
 
-```bash
-make test PREFIX="$PWD/.local"
-make install PREFIX="$PWD/.local"
+  gshscene_list_destroy(list);
+  gshscene_resource_release(badge);
+  gshscene_resource_release(card);
+  gshscene_store_destroy(store);
+  return r == GSHSCENE_OK ? 0 : 1;
+}
 ```
 
-Dependencies are found by pkg-config and nothing else; a missing one is an
-error that names the fix. The libraries this one needs: cutil, color, math, image and
-shape-geometry.
+It prints what is under each click, topmost first:
 
-Determinism is a requirement, not a hope: every `double` stage builds with
-`-ffp-contract=off` and no x87, and elementary functions come from `math`, not
-libm. `make check-gates` shows each of those rules failing on a planted
-violation.
+```
+(20, 50): card
+(195, 5): badge card
+(300, 50):
+```
+
+## How it fits together
+
+- A **store** keeps the things a picture is made of: paths, stroke styles,
+  gradients, images. Each one is a **resource**. Put the same shape in twice and
+  you get the same resource back.
+- A **list** is one picture: fill this, stroke that, clip here. You close it when
+  it is done. After that it cannot change.
+- A **sink** is an output. It takes a closed list and draws it. Every output
+  library gives you one, and they are all used the same way.
+- A **scene** is for pictures that change over time. It remembers versions, tells
+  you which part of the picture changed, and makes the list for you. If you
+  redraw everything each frame, you don't need one.
+
+## Get it
+
+Shape Scene comes with the Ghoti.io suite. Follow the
+[suite's instructions](https://github.com/Ghoti-io/suite) to build and install
+the libraries, then compile your program with:
+
+```bash
+cc -o click click.c $(pkg-config --cflags --libs ghoti.io-shape-scene-0)
+```
+
+The suite's "Use a library in your program" section covers the setup this
+command needs.
+
+## What's in the box
+
+### Make a picture
+
+| I want to... | Header | Start with |
+| --- | --- | --- |
+| Keep a path to draw with | [`resource.h`](include/ghoti.io/shape-scene/resource.h) | `gshscene_store_create()`, `gshscene_store_intern_path()` |
+| Keep a rectangle, rounded rectangle or ellipse | [`primitive.h`](include/ghoti.io/shape-scene/primitive.h) | `gshscene_store_intern_primitive()` |
+| Fill, stroke, clip and group | [`list.h`](include/ghoti.io/shape-scene/list.h) | `gshscene_list_create()`, `gshscene_list_fill()` |
+| Choose line width, joins, caps and dashes | [`stroke.h`](include/ghoti.io/shape-scene/stroke.h) | `gshscene_stroke_style_init()` |
+| Draw one picture many times inside another | [`resource.h`](include/ghoti.io/shape-scene/resource.h) | `gshscene_store_intern_picture()`, `gshscene_list_instance()` |
+| Tilt a picture in perspective | [`projective.h`](include/ghoti.io/shape-scene/projective.h) | `gshscene_list_projective()` |
+| Clip to several shapes at once | [`clip_union.h`](include/ghoti.io/shape-scene/clip_union.h) | `gshscene_store_intern_clip_union()` |
+
+### Color it in
+
+| I want to... | Header | Start with |
+| --- | --- | --- |
+| Use a solid color or a gradient | [`paint.h`](include/ghoti.io/shape-scene/paint.h) | `GSHSCENE_Paint`, `GSHSCENE_Gradient` |
+| Draw an image | [`image.h`](include/ghoti.io/shape-scene/image.h), [`image_paint.h`](include/ghoti.io/shape-scene/image_paint.h) | `gshscene_store_intern_image()`, `gshscene_store_intern_image_paint()` |
+| Repeat a tile | [`pattern.h`](include/ghoti.io/shape-scene/pattern.h) | `gshscene_store_intern_pattern()` |
+| Fill with hatch lines | [`hatch.h`](include/ghoti.io/shape-scene/hatch.h) | `gshscene_store_intern_hatch()` |
+| Fade a group with a mask | [`mask.h`](include/ghoti.io/shape-scene/mask.h) | `gshscene_store_intern_mask()` |
+| Blur, add a shadow, or adjust colors | [`filter.h`](include/ghoti.io/shape-scene/filter.h) | `gshscene_store_intern_filter()` |
+
+### Use the picture
+
+| I want to... | Header | Start with |
+| --- | --- | --- |
+| Draw it with an output | [`sink.h`](include/ghoti.io/shape-scene/sink.h) | `gshscene_sink_render()` |
+| See what an output could not draw | [`report.h`](include/ghoti.io/shape-scene/report.h) | `gshscene_report_create()`, `gshscene_report_summary()` |
+| Find what is under a point | [`pick.h`](include/ghoti.io/shape-scene/pick.h) | `gshscene_pick_list()` |
+| Change a picture over time | [`scene.h`](include/ghoti.io/shape-scene/scene.h), [`edit.h`](include/ghoti.io/shape-scene/edit.h) | `gshscene_scene_create()`, `gshscene_edit_upsert()` |
+| Find what changed between two versions | [`diff.h`](include/ghoti.io/shape-scene/diff.h) | `gshscene_diff()` |
+| Write an output of my own | [`sink.h`](include/ghoti.io/shape-scene/sink.h) | The rules at the top of the header, and [`dump_sink.h`](include/ghoti.io/shape-scene/dump_sink.h) |
+
+[`shape-scene.h`](include/ghoti.io/shape-scene/shape-scene.h) includes them all.
+There is an example program for most of these in [`examples/`](examples). Start
+with [`frame.c`](examples/frame.c), or with [`retained.c`](examples/retained.c)
+for a picture that changes.
+
+## Good to know
+
+- **Release every resource you were given.** Lists and other resources hold their
+  own reference, so you can release yours as soon as you have used it.
+  `gshscene_resource_release()` accepts `NULL`, as do the `..._destroy()`
+  functions.
+- **Zeros are not always harmless.** A `GSHSCENE_Paint` full of zeros is
+  invisible, because its alpha is 0. So is a `GSHSCENE_Group` whose `opacity` you
+  forgot to set to 1.
+- **Colors are plain, not premultiplied.** Red, green, blue and alpha run from 0
+  to 1, and are read in the color space of the target unless you name another.
+- **Not every output can draw everything.** It skips or approximates
+  what it cannot do, says so in the report, and still returns `GSHSCENE_OK`. Read
+  the report, or set `GSHSCENE_RENDER_STRICT` to get an error for anything
+  skipped.
+- **y points down**, as on a screen. Outputs that work the other way up convert it
+  for you.
+- **Size is limited.** There are caps on the number of items, nesting and memory. Pass a `GSHSCENE_Limits` to change them, or `NULL` for the defaults.
+- **Threads:** a store and its resources can be shared. Build a list from one
+  thread; once closed, any thread can read it.
+
+## Learn more
+
+[Design](documentation/design.md) gives the exact rules for every kind of item,
+paint, blend and output. For the full reference, run `make docs` and open
+`docs/html/index.html`.
+
+## Platforms and status
+
+Shape Scene has not had its first release, so its API can still change.
+Everything listed above works. Not implemented:
+
+- an output that uses the graphics card. The names for one are reserved.
+- mesh gradients, and color profiles in paints
+- a file format for saving a scene. The dump functions are for debugging.
+
+| Platform | State |
+| --- | --- |
+| Linux | The main platform, tested with every change. Also tested on 64-bit Arm. |
+| Windows | Built with MinGW, and its results compared with Linux under Wine, not on Windows itself |
+| macOS | Has build support, but no confirmed test results |
+
+## Working on Shape Scene
+
+Shape Scene needs these libraries, which the suite installs for you:
+
+- [CUtil](https://github.com/Ghoti-io/cutil), for memory allocation and thread
+  tools
+- [Shape Geometry](https://github.com/Ghoti-io/shape-geometry), for paths and
+  strokes
+- [Color](https://github.com/Ghoti-io/color), for color spaces
+- [Image](https://github.com/Ghoti-io/image), for the pixels it paints with
+- [Math](https://github.com/Ghoti-io/math), for functions that give the same bits
+  on every machine
+
+The tests also need [GoogleTest](https://github.com/google/googletest) and
+Python 3, and the fuzzers need Clang.
+
+From the directory that holds `suite/` and `libs/`, after a local install:
+
+```bash
+export PKG_CONFIG_PATH="$PWD/.local/share/pkgconfig"
+make -C libs/shape-scene test PREFIX="$PWD/.local"
+```
+
+| Command | What it does |
+| --- | --- |
+| `make test` | Runs the tests and the build checks |
+| `make test-asan` | Runs them with memory and undefined-behavior checks |
+| `make run-examples` | Builds and runs the example programs |
+| `make check-corpus-hash` | Checks that results still match the stored ones, bit for bit |
+| `make fuzz` | Builds and runs the fuzzer |
+| `make help` | Lists everything else |
 
 ## License
 
-LGPL-3.0-only. See `COPYING` and `COPYING.LESSER`. Patches are not being
-accepted at this time; see `CONTRIBUTING.md`.
+LGPL-3.0-only. See [COPYING.LESSER](COPYING.LESSER) for the license, and
+[COPYING](COPYING) for the GPL text it is written as additional permissions
+on top of.
+
+Contributions are not being accepted at this time; see
+[CONTRIBUTING.md](CONTRIBUTING.md) for what is useful instead.
