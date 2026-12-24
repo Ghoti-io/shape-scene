@@ -1215,8 +1215,123 @@ static GSHSCENE_Result plan(GSHSCENE_Job * job, size_t * refused) {
 
 /* --- the reach of a list's filters ------------------------------------------------------------------------------------------ */
 
-GSHSCENE_Result gshscene_filter_reach(const GSHSCENE_List * list, const GSHGEOM_Map * target_map, const GSHSCENE_Allocator * allocator,
-    GSHSCENE_Rect * out, int * found) {
+/** A rectangle in device pixels, or offsets from a pixel; empty when `x0 > x1`. */
+typedef struct Reach {
+  double x0, y0, x1, y1;
+} Reach;
+
+static const Reach kNothing = {1.0, 1.0, 0.0, 0.0};
+
+static Reach reach_join(Reach a, Reach b) {
+  if (a.x0 > a.x1) {
+    return b;
+  }
+  if (b.x0 > b.x1) {
+    return a;
+  }
+  a.x0 = b.x0 < a.x0 ? b.x0 : a.x0;
+  a.y0 = b.y0 < a.y0 ? b.y0 : a.y0;
+  a.x1 = b.x1 > a.x1 ? b.x1 : a.x1;
+  a.y1 = b.y1 > a.y1 ? b.y1 : a.y1;
+  return a;
+}
+
+/** The offsets of @p a, moved by (@p dx, @p dy) and grown by @p rx and @p ry on each side. */
+static Reach reach_moved(Reach a, double dx, double dy, double rx, double ry) {
+  if (a.x0 <= a.x1) {
+    a.x0 += dx - rx;
+    a.y0 += dy - ry;
+    a.x1 += dx + rx;
+    a.y1 += dy + ry;
+  }
+  return a;
+}
+
+/** Half the size of the device box round a user-space box that reaches (@p x, @p y) to each side: the map may turn it. */
+static void reach_lengths(const GSHGEOM_Map * map, double x, double y, double * rx, double * ry) {
+  double m[2][2];
+  for (int i = 0; i < 2; i++) {
+    for (int j = 0; j < 2; j++) {
+      m[i][j] = map->m[i][j] < 0.0 ? -map->m[i][j] : map->m[i][j];
+    }
+  }
+  x = x < 0.0 ? -x : x;
+  y = y < 0.0 ? -y : y;
+  *rx = m[0][0] * x + m[0][1] * y;
+  *ry = m[1][0] * x + m[1][1] * y;
+}
+
+/**
+ * Where the pixels of the source lie that a pixel of the result of @p filter is made of, as offsets from it, under @p map; empty for a filter that
+ * reads no source.  @p memory has room for one ::Reach of each primitive.
+ */
+static Reach filter_reads(const GSHSCENE_Filter * filter, const GSHGEOM_Map * map, Reach * memory) {
+  static const Reach here = {0.0, 0.0, 0.0, 0.0};
+  for (size_t i = 0; i < filter->primitive_count; i++) {
+    const GSHSCENE_Filter_Primitive * p = &filter->primitives[i];
+    Reach all = kNothing;
+    for (size_t k = 0; k < p->input_count; k++) {
+      const GSHSCENE_Filter_Input * in = &p->inputs[k];
+      Reach one = in->kind == (uint32_t)GSHSCENE_FILTER_INPUT_RESULT ? memory[in->index]
+          : in->kind == (uint32_t)GSHSCENE_FILTER_INPUT_PREVIOUS && i ? memory[i - 1u]
+                                                                      : here;
+      double rx = 0.0, ry = 0.0;
+      if (p->kind == (uint32_t)GSHSCENE_FILTER_DISPLACEMENT_MAP && k == 0) { /* the second input is the map, read where it lies */
+        reach_lengths(map, p->scale / 2.0, p->scale_y / 2.0, &rx, &ry);
+        one = reach_moved(one, 0.0, 0.0, rx + 1.0, ry + 1.0);
+      }
+      all = reach_join(all, one);
+    }
+    const double dx = map->m[0][0] * p->dx + map->m[0][1] * p->dy, dy = map->m[1][0] * p->dx + map->m[1][1] * p->dy;
+    double rx, ry;
+    switch ((GSHSCENE_Filter_Kind)p->kind) {
+      case GSHSCENE_FILTER_OFFSET:
+        all = reach_moved(all, -dx, -dy, 0.0, 0.0);
+        break;
+      case GSHSCENE_FILTER_GAUSSIAN_BLUR: /* D-FL9: ceil(3 s), or three boxes that reach less */
+      case GSHSCENE_FILTER_DROP_SHADOW:
+        reach_lengths(map, 3.0 * p->sx, 3.0 * p->sy, &rx, &ry);
+        rx += p->sx > 0.0 ? 1.0 : 0.0;
+        ry += p->sy > 0.0 ? 1.0 : 0.0;
+        all = p->kind == (uint32_t)GSHSCENE_FILTER_GAUSSIAN_BLUR ? reach_moved(all, 0.0, 0.0, rx, ry)
+                                                                 : reach_join(all, reach_moved(all, -dx, -dy, rx, ry));
+        break;
+      case GSHSCENE_FILTER_MORPHOLOGY:
+        reach_lengths(map, p->sx, p->sy, &rx, &ry);
+        all = reach_moved(all, 0.0, 0.0, rx + 1.0, ry + 1.0);
+        break;
+      case GSHSCENE_FILTER_CONVOLVE_MATRIX: /* a cell of the kernel is a unit of the user space, and at least a pixel */
+        reach_lengths(map, (double)p->order_x, (double)p->order_y, &rx, &ry);
+        all = reach_moved(all, 0.0, 0.0, rx + (double)p->order_x, ry + (double)p->order_y);
+        break;
+      case GSHSCENE_FILTER_DIFFUSE_LIGHTING:
+      case GSHSCENE_FILTER_SPECULAR_LIGHTING: /* the normal is of the pixels beside it */
+        all = reach_moved(all, 0.0, 0.0, 1.0, 1.0);
+        break;
+      default:
+        break;
+    }
+    memory[i] = all;
+  }
+  Reach result = memory[filter->primitive_count - 1u];
+  if (!gshscene_filter_axis_aligned(map)) { /* D-FL8: through a layer in the group's own axes and back, each time between four pixels */
+    result = reach_moved(result, 0.0, 0.0, 3.0, 3.0);
+  }
+  return result;
+}
+
+/** @p r taken outward to whole pixels; 0 when it is empty or past what a rectangle can hold. */
+static int reach_rect(Reach r, GSHSCENE_Rect * out) {
+  if (!(r.x0 > -1e15 && r.y0 > -1e15 && r.x1 < 1e15 && r.y1 < 1e15 && r.x0 <= r.x1 && r.y0 <= r.y1)) {
+    return 0;
+  }
+  /* by the bits: a cast of a double to int64_t is an x87 instruction on i686 (every corner is within 1e15) */
+  return floor_i64(r.x0, &out->x0) && floor_i64(r.y0, &out->y0) && ceil_i64(r.x1, &out->x1) && ceil_i64(r.y1, &out->y1) && out->x1 > out->x0 &&
+      out->y1 > out->y0;
+}
+
+GSHSCENE_Result gshscene_filter_reach(const GSHSCENE_List * list, const GSHGEOM_Map * target_map, const GSHSCENE_Rect * extent,
+    const GSHSCENE_Allocator * allocator, GSHSCENE_Rect * out, int * found) {
   if (!list || !out || !found || !gshscene_list_is_closed(list)) {
     return GSHSCENE_ERR_INVALID;
   }
@@ -1227,7 +1342,8 @@ GSHSCENE_Result gshscene_filter_reach(const GSHSCENE_List * list, const GSHGEOM_
   const size_t levels = walk_levels(list);
   const size_t at_base = (walk_bytes + 15u) & ~(size_t)15u;
   const size_t at_maps = gshscene_sat_add(at_base, (gshscene_sat_mul(levels + 1u, sizeof(size_t)) + 15u) & ~(size_t)15u);
-  const size_t total = gshscene_sat_add(at_maps, gshscene_sat_mul(levels + 2u, sizeof(GSHGEOM_Map)));
+  const size_t at_reads = gshscene_sat_add(at_maps, gshscene_sat_mul(levels + 2u, sizeof(GSHGEOM_Map)));
+  const size_t total = gshscene_sat_add(at_reads, GSHSCENE_FILTER_MAX_PRIMITIVES * sizeof(Reach));
   if (total == SIZE_MAX) {
     return GSHSCENE_ERR_LIMIT;
   }
@@ -1237,56 +1353,84 @@ GSHSCENE_Result gshscene_filter_reach(const GSHSCENE_List * list, const GSHGEOM_
   }
   size_t * base = (size_t *)(void *)(memory + at_base); /* base[l]: the maps before the items of level l + 1 */
   GSHGEOM_Map * maps = (GSHGEOM_Map *)(void *)(memory + at_maps);
+  Reach * reads = (Reach *)(void *)(memory + at_reads);
+  GSHGEOM_Map identity;
+  gshgeom_map_identity(2, &identity);
+  Reach * wanted = NULL; /* wanted[g]: the pixels that are read of what is in the g open groups; the first is the extent */
+  size_t groups = 0, room = 0;
   GSHSCENE_Expansion walk;
   GSHSCENE_Result result = gshscene_expansion_init(&walk, list, memory, walk_bytes);
-  if (result != GSHSCENE_OK) {
-    alloc->free_fn(alloc->ctx, memory);
-    return result;
-  }
   base[0] = 0;
   const GSHSCENE_Item * item;
   const size_t * chain;
   size_t count;
-  while (gshscene_expansion_next(&walk, &item, &chain, &count)) {
+  while (result == GSHSCENE_OK && gshscene_expansion_next(&walk, &item, &chain, &count)) {
     const size_t outer = base[count - 1u];
     if (item->kind == GSHSCENE_ITEM_INSTANCE) {
       maps[outer] = item->map;
       base[count] = outer + 1u;
       continue;
     }
-    GSHSCENE_Filter filter;
-    if (item->kind != GSHSCENE_ITEM_GROUP_PUSH || !item->group.filter || gshscene_resource_filter(item->group.filter, &filter) != GSHSCENE_OK ||
-        filter.region_mode != GSHSCENE_FILTER_REGION_EXPLICIT) {
+    if (item->kind == GSHSCENE_ITEM_GROUP_POP) {
+      groups -= groups ? 1u : 0u;
       continue;
     }
-    GSHGEOM_Map composed;
-    if (gshgeom_map_compose_chain(maps, outer, target_map, &composed) != GSHGEOM_OK) {
-      continue; /* a map that cannot be formed draws no filter */
+    if (item->kind != GSHSCENE_ITEM_GROUP_PUSH) {
+      continue;
     }
-    double lo[2] = {0, 0}, hi[2] = {0, 0};
-    int ok = 1;
-    for (int corner = 0; corner < 4 && ok; corner++) {
-      GSHGEOM_Point in = {filter.region[0] + ((corner & 1) ? filter.region[2] : 0.0), filter.region[1] + ((corner & 2) ? filter.region[3] : 0.0), 0.0}, at;
-      ok = gshgeom_map_apply_point(&composed, in, &at) == GSHGEOM_OK && at.x == at.x && at.y == at.y && at.x > -1e15 && at.x < 1e15 &&
-          at.y > -1e15 && at.y < 1e15;
-      if (ok) {
-        lo[0] = corner == 0 || at.x < lo[0] ? at.x : lo[0];
-        hi[0] = corner == 0 || at.x > hi[0] ? at.x : hi[0];
-        lo[1] = corner == 0 || at.y < lo[1] ? at.y : lo[1];
-        hi[1] = corner == 0 || at.y > hi[1] ? at.y : hi[1];
+    if (groups + 1u >= room) {
+      const size_t more = room ? room * 2u : 16u;
+      Reach * grown = alloc->malloc_fn(alloc->ctx, gshscene_sat_mul(more, sizeof *grown));
+      if (!grown) {
+        result = GSHSCENE_ERR_OOM;
+        break;
       }
+      if (wanted) {
+        memcpy(grown, wanted, room * sizeof *grown);
+        alloc->free_fn(alloc->ctx, wanted);
+      } else {
+        grown[0] = kNothing;
+        if (extent && extent->x1 > extent->x0 && extent->y1 > extent->y0) {
+          grown[0] = (Reach){(double)extent->x0, (double)extent->y0, (double)extent->x1, (double)extent->y1};
+        }
+      }
+      wanted = grown;
+      room = more;
     }
-    if (!ok) {
-      continue;
+    const Reach around = wanted[groups];
+    wanted[++groups] = around;
+    GSHSCENE_Filter filter;
+    GSHGEOM_Map composed;
+    if (!item->group.filter || item->group.filter_mode == (uint32_t)GSHSCENE_FILTER_MODE_BACKDROP ||
+        gshscene_resource_filter(item->group.filter, &filter) != GSHSCENE_OK ||
+        gshgeom_map_compose_chain(maps, outer, target_map ? target_map : &identity, &composed) != GSHGEOM_OK) {
+      continue; /* (a map that cannot be formed draws no filter) */
+    }
+    Reach of = kNothing;
+    if (filter.region_mode == (uint32_t)GSHSCENE_FILTER_REGION_EXPLICIT) {
+      int ok = 1;
+      for (int corner = 0; corner < 4 && ok; corner++) {
+        GSHGEOM_Point in = {filter.region[0] + ((corner & 1) ? filter.region[2] : 0.0), filter.region[1] + ((corner & 2) ? filter.region[3] : 0.0), 0.0}, at;
+        ok = gshgeom_map_apply_point(&composed, in, &at) == GSHGEOM_OK && at.x == at.x && at.y == at.y;
+        if (ok) {
+          of = reach_join(of, (Reach){at.x, at.y, at.x, at.y});
+        }
+      }
+      if (!ok) {
+        continue;
+      }
+    } else if (around.x0 <= around.x1) {
+      const Reach by = filter_reads(&filter, &composed, reads);
+      if (by.x0 > by.x1) {
+        continue; /* nothing of the group is seen */
+      }
+      of = (Reach){around.x0 + by.x0, around.y0 + by.y0, around.x1 + by.x1, around.y1 + by.y1};
     }
     GSHSCENE_Rect r;
-    /* by the bits: a cast of a double to int64_t is an x87 instruction on i686 (every corner is within 1e15) */
-    if (!floor_i64(lo[0], &r.x0) || !floor_i64(lo[1], &r.y0) || !ceil_i64(hi[0], &r.x1) || !ceil_i64(hi[1], &r.y1)) {
+    if (!reach_rect(of, &r)) {
       continue;
     }
-    if (r.x1 <= r.x0 || r.y1 <= r.y0) {
-      continue;
-    }
+    wanted[groups] = of;
     if (!*found) {
       *out = r;
       *found = 1;
@@ -1297,8 +1441,11 @@ GSHSCENE_Result gshscene_filter_reach(const GSHSCENE_List * list, const GSHGEOM_
       out->y1 = r.y1 > out->y1 ? r.y1 : out->y1;
     }
   }
+  if (wanted) {
+    alloc->free_fn(alloc->ctx, wanted);
+  }
   alloc->free_fn(alloc->ctx, memory);
-  return GSHSCENE_OK;
+  return result;
 }
 
 /* --- begin, poll, wait, render (S1, S3, S13) -------------------------------------- */

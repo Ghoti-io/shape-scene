@@ -1610,7 +1610,7 @@ PLANTS += [
     # One per rule.
     ('reach-instance-map', 'src', SK, '      maps[outer] = item->map;\n      base[count] = outer + 1u;\n      continue;', '      base[count] = outer + 1u;\n      continue;', ["testFilter"]),
     ('reach-region-height', 'src', SK, 'filter.region[1] + ((corner & 2) ? filter.region[3] : 0.0)', 'filter.region[1] + ((corner & 2) ? filter.region[2] : 0.0)', ["testFilter"]),
-    ('reach-target-map', 'src', SK, 'gshgeom_map_compose_chain(maps, outer, target_map, &composed)', 'gshgeom_map_compose_chain(maps, outer, target_map == NULL ? NULL : &maps[0], &composed)', ["testFilter"]),
+    ('reach-target-map', 'src', SK, 'gshgeom_map_compose_chain(maps, outer, target_map ? target_map : &identity, &composed)', 'gshgeom_map_compose_chain(maps, outer, target_map == NULL ? NULL : &maps[0], &composed)', ["testFilter"]),
     ('rule-S1-flags', 'src', SK, '(request->flags & ~GSHSCENE_RENDER_FLAGS_ALL) ||', '', SINKT),
     ('rule-S1-reserved', 'src', SK, '      !bytes_zero(request->_reserved, sizeof request->_reserved) ||', '', SINKT),
     ('rule-S2-caps-checked', 'src', SK, '  if ((c.flags & ~GSHSCENE_CAP_FLAGS_ALL) ||', '  if (0 ||', ['testSink']),
@@ -5261,6 +5261,16 @@ PLANTS_FM = [
     ('fm-reason-name', 'src', RP, '      return "filter-backdrop";', '      return "filter-map";', ["testReport", "testDump_sink"]),
 ]
 PLANTS += PLANTS_FM
+
+# What a list's filters read round the extent (gshscene_filter_reach); hand-planted, tests tests/unit/test_filter.cpp
+FRT = ["testFilter"]
+PLANTS += [
+    ('fr-offset-forward', 'src', SK, 'all = reach_moved(all, -dx, -dy, 0.0, 0.0);', 'all = reach_moved(all, dx, dy, 0.0, 0.0);', FRT),
+    ('fr-shadow-without-source', 'src', SK, ': reach_join(all, reach_moved(all, -dx, -dy, rx, ry));', ': reach_moved(all, -dx, -dy, rx, ry);', FRT),
+    ('fr-outer-filter-forgotten', 'src', SK, '    wanted[groups] = of;\n', '', FRT),
+    ('fr-group-never-closed', 'src', SK, '      groups -= groups ? 1u : 0u;\n', '', FRT),
+    ('fr-backdrop-read', 'src', SK, 'if (!item->group.filter || item->group.filter_mode == (uint32_t)GSHSCENE_FILTER_MODE_BACKDROP ||', 'if (!item->group.filter ||', FRT),
+]
 
 # FL25: a filter's picture and the slots its IMAGE primitives draw (filter.h); hand-planted, tests tests/unit/test_filter_picture.cpp
 FPT = ["testFilter_picture"]

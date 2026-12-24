@@ -953,24 +953,30 @@ GSHSCENE_API int gshscene_expansion_next(
     GSHSCENE_Expansion * walk, const GSHSCENE_Item ** out_item, const size_t ** out_chain, size_t * out_count);
 
 /**
- * @brief The device rectangle that the regions of a closed list's filters reach: what a caller who wants a filter to see its whole source renders over.
+ * @brief The device rectangle that a closed list's filters read: what a caller who wants a filter to see its whole source renders over.
  *
  * A sink draws a group into the target's extent, so a filter's source outside it is not there for the filter: an offset, a tile, a blur or a light
  * that would bring it in finds nothing (the browsers and the references draw the filter over its whole region). A caller that wants them draws over
  * the extent joined with this rectangle (a raster of that size, the target map moved by its origin) and keeps the part it asked for.
- * The rectangle is the union of the regions of the filters with an `EXPLICIT` region (a `REGION_AUTO` region has none until the content is known),
- * each corner put through the enclosing instances' maps and then @p target_map, taken outward to whole pixels. A filter in a mask's or a pattern's
- * picture is not read.
+ * The rectangle is the union of what each filter reads:
+ * - a filter with an `EXPLICIT` region, that region, each corner put through the enclosing instances' maps and then @p target_map, taken outward to
+ *   whole pixels;
+ * - one with a `REGION_AUTO` region, which has no edge of its own, what its primitives bring into @p extent from around it: its offsets, and as far
+ *   as its blurs, morphologies, kernels, lights and displacements reach. In a group that is filtered itself this is what comes into what the outer
+ *   filter reads. An input is taken where it lies, so what a `TILE` repeats from elsewhere is not in it. With no @p extent these filters are left out.
+ *
+ * A filter in a mask's or a pattern's picture is not read, nor is a group whose filter has the backdrop for its source.
  *
  * @param list A closed list.
  * @param target_map The target's map, or NULL for the identity.
+ * @param extent The device pixels that are wanted, or NULL.
  * @param allocator For the walk's memory, or NULL for ::gshscene_allocator_default.
  * @param out The rectangle; zero when @p found is 0.
- * @param found Nonzero when some filter has a region.
+ * @param found Nonzero when some filter reads any.
  * @return ::GSHSCENE_OK; ::GSHSCENE_ERR_INVALID (a NULL argument, an open list); ::GSHSCENE_ERR_OOM; ::GSHSCENE_ERR_LIMIT.
  */
-GSHSCENE_API GSHSCENE_Result gshscene_filter_reach(const GSHSCENE_List * list, const GSHGEOM_Map * target_map, const GSHSCENE_Allocator * allocator,
-    GSHSCENE_Rect * out, int * found);
+GSHSCENE_API GSHSCENE_Result gshscene_filter_reach(const GSHSCENE_List * list, const GSHGEOM_Map * target_map, const GSHSCENE_Rect * extent,
+    const GSHSCENE_Allocator * allocator, GSHSCENE_Rect * out, int * found);
 
 #ifdef __cplusplus
 }

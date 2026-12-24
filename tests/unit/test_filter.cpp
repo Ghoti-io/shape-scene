@@ -273,7 +273,7 @@ TEST(Filter, TheReachOfAListsFiltersIsTheirRegionsOnTheDeviceThroughTheInstances
   ASSERT_EQ(gshscene_list_close(l.list), GSHSCENE_OK);
   GSHSCENE_Rect r;
   int found = 0;
-  ASSERT_EQ(gshscene_filter_reach(l.list, &scale, nullptr, &r, &found), GSHSCENE_OK);
+  ASSERT_EQ(gshscene_filter_reach(l.list, &scale, nullptr, nullptr, &r, &found), GSHSCENE_OK);
   EXPECT_EQ(found, 1);
   // the region (10, 20) to (40, 60), moved by (5, 6), then scaled by (2, 3)
   EXPECT_EQ(r.x0, 30);
@@ -281,21 +281,88 @@ TEST(Filter, TheReachOfAListsFiltersIsTheirRegionsOnTheDeviceThroughTheInstances
   EXPECT_EQ(r.x1, 90);
   EXPECT_EQ(r.y1, 198);
   // the identity target, NULL
-  ASSERT_EQ(gshscene_filter_reach(l.list, nullptr, nullptr, &r, &found), GSHSCENE_OK);
+  ASSERT_EQ(gshscene_filter_reach(l.list, nullptr, nullptr, nullptr, &r, &found), GSHSCENE_OK);
   EXPECT_EQ(r.x0, 15);
   EXPECT_EQ(r.x1, 45);
-  // an AUTO region has none, and a list with no filter reaches nothing
+  // an AUTO region has none with no extent, and a list with no filter reaches nothing
   ListHolder none(s.store);
   ASSERT_EQ(gshscene_list_instance(none.list, autoregion.get(), &move, 0, 0.0), GSHSCENE_OK);
   ASSERT_EQ(gshscene_list_close(none.list), GSHSCENE_OK);
-  ASSERT_EQ(gshscene_filter_reach(none.list, &scale, nullptr, &r, &found), GSHSCENE_OK);
+  ASSERT_EQ(gshscene_filter_reach(none.list, &scale, nullptr, nullptr, &r, &found), GSHSCENE_OK);
   EXPECT_EQ(found, 0);
   EXPECT_EQ(r.x0, 0);
   EXPECT_EQ(r.x1, 0);
   // the walk's arguments are checked, and an open list is refused
-  EXPECT_EQ(gshscene_filter_reach(nullptr, &scale, nullptr, &r, &found), GSHSCENE_ERR_INVALID);
+  EXPECT_EQ(gshscene_filter_reach(nullptr, &scale, nullptr, nullptr, &r, &found), GSHSCENE_ERR_INVALID);
   ListHolder open(s.store);
-  EXPECT_EQ(gshscene_filter_reach(open.list, &scale, nullptr, &r, &found), GSHSCENE_ERR_INVALID);
+  EXPECT_EQ(gshscene_filter_reach(open.list, &scale, nullptr, nullptr, &r, &found), GSHSCENE_ERR_INVALID);
+}
+
+// A filter without a region reads what its primitives bring into the extent, through the maps, and a group in a filtered group what comes into that.
+TEST(Filter, TheReachOfAFilterWithNoRegionIsWhatItBringsIntoTheExtent) {
+  StoreHolder s;
+  const GSHSCENE_Rect extent = {0, 0, 100, 50};
+  GSHGEOM_Map scale;
+  ASSERT_EQ(gshgeom_map_scale(2, 2, 3, 1, &scale), GSHGEOM_OK);
+  const auto reach = [&](const std::vector<std::vector<GSHSCENE_Filter_Primitive>> & nest, const GSHGEOM_Map * map, uint32_t mode = GSHSCENE_FILTER_MODE_OWN) {
+    ListHolder l(s.store);
+    for (const auto & prims : nest) {
+      GSHSCENE_Filter f = filter_of(prims);
+      f.region_mode = GSHSCENE_FILTER_REGION_AUTO;
+      Ref fr;
+      EXPECT_EQ(intern_filter(s.store, f, &fr), GSHSCENE_OK);
+      GSHSCENE_Group g = make_group(1.0);
+      g.filter = fr.get();
+      g.filter_mode = mode;
+      EXPECT_EQ(gshscene_list_group_push(l.list, &g, 0, 0.0), GSHSCENE_OK);
+    }
+    for (size_t i = 0; i < nest.size(); i++) {
+      EXPECT_EQ(gshscene_list_group_pop(l.list), GSHSCENE_OK);
+    }
+    EXPECT_EQ(gshscene_list_close(l.list), GSHSCENE_OK);
+    GSHSCENE_Rect r;
+    int found = 0;
+    EXPECT_EQ(gshscene_filter_reach(l.list, map, &extent, nullptr, &r, &found), GSHSCENE_OK);
+    return found ? std::vector<int64_t>{r.x0, r.y0, r.x1, r.y1} : std::vector<int64_t>{};
+  };
+  using R = std::vector<int64_t>;
+  // what an offset of (30, -4) brings in lies 30 to the left and 4 below
+  EXPECT_EQ(reach({{offset(30, -4)}}, nullptr), (R{-30, 4, 70, 54}));
+  EXPECT_EQ(reach({{offset(30, -4)}}, &scale), (R{-60, 12, 40, 62}));
+  EXPECT_EQ(reach({{blur(2, 0)}}, nullptr), (R{-7, 0, 107, 50}));
+  EXPECT_EQ(reach({{offset(30, 0), blur(2, 1)}}, nullptr), (R{-37, -4, 77, 54}));
+  // a shadow is over its source, which is read too
+  GSHSCENE_Filter_Primitive shadow = blur(0, 0);
+  shadow.kind = GSHSCENE_FILTER_DROP_SHADOW;
+  shadow.dx = 30;
+  shadow.opacity = 1;
+  shadow.color = GSHSCENE_Color{{0, 0, 0, 1}, {}};
+  EXPECT_EQ(reach({{shadow}}, nullptr), (R{-30, 0, 100, 50}));
+  // two filtered groups, one in the other, and two beside each other's reach
+  EXPECT_EQ(reach({{offset(30, 0)}, {offset(0, 7)}}, nullptr), (R{-30, -7, 70, 50}));
+  EXPECT_EQ(reach({{offset(30, 0)}, {offset(5, 0)}}, nullptr), (R{-35, 0, 70, 50}));
+  {
+    // a group that is closed does not reach into the next
+    ListHolder l(s.store);
+    for (double dx : {30.0, 5.0}) {
+      std::vector<GSHSCENE_Filter_Primitive> prims = {offset(dx, 0)};
+      GSHSCENE_Filter f = filter_of(prims);
+      f.region_mode = GSHSCENE_FILTER_REGION_AUTO;
+      Ref fr;
+      ASSERT_EQ(intern_filter(s.store, f, &fr), GSHSCENE_OK);
+      GSHSCENE_Group g = make_group(1.0);
+      g.filter = fr.get();
+      ASSERT_EQ(gshscene_list_group_push(l.list, &g, 0, 0.0), GSHSCENE_OK);
+      ASSERT_EQ(gshscene_list_group_pop(l.list), GSHSCENE_OK);
+    }
+    ASSERT_EQ(gshscene_list_close(l.list), GSHSCENE_OK);
+    GSHSCENE_Rect r;
+    int found = 0;
+    ASSERT_EQ(gshscene_filter_reach(l.list, nullptr, &extent, nullptr, &r, &found), GSHSCENE_OK);
+    EXPECT_EQ((R{r.x0, r.y0, r.x1, r.y1}), (R{-30, 0, 95, 50}));
+  }
+  // the backdrop is no source of its own
+  EXPECT_EQ(reach({{offset(30, 0)}}, nullptr, GSHSCENE_FILTER_MODE_BACKDROP), R{});
 }
 
 TEST(Filter, NegativeZeroIsOneSpelling) {

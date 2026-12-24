@@ -4746,7 +4746,7 @@
 "sk-1088-ne",
 "srcl",
 "src/sink/sink.c",
-"1378:!=",
+"1525:!=",
 "==",
 [
 "testDump_sink",
@@ -4767,7 +4767,7 @@
 "sk-1094-ne",
 "srcl",
 "src/sink/sink.c",
-"1384:!=",
+"1531:!=",
 "==",
 [
 "testDump_sink",
@@ -4788,7 +4788,7 @@
 "sk-1143-or",
 "srcl",
 "src/sink/sink.c",
-"1433:||",
+"1580:||",
 "&&",
 [
 "testDump_sink",
@@ -4809,7 +4809,7 @@
 "sk-1144-ret",
 "srcl",
 "src/sink/sink.c",
-"1434:GSHSCENE_ERR_INVALID",
+"1581:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -13791,7 +13791,7 @@
 "sk-1020-del",
 "srcl",
 "src/sink/sink.c",
-"1310:job->request = *request;",
+"1457:job->request = *request;",
 ";",
 [
 "testDump_sink",
@@ -13813,7 +13813,7 @@
 "sk-1022-del",
 "srcl",
 "src/sink/sink.c",
-"1312:job->request.target = &job->target;",
+"1459:job->request.target = &job->target;",
 ";",
 [
 "testDump_sink",
@@ -13835,7 +13835,7 @@
 "sk-1025-del",
 "srcl",
 "src/sink/sink.c",
-"1315:gcu_atomic_size_init(&job->units_processed, 0);",
+"1462:gcu_atomic_size_init(&job->units_processed, 0);",
 ";",
 [
 "testDump_sink",
@@ -13857,7 +13857,7 @@
 "sk-1026-del",
 "srcl",
 "src/sink/sink.c",
-"1316:gcu_atomic_size_init(&job->units_done, 0);",
+"1463:gcu_atomic_size_init(&job->units_done, 0);",
 ";",
 [
 "testDump_sink",
@@ -13879,7 +13879,7 @@
 "sk-1027-del",
 "srcl",
 "src/sink/sink.c",
-"1317:job->units_total = gshscene_list_expansion(request->list);",
+"1464:job->units_total = gshscene_list_expansion(request->list);",
 ";",
 [
 "testDump_sink",
@@ -13901,7 +13901,7 @@
 "sk-1029-del",
 "srcl",
 "src/sink/sink.c",
-"1319:job->work_max = 0;",
+"1466:job->work_max = 0;",
 ";",
 [
 "testDump_sink",
@@ -13923,7 +13923,7 @@
 "sk-1030-del",
 "srcl",
 "src/sink/sink.c",
-"1320:job->frame_bytes = 0;",
+"1467:job->frame_bytes = 0;",
 ";",
 [
 "testDump_sink",
@@ -13945,7 +13945,7 @@
 "sk-1034-del",
 "srcl",
 "src/sink/sink.c",
-"1324:gcu_atomic_int_init(&job->state, GSHSCENE_JOB_RUNNING);",
+"1471:gcu_atomic_int_init(&job->state, GSHSCENE_JOB_RUNNING);",
 ";",
 [
 "testDump_sink",
@@ -13967,7 +13967,7 @@
 "sk-1044-or",
 "srcl",
 "src/sink/sink.c",
-"1334:||",
+"1481:||",
 "&&",
 [
 "testDump_sink",
@@ -13989,7 +13989,7 @@
 "sk-1044-neg",
 "srcl",
 "src/sink/sink.c",
-"1334:(!sink || !job)",
+"1481:(!sink || !job)",
 "(!(!sink || !job))",
 [
 "testDump_sink",
@@ -14011,7 +14011,7 @@
 "sk-1045-ret",
 "srcl",
 "src/sink/sink.c",
-"1335:GSHSCENE_ERR_INVALID",
+"1482:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -14033,7 +14033,7 @@
 "sk-1048-ne",
 "srcl",
 "src/sink/sink.c",
-"1338:!=",
+"1485:!=",
 "==",
 [
 "testDump_sink",
@@ -14055,7 +14055,7 @@
 "sk-1048-neg",
 "srcl",
 "src/sink/sink.c",
-"1338:(result != GSHSCENE_OK)",
+"1485:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testDump_sink",
@@ -14077,7 +14077,7 @@
 "sk-1055-ne",
 "srcl",
 "src/sink/sink.c",
-"1345:!=",
+"1492:!=",
 "==",
 [
 "testDump_sink",
@@ -14099,7 +14099,7 @@
 "sk-1055-neg",
 "srcl",
 "src/sink/sink.c",
-"1345:(result != GSHSCENE_OK)",
+"1492:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testDump_sink",
@@ -14121,7 +14121,7 @@
 "sk-1058-neg",
 "srcl",
 "src/sink/sink.c",
-"1348:(!thread_ok(sink, &caps))",
+"1495:(!thread_ok(sink, &caps))",
 "(!(!thread_ok(sink, &caps)))",
 [
 "testDump_sink",
@@ -14143,7 +14143,7 @@
 "sk-1059-ret",
 "srcl",
 "src/sink/sink.c",
-"1349:GSHSCENE_ERR_INVALID",
+"1496:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -14165,7 +14165,7 @@
 "sk-1061-eq",
 "srcl",
 "src/sink/sink.c",
-"1351:==",
+"1498:==",
 "!=",
 [
 "testDump_sink",
@@ -14187,7 +14187,7 @@
 "sk-1061-neg",
 "srcl",
 "src/sink/sink.c",
-"1351:(gcu_atomic_int_load(&job->state) == GSHSCENE_JOB_RUNNING)",
+"1498:(gcu_atomic_int_load(&job->state) == GSHSCENE_JOB_RUNNING)",
 "(!(gcu_atomic_int_load(&job->state) == GSHSCENE_JOB_RUNNING))",
 [
 "testDump_sink",
@@ -14209,7 +14209,7 @@
 "sk-1062-ret",
 "srcl",
 "src/sink/sink.c",
-"1352:GSHSCENE_ERR_INVALID",
+"1499:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -14231,7 +14231,7 @@
 "sk-1065-neg",
 "srcl",
 "src/sink/sink.c",
-"1355:(!gcu_atomic_int_compare_exchange(&request->report->busy, &idle, 1))",
+"1502:(!gcu_atomic_int_compare_exchange(&request->report->busy, &idle, 1))",
 "(!(!gcu_atomic_int_compare_exchange(&request->report->busy, &idle, 1)))",
 [
 "testDump_sink",
@@ -14253,7 +14253,7 @@
 "sk-1066-ret",
 "srcl",
 "src/sink/sink.c",
-"1356:GSHSCENE_ERR_INVALID",
+"1503:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -14275,7 +14275,7 @@
 "sk-1068-del",
 "srcl",
 "src/sink/sink.c",
-"1358:result = surface_take(sink, copy.surface);",
+"1505:result = surface_take(sink, copy.surface);",
 ";",
 [
 "testDump_sink",
@@ -14297,7 +14297,7 @@
 "sk-1069-ne",
 "srcl",
 "src/sink/sink.c",
-"1359:!=",
+"1506:!=",
 "==",
 [
 "testDump_sink",
@@ -14319,7 +14319,7 @@
 "sk-1069-neg",
 "srcl",
 "src/sink/sink.c",
-"1359:(result != GSHSCENE_OK)",
+"1506:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testDump_sink",
@@ -14341,7 +14341,7 @@
 "sk-1070-del",
 "srcl",
 "src/sink/sink.c",
-"1360:gcu_atomic_int_store(&request->report->busy, 0);",
+"1507:gcu_atomic_int_store(&request->report->busy, 0);",
 ";",
 [
 "testDump_sink",
@@ -14363,7 +14363,7 @@
 "sk-1073-del",
 "srcl",
 "src/sink/sink.c",
-"1363:gshscene_report_clear(request->report);",
+"1510:gshscene_report_clear(request->report);",
 ";",
 [
 "testDump_sink",
@@ -14385,7 +14385,7 @@
 "sk-1074-del",
 "srcl",
 "src/sink/sink.c",
-"1364:job_start(job, sink, request, &copy, &caps, &space);",
+"1511:job_start(job, sink, request, &copy, &caps, &space);",
 ";",
 [
 "testDump_sink",
@@ -14407,7 +14407,7 @@
 "sk-1075-del",
 "srcl",
 "src/sink/sink.c",
-"1365:job->holds_surface = 1;",
+"1512:job->holds_surface = 1;",
 ";",
 [
 "testDump_sink",
@@ -14429,7 +14429,7 @@
 "sk-1078-neg",
 "srcl",
 "src/sink/sink.c",
-"1368:(gshscene_job_checkpoint(job))",
+"1515:(gshscene_job_checkpoint(job))",
 "(!(gshscene_job_checkpoint(job)))",
 [
 "testDump_sink",
@@ -14451,7 +14451,7 @@
 "sk-1079-str",
 "srcl",
 "src/sink/sink.c",
-"1369:, \"canc",
+"1516:, \"canc",
 ", \"Zanc",
 [
 "testDump_sink",
@@ -14473,7 +14473,7 @@
 "sk-1081-neg",
 "srcl",
 "src/sink/sink.c",
-"1371:(copy.flags & GSHSCENE_TARGET_SEAMLESS)",
+"1518:(copy.flags & GSHSCENE_TARGET_SEAMLESS)",
 "(!(copy.flags & GSHSCENE_TARGET_SEAMLESS))",
 [
 "testDump_sink",
@@ -14495,7 +14495,7 @@
 "sk-1082-del",
 "srcl",
 "src/sink/sink.c",
-"1372:result = gshscene_report_add(request->report, GSHSCENE_ENTRY_REFUSED, GSHSCENE_REASON_SEAMLESS, NULL, 0, 0, 0.0);",
+"1519:result = gshscene_report_add(request->report, GSHSCENE_ENTRY_REFUSED, GSHSCENE_REASON_SEAMLESS, NULL, 0, 0, 0.0);",
 ";",
 [
 "testDump_sink",
@@ -14517,7 +14517,7 @@
 "sk-1083-ne",
 "srcl",
 "src/sink/sink.c",
-"1373:!=",
+"1520:!=",
 "==",
 [
 "testDump_sink",
@@ -14539,7 +14539,7 @@
 "sk-1083-str",
 "srcl",
 "src/sink/sink.c",
-"1373:, \"the ",
+"1520:, \"the ",
 ", \"Zhe ",
 [
 "testDump_sink",
@@ -14561,7 +14561,7 @@
 "sk-1085-neg",
 "srcl",
 "src/sink/sink.c",
-"1375:(request->flags & GSHSCENE_RENDER_CALLER_MEMORY)",
+"1522:(request->flags & GSHSCENE_RENDER_CALLER_MEMORY)",
 "(!(request->flags & GSHSCENE_RENDER_CALLER_MEMORY))",
 [
 "testDump_sink",
@@ -14583,7 +14583,7 @@
 "sk-1086-or",
 "srcl",
 "src/sink/sink.c",
-"1376:||",
+"1523:||",
 "&&",
 [
 "testDump_sink",
@@ -14605,7 +14605,7 @@
 "sk-1086-neg",
 "srcl",
 "src/sink/sink.c",
-"1376:(!(caps.flags & GSHSCENE_CAP_CALLER_MEMORY) || !sink->ops.workspace_bytes)",
+"1523:(!(caps.flags & GSHSCENE_CAP_CALLER_MEMORY) || !sink->ops.workspace_bytes)",
 "(!(!(caps.flags & GSHSCENE_CAP_CALLER_MEMORY) || !sink->ops.workspace_bytes))",
 [
 "testDump_sink",
@@ -14627,7 +14627,7 @@
 "sk-1087-del",
 "srcl",
 "src/sink/sink.c",
-"1377:result = gshscene_report_add(request->report, GSHSCENE_ENTRY_REFUSED, GSHSCENE_REASON_CALLER_MEMORY, NULL, 0, 0, 0.0);",
+"1524:result = gshscene_report_add(request->report, GSHSCENE_ENTRY_REFUSED, GSHSCENE_REASON_CALLER_MEMORY, NULL, 0, 0, 0.0);",
 ";",
 [
 "testDump_sink",
@@ -14649,7 +14649,7 @@
 "sk-1088-str",
 "srcl",
 "src/sink/sink.c",
-"1378:, \"the ",
+"1525:, \"the ",
 ", \"Zhe ",
 [
 "testDump_sink",
@@ -14671,7 +14671,7 @@
 "sk-1093-del",
 "srcl",
 "src/sink/sink.c",
-"1383:result = sink->ops.workspace_bytes(sink->impl, &job->request, &need);",
+"1530:result = sink->ops.workspace_bytes(sink->impl, &job->request, &need);",
 ";",
 [
 "testDump_sink",
@@ -14693,7 +14693,7 @@
 "sk-1094-neg",
 "srcl",
 "src/sink/sink.c",
-"1384:(result != GSHSCENE_OK)",
+"1531:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testDump_sink",
@@ -14715,7 +14715,7 @@
 "sk-1095-str",
 "srcl",
 "src/sink/sink.c",
-"1385:, \"the ",
+"1532:, \"the ",
 ", \"Zhe ",
 [
 "testDump_sink",
@@ -14737,7 +14737,7 @@
 "sk-1097-lt",
 "srcl",
 "src/sink/sink.c",
-"1387:<",
+"1534:<",
 "<=",
 [
 "testDump_sink",
@@ -14759,7 +14759,7 @@
 "sk-1097-neg",
 "srcl",
 "src/sink/sink.c",
-"1387:(request->workspace_bytes < need)",
+"1534:(request->workspace_bytes < need)",
 "(!(request->workspace_bytes < need))",
 [
 "testDump_sink",
@@ -14781,7 +14781,7 @@
 "sk-1099-str",
 "srcl",
 "src/sink/sink.c",
-"1389:  \"the ",
+"1536:  \"the ",
 "  \"Zhe ",
 [
 "testDump_sink",
@@ -14803,7 +14803,7 @@
 "sk-1101-del",
 "srcl",
 "src/sink/sink.c",
-"1391:request->report->summary.workspace_needed = need;",
+"1538:request->report->summary.workspace_needed = need;",
 ";",
 [
 "testDump_sink",
@@ -14825,7 +14825,7 @@
 "sk-1104-del",
 "srcl",
 "src/sink/sink.c",
-"1394:result = plan(job, &refused);",
+"1541:result = plan(job, &refused);",
 ";",
 [
 "testDump_sink",
@@ -14847,7 +14847,7 @@
 "sk-1105-ne",
 "srcl",
 "src/sink/sink.c",
-"1395:!=",
+"1542:!=",
 "==",
 [
 "testDump_sink",
@@ -14869,7 +14869,7 @@
 "sk-1105-neg",
 "srcl",
 "src/sink/sink.c",
-"1395:(result != GSHSCENE_OK)",
+"1542:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testDump_sink",
@@ -14891,7 +14891,7 @@
 "sk-1106-str",
 "srcl",
 "src/sink/sink.c",
-"1396:, \"the ",
+"1543:, \"the ",
 ", \"Zhe ",
 [
 "testDump_sink",
@@ -14913,7 +14913,7 @@
 "sk-1108-and",
 "srcl",
 "src/sink/sink.c",
-"1398:&&",
+"1545:&&",
 "||",
 [
 "testDump_sink",
@@ -14935,7 +14935,7 @@
 "sk-1108-neg",
 "srcl",
 "src/sink/sink.c",
-"1398:(refused && (request->flags & GSHSCENE_RENDER_STRICT))",
+"1545:(refused && (request->flags & GSHSCENE_RENDER_STRICT))",
 "(!(refused && (request->flags & GSHSCENE_RENDER_STRICT)))",
 [
 "testDump_sink",
@@ -14957,7 +14957,7 @@
 "sk-1109-str",
 "srcl",
 "src/sink/sink.c",
-"1399:, \"stri",
+"1546:, \"stri",
 ", \"Ztri",
 [
 "testDump_sink",
@@ -14979,7 +14979,7 @@
 "sk-1111-del",
 "srcl",
 "src/sink/sink.c",
-"1401:result = sink->ops.begin(sink->impl, job);",
+"1548:result = sink->ops.begin(sink->impl, job);",
 ";",
 [
 "testDump_sink",
@@ -15023,7 +15023,7 @@
 "sk-1112-and",
 "srcl",
 "src/sink/sink.c",
-"1402:&&",
+"1549:&&",
 "||",
 [
 "testDump_sink",
@@ -15045,7 +15045,7 @@
 "sk-1112-eq",
 "srcl",
 "src/sink/sink.c",
-"1402:==",
+"1549:==",
 "!=",
 [
 "testDump_sink",
@@ -15067,7 +15067,7 @@
 "sk-1112-neg",
 "srcl",
 "src/sink/sink.c",
-"1402:(result != GSHSCENE_OK && gcu_atomic_int_load(&job->state) == GSHSCENE_JOB_RUNNING)",
+"1549:(result != GSHSCENE_OK && gcu_atomic_int_load(&job->state) == GSHSCENE_JOB_RUNNING)",
 "(!(result != GSHSCENE_OK && gcu_atomic_int_load(&job->state) == GSHSCENE_JOB_RUNNING))",
 [
 "testDump_sink",
@@ -15089,7 +15089,7 @@
 "sk-1113-str",
 "srcl",
 "src/sink/sink.c",
-"1403:, \"the ",
+"1550:, \"the ",
 ", \"Zhe ",
 [
 "testDump_sink",
@@ -15133,7 +15133,7 @@
 "sk-1115-neg",
 "srcl",
 "src/sink/sink.c",
-"1405:(gcu_atomic_int_load(&job->state) == GSHSCENE_JOB_DONE)",
+"1552:(gcu_atomic_int_load(&job->state) == GSHSCENE_JOB_DONE)",
 "(!(gcu_atomic_int_load(&job->state) == GSHSCENE_JOB_DONE))",
 [
 "testDump_sink",
@@ -15155,7 +15155,7 @@
 "sk-1122-or",
 "srcl",
 "src/sink/sink.c",
-"1412:||",
+"1559:||",
 "&&",
 [
 "testDump_sink",
@@ -15177,7 +15177,7 @@
 "sk-1122-neg",
 "srcl",
 "src/sink/sink.c",
-"1412:(!job || !out)",
+"1559:(!job || !out)",
 "(!(!job || !out))",
 [
 "testDump_sink",
@@ -15199,7 +15199,7 @@
 "sk-1123-ret",
 "srcl",
 "src/sink/sink.c",
-"1413:GSHSCENE_ERR_INVALID",
+"1560:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -15221,7 +15221,7 @@
 "sk-1126-ne",
 "srcl",
 "src/sink/sink.c",
-"1416:!=",
+"1563:!=",
 "==",
 [
 "testDump_sink",
@@ -15243,7 +15243,7 @@
 "sk-1126-neg",
 "srcl",
 "src/sink/sink.c",
-"1416:(state != GSHSCENE_JOB_IDLE && job->sink && !thread_ok(job->sink, &job->caps))",
+"1563:(state != GSHSCENE_JOB_IDLE && job->sink && !thread_ok(job->sink, &job->caps))",
 "(!(state != GSHSCENE_JOB_IDLE && job->sink && !thread_ok(job->sink, &job->caps)))",
 [
 "testDump_sink",
@@ -15265,7 +15265,7 @@
 "sk-1127-ret",
 "srcl",
 "src/sink/sink.c",
-"1417:GSHSCENE_ERR_INVALID",
+"1564:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -15287,7 +15287,7 @@
 "sk-1130-del",
 "srcl",
 "src/sink/sink.c",
-"1420:s.state = (GSHSCENE_Job_State)state;",
+"1567:s.state = (GSHSCENE_Job_State)state;",
 ";",
 [
 "testDump_sink",
@@ -15309,7 +15309,7 @@
 "sk-1131-eq",
 "srcl",
 "src/sink/sink.c",
-"1421:==",
+"1568:==",
 "!=",
 [
 "testDump_sink",
@@ -15331,7 +15331,7 @@
 "sk-1131-del",
 "srcl",
 "src/sink/sink.c",
-"1421:s.result = state == GSHSCENE_JOB_DONE ? (GSHSCENE_Result)job->result : GSHSCENE_OK;",
+"1568:s.result = state == GSHSCENE_JOB_DONE ? (GSHSCENE_Result)job->result : GSHSCENE_OK;",
 ";",
 [
 "testDump_sink",
@@ -15353,7 +15353,7 @@
 "sk-1132-ne",
 "srcl",
 "src/sink/sink.c",
-"1422:!=",
+"1569:!=",
 "==",
 [
 "testDump_sink",
@@ -15375,7 +15375,7 @@
 "sk-1132-neg",
 "srcl",
 "src/sink/sink.c",
-"1422:(state != GSHSCENE_JOB_IDLE)",
+"1569:(state != GSHSCENE_JOB_IDLE)",
 "(!(state != GSHSCENE_JOB_IDLE))",
 [
 "testDump_sink",
@@ -15397,7 +15397,7 @@
 "sk-1133-del",
 "srcl",
 "src/sink/sink.c",
-"1423:s.units_total = job->units_total;",
+"1570:s.units_total = job->units_total;",
 ";",
 [
 "testDump_sink",
@@ -15419,7 +15419,7 @@
 "sk-1134-del",
 "srcl",
 "src/sink/sink.c",
-"1424:s.units_processed = gcu_atomic_size_load(&job->units_processed);",
+"1571:s.units_processed = gcu_atomic_size_load(&job->units_processed);",
 ";",
 [
 "testDump_sink",
@@ -15441,7 +15441,7 @@
 "sk-1135-del",
 "srcl",
 "src/sink/sink.c",
-"1425:s.units_done = gcu_atomic_size_load(&job->units_done);",
+"1572:s.units_done = gcu_atomic_size_load(&job->units_done);",
 ";",
 [
 "testDump_sink",
@@ -15463,7 +15463,7 @@
 "sk-1136-del",
 "srcl",
 "src/sink/sink.c",
-"1426:s.work_max = job->work_max;",
+"1573:s.work_max = job->work_max;",
 ";",
 [
 "testDump_sink",
@@ -15485,7 +15485,7 @@
 "sk-1143-neg",
 "srcl",
 "src/sink/sink.c",
-"1433:(!sink || !job)",
+"1580:(!sink || !job)",
 "(!(!sink || !job))",
 [
 "testDump_sink",
@@ -15507,7 +15507,7 @@
 "sk-1147-eq",
 "srcl",
 "src/sink/sink.c",
-"1437:==",
+"1584:==",
 "!=",
 [
 "testDump_sink",
@@ -15529,7 +15529,7 @@
 "sk-1147-or",
 "srcl",
 "src/sink/sink.c",
-"1437:||",
+"1584:||",
 "&&",
 [
 "testDump_sink",
@@ -15551,7 +15551,7 @@
 "sk-1147-ne",
 "srcl",
 "src/sink/sink.c",
-"1437:!=",
+"1584:!=",
 "==",
 [
 "testDump_sink",
@@ -15573,7 +15573,7 @@
 "sk-1147-neg",
 "srcl",
 "src/sink/sink.c",
-"1437:(state == GSHSCENE_JOB_IDLE || job->sink != sink)",
+"1584:(state == GSHSCENE_JOB_IDLE || job->sink != sink)",
 "(!(state == GSHSCENE_JOB_IDLE || job->sink != sink))",
 [
 "testDump_sink",
@@ -15595,7 +15595,7 @@
 "sk-1148-ret",
 "srcl",
 "src/sink/sink.c",
-"1438:GSHSCENE_ERR_INVALID",
+"1585:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -15617,7 +15617,7 @@
 "sk-1150-neg",
 "srcl",
 "src/sink/sink.c",
-"1440:(!(job->caps.flags & GSHSCENE_CAP_CAN_BLOCK))",
+"1587:(!(job->caps.flags & GSHSCENE_CAP_CAN_BLOCK))",
 "(!(!(job->caps.flags & GSHSCENE_CAP_CAN_BLOCK)))",
 [
 "testDump_sink",
@@ -15639,7 +15639,7 @@
 "sk-1151-ret",
 "srcl",
 "src/sink/sink.c",
-"1441:GSHSCENE_ERR_UNSUPPORTED",
+"1588:GSHSCENE_ERR_UNSUPPORTED",
 "GSHSCENE_ERR_INVALID",
 [
 "testDump_sink",
@@ -15661,7 +15661,7 @@
 "sk-1153-neg",
 "srcl",
 "src/sink/sink.c",
-"1443:(!thread_ok(sink, &job->caps))",
+"1590:(!thread_ok(sink, &job->caps))",
 "(!(!thread_ok(sink, &job->caps)))",
 [
 "testDump_sink",
@@ -15683,7 +15683,7 @@
 "sk-1154-ret",
 "srcl",
 "src/sink/sink.c",
-"1444:GSHSCENE_ERR_INVALID",
+"1591:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -15705,7 +15705,7 @@
 "sk-1156-eq",
 "srcl",
 "src/sink/sink.c",
-"1446:==",
+"1593:==",
 "!=",
 [
 "testDump_sink",
@@ -15727,7 +15727,7 @@
 "sk-1156-neg",
 "srcl",
 "src/sink/sink.c",
-"1446:(state == GSHSCENE_JOB_RUNNING)",
+"1593:(state == GSHSCENE_JOB_RUNNING)",
 "(!(state == GSHSCENE_JOB_RUNNING))",
 [
 "testDump_sink",
@@ -15749,7 +15749,7 @@
 "sk-1157-neg",
 "srcl",
 "src/sink/sink.c",
-"1447:(!sink->ops.wait)",
+"1594:(!sink->ops.wait)",
 "(!(!sink->ops.wait))",
 [
 "testDump_sink",
@@ -15771,7 +15771,7 @@
 "sk-1161-ne",
 "srcl",
 "src/sink/sink.c",
-"1451:!=",
+"1598:!=",
 "==",
 [
 "testDump_sink",
@@ -15793,7 +15793,7 @@
 "sk-1161-eq",
 "srcl",
 "src/sink/sink.c",
-"1451:==",
+"1598:==",
 "!=",
 [
 "testDump_sink",
@@ -15815,7 +15815,7 @@
 "sk-1161-neg",
 "srcl",
 "src/sink/sink.c",
-"1451:(result != GSHSCENE_OK && gcu_atomic_int_load(&job->state) == GSHSCENE_JOB_RUNNING)",
+"1598:(result != GSHSCENE_OK && gcu_atomic_int_load(&job->state) == GSHSCENE_JOB_RUNNING)",
 "(!(result != GSHSCENE_OK && gcu_atomic_int_load(&job->state) == GSHSCENE_JOB_RUNNING))",
 [
 "testDump_sink",
@@ -15837,7 +15837,7 @@
 "sk-1162-del",
 "srcl",
 "src/sink/sink.c",
-"1452:gshscene_job_complete(job, result, NULL, 0, \"the wait failed\");",
+"1599:gshscene_job_complete(job, result, NULL, 0, \"the wait failed\");",
 ";",
 [
 "testDump_sink",
@@ -15859,7 +15859,7 @@
 "sk-1162-str",
 "srcl",
 "src/sink/sink.c",
-"1452:, \"the ",
+"1599:, \"the ",
 ", \"Zhe ",
 [
 "testDump_sink",
@@ -15881,7 +15881,7 @@
 "sk-1169-or",
 "srcl",
 "src/sink/sink.c",
-"1459:||",
+"1606:||",
 "&&",
 [
 "testDump_sink",
@@ -15903,7 +15903,7 @@
 "sk-1169-neg",
 "srcl",
 "src/sink/sink.c",
-"1459:(!sink || !request)",
+"1606:(!sink || !request)",
 "(!(!sink || !request))",
 [
 "testDump_sink",
@@ -15925,7 +15925,7 @@
 "sk-1170-ret",
 "srcl",
 "src/sink/sink.c",
-"1460:GSHSCENE_ERR_INVALID",
+"1607:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -15947,7 +15947,7 @@
 "sk-1174-ne",
 "srcl",
 "src/sink/sink.c",
-"1464:!=",
+"1611:!=",
 "==",
 [
 "testDump_sink",
@@ -15969,7 +15969,7 @@
 "sk-1174-neg",
 "srcl",
 "src/sink/sink.c",
-"1464:(result != GSHSCENE_OK)",
+"1611:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testDump_sink",
@@ -15991,7 +15991,7 @@
 "sk-1177-neg",
 "srcl",
 "src/sink/sink.c",
-"1467:(!(caps.flags & GSHSCENE_CAP_CAN_BLOCK))",
+"1614:(!(caps.flags & GSHSCENE_CAP_CAN_BLOCK))",
 "(!(!(caps.flags & GSHSCENE_CAP_CAN_BLOCK)))",
 [
 "testDump_sink",
@@ -16013,7 +16013,7 @@
 "sk-1178-ret",
 "srcl",
 "src/sink/sink.c",
-"1468:GSHSCENE_ERR_UNSUPPORTED",
+"1615:GSHSCENE_ERR_UNSUPPORTED",
 "GSHSCENE_ERR_INVALID",
 [
 "testDump_sink",
@@ -16035,7 +16035,7 @@
 "sk-1181-del",
 "srcl",
 "src/sink/sink.c",
-"1471:memset(&job, 0, sizeof job);",
+"1618:memset(&job, 0, sizeof job);",
 ";",
 [
 "testDump_sink",
@@ -16057,7 +16057,7 @@
 "sk-1182-del",
 "srcl",
 "src/sink/sink.c",
-"1472:result = gshscene_sink_begin(sink, request, &job);",
+"1619:result = gshscene_sink_begin(sink, request, &job);",
 ";",
 [
 "testDump_sink",
@@ -16079,7 +16079,7 @@
 "sk-1183-eq",
 "srcl",
 "src/sink/sink.c",
-"1473:==",
+"1620:==",
 "!=",
 [
 "testDump_sink",
@@ -16101,7 +16101,7 @@
 "sk-1183-neg",
 "srcl",
 "src/sink/sink.c",
-"1473:(gcu_atomic_int_load(&job.state) == GSHSCENE_JOB_IDLE)",
+"1620:(gcu_atomic_int_load(&job.state) == GSHSCENE_JOB_IDLE)",
 "(!(gcu_atomic_int_load(&job.state) == GSHSCENE_JOB_IDLE))",
 [
 "testDump_sink",
@@ -16123,7 +16123,7 @@
 "sk-1193-ne",
 "srcl",
 "src/sink/sink.c",
-"1483:el != b-",
+"1630:el != b-",
 "el == b-",
 [
 "testDump_sink",
@@ -16145,7 +16145,7 @@
 "sk-1193-ne2",
 "srcl",
 "src/sink/sink.c",
-"1483:pe != b-",
+"1630:pe != b-",
 "pe == b-",
 [
 "testDump_sink",
@@ -16167,7 +16167,7 @@
 "sk-1193-ne3",
 "srcl",
 "src/sink/sink.c",
-"1483:ut != b-",
+"1630:ut != b-",
 "ut == b-",
 [
 "testDump_sink",
@@ -16189,7 +16189,7 @@
 "sk-1194-ne",
 "srcl",
 "src/sink/sink.c",
-"1484:nt != b-",
+"1631:nt != b-",
 "nt == b-",
 [
 "testDump_sink",
@@ -16211,7 +16211,7 @@
 "sk-1194-ne2",
 "srcl",
 "src/sink/sink.c",
-"1484:rm != b-",
+"1631:rm != b-",
 "rm == b-",
 [
 "testDump_sink",
@@ -16233,7 +16233,7 @@
 "sk-1197-lt",
 "srcl",
 "src/sink/sink.c",
-"1487:<",
+"1634:<",
 "<=",
 [
 "testDump_sink",
@@ -16255,7 +16255,7 @@
 "sk-1198-ne",
 "srcl",
 "src/sink/sink.c",
-"1488:!=",
+"1635:!=",
 "==",
 [
 "testDump_sink",
@@ -16277,7 +16277,7 @@
 "sk-1198-neg",
 "srcl",
 "src/sink/sink.c",
-"1488:(a->bits_per_channel[i] != b->bits_per_channel[i])",
+"1635:(a->bits_per_channel[i] != b->bits_per_channel[i])",
 "(!(a->bits_per_channel[i] != b->bits_per_channel[i]))",
 [
 "testDump_sink",
@@ -16299,7 +16299,7 @@
 "sk-1206-ne",
 "srcl",
 "src/sink/sink.c",
-"1402:!=",
+"1549:!=",
 "==",
 [
 "testDump_sink",
@@ -16321,7 +16321,7 @@
 "sk-1206-neg",
 "srcl",
 "src/sink/sink.c",
-"1496:(!sink || !job || !out || job->sink != sink)",
+"1643:(!sink || !job || !out || job->sink != sink)",
 "(!(!sink || !job || !out || job->sink != sink))",
 [
 "testDump_sink",
@@ -16343,7 +16343,7 @@
 "sk-1207-ret",
 "srcl",
 "src/sink/sink.c",
-"1497:GSHSCENE_ERR_INVALID",
+"1644:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -16365,7 +16365,7 @@
 "sk-1209-or",
 "srcl",
 "src/sink/sink.c",
-"1499:||",
+"1646:||",
 "&&",
 [
 "testDump_sink",
@@ -16387,7 +16387,7 @@
 "sk-1209-neg",
 "srcl",
 "src/sink/sink.c",
-"1499:(!(job->caps.flags & GSHSCENE_CAP_READBACK) || !sink->ops.readback)",
+"1646:(!(job->caps.flags & GSHSCENE_CAP_READBACK) || !sink->ops.readback)",
 "(!(!(job->caps.flags & GSHSCENE_CAP_READBACK) || !sink->ops.readback))",
 [
 "testDump_sink",
@@ -16409,7 +16409,7 @@
 "sk-1210-ret",
 "srcl",
 "src/sink/sink.c",
-"1500:GSHSCENE_ERR_UNSUPPORTED",
+"1647:GSHSCENE_ERR_UNSUPPORTED",
 "GSHSCENE_ERR_INVALID",
 [
 "testDump_sink",
@@ -16431,7 +16431,7 @@
 "sk-1212-ne",
 "srcl",
 "src/sink/sink.c",
-"1502:!=",
+"1649:!=",
 "==",
 [
 "testDump_sink",
@@ -16453,7 +16453,7 @@
 "sk-1214-ret",
 "srcl",
 "src/sink/sink.c",
-"1504:GSHSCENE_ERR_INVALID",
+"1651:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -16475,7 +16475,7 @@
 "sk-1219-ne",
 "srcl",
 "src/sink/sink.c",
-"1509:(out) != e->x1",
+"1656:(out) != e->x1",
 "(out) == e->x1",
 [
 "testDump_sink",
@@ -16497,7 +16497,7 @@
 "sk-1219-ne2",
 "srcl",
 "src/sink/sink.c",
-"1509:(out) != e->y1",
+"1656:(out) != e->y1",
 "(out) == e->y1",
 [
 "testDump_sink",
@@ -16519,7 +16519,7 @@
 "sk-1221-ret",
 "srcl",
 "src/sink/sink.c",
-"1511:GSHSCENE_ERR_INVALID",
+"1658:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -16541,7 +16541,7 @@
 "sk-1227-neg",
 "srcl",
 "src/sink/sink.c",
-"1517:(!sink || !list || !target || !gshscene_list_is_closed(list))",
+"1664:(!sink || !list || !target || !gshscene_list_is_closed(list))",
 "(!(!sink || !list || !target || !gshscene_list_is_closed(list)))",
 [
 "testDump_sink",
@@ -16563,7 +16563,7 @@
 "sk-1228-ret",
 "srcl",
 "src/sink/sink.c",
-"1518:GSHSCENE_ERR_INVALID",
+"1665:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -16585,7 +16585,7 @@
 "sk-1233-ne",
 "srcl",
 "src/sink/sink.c",
-"1523:!=",
+"1670:!=",
 "==",
 [
 "testDump_sink",
@@ -16607,7 +16607,7 @@
 "sk-1233-neg",
 "srcl",
 "src/sink/sink.c",
-"1523:(result != GSHSCENE_OK)",
+"1670:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testDump_sink",
@@ -16629,7 +16629,7 @@
 "sk-1236-neg",
 "srcl",
 "src/sink/sink.c",
-"1526:(!thread_ok(sink, &caps))",
+"1673:(!thread_ok(sink, &caps))",
 "(!(!thread_ok(sink, &caps)))",
 [
 "testDump_sink",
@@ -16651,7 +16651,7 @@
 "sk-1237-ret",
 "srcl",
 "src/sink/sink.c",
-"1527:GSHSCENE_ERR_INVALID",
+"1674:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -16673,7 +16673,7 @@
 "sk-1239-or",
 "srcl",
 "src/sink/sink.c",
-"1529:||",
+"1676:||",
 "&&",
 [
 "testDump_sink",
@@ -16695,7 +16695,7 @@
 "sk-1239-neg",
 "srcl",
 "src/sink/sink.c",
-"1529:(!(caps.flags & GSHSCENE_CAP_PREPARE) || !sink->ops.prepare)",
+"1676:(!(caps.flags & GSHSCENE_CAP_PREPARE) || !sink->ops.prepare)",
 "(!(!(caps.flags & GSHSCENE_CAP_PREPARE) || !sink->ops.prepare))",
 [
 "testDump_sink",
@@ -16717,7 +16717,7 @@
 "sk-1247-ne",
 "srcl",
 "src/sink/sink.c",
-"1537:!=",
+"1684:!=",
 "==",
 [
 "testDump_sink",
@@ -16739,7 +16739,7 @@
 "sk-1251-neg",
 "srcl",
 "src/sink/sink.c",
-"1541:(!sink)",
+"1688:(!sink)",
 "(!(!sink))",
 [
 "testDump_sink",
@@ -16761,7 +16761,7 @@
 "sk-1252-ret",
 "srcl",
 "src/sink/sink.c",
-"1542:GSHSCENE_ERR_INVALID",
+"1689:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -16783,7 +16783,7 @@
 "sk-1254-and",
 "srcl",
 "src/sink/sink.c",
-"1544:&&",
+"1691:&&",
 "||",
 [
 "testDump_sink",
@@ -16805,7 +16805,7 @@
 "sk-1254-ne",
 "srcl",
 "src/sink/sink.c",
-"1544:!=",
+"1691:!=",
 "==",
 [
 "testDump_sink",
@@ -16827,7 +16827,7 @@
 "sk-1254-neg",
 "srcl",
 "src/sink/sink.c",
-"1544:(sink_affine(sink) && gshscene_thread_token() != sink->creator)",
+"1691:(sink_affine(sink) && gshscene_thread_token() != sink->creator)",
 "(!(sink_affine(sink) && gshscene_thread_token() != sink->creator))",
 [
 "testDump_sink",
@@ -16849,7 +16849,7 @@
 "sk-1255-ret",
 "srcl",
 "src/sink/sink.c",
-"1545:GSHSCENE_ERR_INVALID",
+"1692:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -16871,7 +16871,7 @@
 "sk-1261-or",
 "srcl",
 "src/sink/sink.c",
-"1551:||",
+"1698:||",
 "&&",
 [
 "testDump_sink",
@@ -16893,7 +16893,7 @@
 "sk-1261-neg",
 "srcl",
 "src/sink/sink.c",
-"1551:(!sink || !out)",
+"1698:(!sink || !out)",
 "(!(!sink || !out))",
 [
 "testDump_sink",
@@ -16915,7 +16915,7 @@
 "sk-1262-ret",
 "srcl",
 "src/sink/sink.c",
-"1552:GSHSCENE_ERR_INVALID",
+"1699:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -16937,7 +16937,7 @@
 "sk-1269-neg",
 "srcl",
 "src/sink/sink.c",
-"1559:(!sink)",
+"1706:(!sink)",
 "(!(!sink))",
 [
 "testDump_sink",
@@ -16959,7 +16959,7 @@
 "sk-1272-and",
 "srcl",
 "src/sink/sink.c",
-"1562:&&",
+"1709:&&",
 "||",
 [
 "testDump_sink",
@@ -16981,7 +16981,7 @@
 "sk-1272-ne",
 "srcl",
 "src/sink/sink.c",
-"1562:!=",
+"1709:!=",
 "==",
 [
 "testDump_sink",
@@ -17003,7 +17003,7 @@
 "sk-1272-neg",
 "srcl",
 "src/sink/sink.c",
-"1562:(sink_affine(sink) && gshscene_thread_token() != sink->creator)",
+"1709:(sink_affine(sink) && gshscene_thread_token() != sink->creator)",
 "(!(sink_affine(sink) && gshscene_thread_token() != sink->creator))",
 [
 "testDump_sink",
@@ -17025,7 +17025,7 @@
 "sk-1273-ret",
 "srcl",
 "src/sink/sink.c",
-"1563:GSHSCENE_ERR_INVALID",
+"1710:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -17047,7 +17047,7 @@
 "sk-1277-del",
 "srcl",
 "src/sink/sink.c",
-"1567:GCU_MUTEX_UNLOCK(sink->lock);",
+"1714:GCU_MUTEX_UNLOCK(sink->lock);",
 ";",
 [
 "testDump_sink",
@@ -17069,7 +17069,7 @@
 "sk-1278-neg",
 "srcl",
 "src/sink/sink.c",
-"1568:(in_flight)",
+"1715:(in_flight)",
 "(!(in_flight))",
 [
 "testDump_sink",
@@ -17091,7 +17091,7 @@
 "sk-1279-ret",
 "srcl",
 "src/sink/sink.c",
-"1569:GSHSCENE_ERR_INVALID",
+"1716:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -17113,7 +17113,7 @@
 "sk-1281-del",
 "srcl",
 "src/sink/sink.c",
-"1571:sink->ops.destroy(sink->impl);",
+"1718:sink->ops.destroy(sink->impl);",
 ";",
 [
 "testDump_sink",
@@ -17135,7 +17135,7 @@
 "sk-1284-del",
 "srcl",
 "src/sink/sink.c",
-"1574:gshscene_free(&alloc, sink->busy);",
+"1721:gshscene_free(&alloc, sink->busy);",
 ";",
 [
 "testDump_sink",
@@ -17157,7 +17157,7 @@
 "sk-1285-del",
 "srcl",
 "src/sink/sink.c",
-"1575:gshscene_free(&alloc, sink);",
+"1722:gshscene_free(&alloc, sink);",
 ";",
 [
 "testDump_sink",
@@ -48174,72 +48174,6 @@
 ]
 ],
 [
-"rp-113-str",
-"srcl",
-"src/sink/report.c",
-"113:n \"grad",
-"n \"Zrad",
-[
-"testDump_sink",
-"testSink",
-"testReport",
-"testGlyph",
-"testPalette",
-"testGradient",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"fuzz-render",
-"probe",
-"testImage_paint"
-]
-],
-[
-"rp-119-str",
-"srcl",
-"src/sink/report.c",
-"119:n \"soft",
-"n \"Zoft",
-[
-"testDump_sink",
-"testSink",
-"testReport",
-"testGlyph",
-"testPalette",
-"testGradient",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"fuzz-render",
-"probe",
-"testImage_paint"
-]
-],
-[
-"rp-127-str",
-"srcl",
-"src/sink/report.c",
-"127:p",
-"Z",
-[
-"testDump_sink",
-"testSink",
-"testReport",
-"testGlyph",
-"testPalette",
-"testGradient",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"fuzz-render",
-"probe",
-"testImage_paint"
-]
-],
-[
 "rp-178-str",
 "srcl",
 "src/sink/report.c",
@@ -48266,28 +48200,6 @@
 "srcl",
 "src/sink/report.c",
 "182:c",
-"Z",
-[
-"testDump_sink",
-"testSink",
-"testReport",
-"testGlyph",
-"testPalette",
-"testGradient",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"fuzz-render",
-"probe",
-"testImage_paint"
-]
-],
-[
-"rp-55-str",
-"srcl",
-"src/sink/report.c",
-"55:h",
 "Z",
 [
 "testDump_sink",
@@ -48355,28 +48267,6 @@
 "src/sink/sink.c",
 "1027:!=",
 "==",
-[
-"testDump_sink",
-"testSink",
-"testReport",
-"testGlyph",
-"testPalette",
-"testGradient",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"fuzz-render",
-"probe",
-"testImage_paint"
-]
-],
-[
-"sk-105-eq",
-"srcl",
-"src/sink/sink.c",
-"105:==",
-"!=",
 [
 "testDump_sink",
 "testSink",
@@ -48962,20 +48852,10 @@
 ]
 ],
 [
-"sk-1220-neg",
-"srcl",
-"src/sink/sink.c",
-"1220:(!list || !out || !found || !gshscene_list_is_closed(list))",
-"(!(!list || !out || !found || !gshscene_list_is_closed(list)))",
-[
-"testFilter"
-]
-],
-[
 "sk-1221-ret.2",
 "srcl",
 "src/sink/sink.c",
-"1221:GSHSCENE_ERR_INVALID",
+"1336:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testFilter"
@@ -48985,28 +48865,8 @@
 "sk-1224-del",
 "srcl",
 "src/sink/sink.c",
-"1224:memset(out, 0, sizeof *out);",
+"1339:memset(out, 0, sizeof *out);",
 ";",
-[
-"testFilter"
-]
-],
-[
-"sk-1231-eq",
-"srcl",
-"src/sink/sink.c",
-"1231:==",
-"!=",
-[
-"testFilter"
-]
-],
-[
-"sk-1231-neg",
-"srcl",
-"src/sink/sink.c",
-"1231:(total == SIZE_MAX)",
-"(!(total == SIZE_MAX))",
 [
 "testFilter"
 ]
@@ -49015,38 +48875,8 @@
 "sk-1235-neg",
 "srcl",
 "src/sink/sink.c",
-"1235:(!memory)",
+"1351:(!memory)",
 "(!(!memory))",
-[
-"testFilter"
-]
-],
-[
-"sk-1242-ne",
-"srcl",
-"src/sink/sink.c",
-"1242:!=",
-"==",
-[
-"testFilter"
-]
-],
-[
-"sk-1242-neg",
-"srcl",
-"src/sink/sink.c",
-"1242:(result != GSHSCENE_OK)",
-"(!(result != GSHSCENE_OK))",
-[
-"testFilter"
-]
-],
-[
-"sk-1250-neg",
-"srcl",
-"src/sink/sink.c",
-"1250:(gshscene_expansion_next(&walk, &item, &chain, &count))",
-"(!(gshscene_expansion_next(&walk, &item, &chain, &count)))",
 [
 "testFilter"
 ]
@@ -49055,7 +48885,7 @@
 "sk-1252-eq",
 "srcl",
 "src/sink/sink.c",
-"1252:==",
+"1369:==",
 "!=",
 [
 "testFilter"
@@ -49065,7 +48895,7 @@
 "sk-1252-neg",
 "srcl",
 "src/sink/sink.c",
-"1252:(item->kind == GSHSCENE_ITEM_INSTANCE)",
+"1369:(item->kind == GSHSCENE_ITEM_INSTANCE)",
 "(!(item->kind == GSHSCENE_ITEM_INSTANCE))",
 [
 "testFilter"
@@ -49075,7 +48905,7 @@
 "sk-1253-del",
 "srcl",
 "src/sink/sink.c",
-"1253:maps[outer] = item->map;",
+"1370:maps[outer] = item->map;",
 ";",
 [
 "testFilter"
@@ -49085,248 +48915,8 @@
 "sk-1254-del",
 "srcl",
 "src/sink/sink.c",
-"1254:base[count] = outer + 1u;",
+"1371:base[count] = outer + 1u;",
 ";",
-[
-"testFilter"
-]
-],
-[
-"sk-1258-ne",
-"srcl",
-"src/sink/sink.c",
-"1258:nd != GS",
-"nd == GS",
-[
-"testFilter"
-]
-],
-[
-"sk-1258-ne2",
-"srcl",
-"src/sink/sink.c",
-"1258:r) != GS",
-"r) == GS",
-[
-"testFilter"
-]
-],
-[
-"sk-1259-ne",
-"srcl",
-"src/sink/sink.c",
-"1259:!=",
-"==",
-[
-"testFilter"
-]
-],
-[
-"sk-1263-ne",
-"srcl",
-"src/sink/sink.c",
-"1263:!=",
-"==",
-[
-"testFilter"
-]
-],
-[
-"sk-1263-neg",
-"srcl",
-"src/sink/sink.c",
-"1263:(gshgeom_map_compose_chain(maps, outer, target_map, &composed) != GSHGEOM_OK)",
-"(!(gshgeom_map_compose_chain(maps, outer, target_map, &composed) != GSHGEOM_OK))",
-[
-"testFilter"
-]
-],
-[
-"sk-1268-and",
-"srcl",
-"src/sink/sink.c",
-"1268:&&",
-"||",
-[
-"testFilter"
-]
-],
-[
-"sk-1270-eq",
-"srcl",
-"src/sink/sink.c",
-"1270:t) == GS",
-"t) != GS",
-[
-"testFilter"
-]
-],
-[
-"sk-1270-eq2",
-"srcl",
-"src/sink/sink.c",
-"1270:.x == at",
-".x != at",
-[
-"testFilter"
-]
-],
-[
-"sk-1270-eq3",
-"srcl",
-"src/sink/sink.c",
-"1270:.y == at",
-".y != at",
-[
-"testFilter"
-]
-],
-[
-"sk-1272-neg.2",
-"srcl",
-"src/sink/sink.c",
-"1272:(ok)",
-"(!(ok))",
-[
-"testFilter"
-]
-],
-[
-"sk-1273-eq",
-"srcl",
-"src/sink/sink.c",
-"1273:==",
-"!=",
-[
-"testFilter"
-]
-],
-[
-"sk-1273-or",
-"srcl",
-"src/sink/sink.c",
-"1273:||",
-"&&",
-[
-"testFilter"
-]
-],
-[
-"sk-1273-del",
-"srcl",
-"src/sink/sink.c",
-"1273:lo[0] = corner == 0 || at.x < lo[0] ? at.x : lo[0];",
-";",
-[
-"testFilter"
-]
-],
-[
-"sk-1274-or",
-"srcl",
-"src/sink/sink.c",
-"1274:||",
-"&&",
-[
-"testFilter"
-]
-],
-[
-"sk-1274-del",
-"srcl",
-"src/sink/sink.c",
-"1274:hi[0] = corner == 0 || at.x > hi[0] ? at.x : hi[0];",
-";",
-[
-"testFilter"
-]
-],
-[
-"sk-1275-eq",
-"srcl",
-"src/sink/sink.c",
-"1275:==",
-"!=",
-[
-"testFilter"
-]
-],
-[
-"sk-1275-or",
-"srcl",
-"src/sink/sink.c",
-"1275:||",
-"&&",
-[
-"testFilter"
-]
-],
-[
-"sk-1275-del",
-"srcl",
-"src/sink/sink.c",
-"1275:lo[1] = corner == 0 || at.y < lo[1] ? at.y : lo[1];",
-";",
-[
-"testFilter"
-]
-],
-[
-"sk-1276-or",
-"srcl",
-"src/sink/sink.c",
-"1276:||",
-"&&",
-[
-"testFilter"
-]
-],
-[
-"sk-1276-del",
-"srcl",
-"src/sink/sink.c",
-"1276:hi[1] = corner == 0 || at.y > hi[1] ? at.y : hi[1];",
-";",
-[
-"testFilter"
-]
-],
-[
-"sk-1279-neg",
-"srcl",
-"src/sink/sink.c",
-"1279:(!ok)",
-"(!(!ok))",
-[
-"testFilter"
-]
-],
-[
-"sk-1284-neg",
-"srcl",
-"src/sink/sink.c",
-"1284:(!floor_i64(lo[0], &r.x0) || !floor_i64(lo[1], &r.y0) || !ceil_i64(hi[0], &r.x1) || !ceil_i64(hi[1], &r.y1))",
-"(!(!floor_i64(lo[0], &r.x0) || !floor_i64(lo[1], &r.y0) || !ceil_i64(hi[0], &r.x1) || !ceil_i64(hi[1], &r.y1)))",
-[
-"testFilter"
-]
-],
-[
-"sk-1287-neg",
-"srcl",
-"src/sink/sink.c",
-"1287:(r.x1 <= r.x0 || r.y1 <= r.y0)",
-"(!(r.x1 <= r.x0 || r.y1 <= r.y0))",
-[
-"testFilter"
-]
-],
-[
-"sk-1290-neg",
-"srcl",
-"src/sink/sink.c",
-"1290:(!*found)",
-"(!(!*found))",
 [
 "testFilter"
 ]

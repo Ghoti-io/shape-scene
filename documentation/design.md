@@ -1574,7 +1574,8 @@ there, and drawn back through the rotation with bilinear sampling. shape-cpu mak
 
 **The source outside the target.** A sink draws a group into the target's extent, so a filter's source outside it is not there for the filter: an offset, a tile,
 a blur or a light that would bring it in finds transparent black (the browsers and the references draw the filter over its whole region). `gshscene_filter_reach` gives
-the device rectangle that the `EXPLICIT` regions of a closed list's filters reach, through the instances' maps and the target's; a caller that wants the whole of a
+the device rectangle that a closed list's filters read, through the instances' maps and the target's: the region of a filter with an `EXPLICIT` one, and of a filter
+with none (`REGION_AUTO`, as CSS filter functions are) what its primitives bring into the extent the caller asks for, group in group; a caller that wants the whole of a
 filter draws over the extent joined with it (a raster of that size, the target map moved by its origin) and keeps the part it asked for. A front end's examples and
 its conformance runner do so, the extent a side's size at most beyond the target.
 
