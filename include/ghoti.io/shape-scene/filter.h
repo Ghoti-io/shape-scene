@@ -44,7 +44,7 @@
  * another store or of the wrong kind); ::GSHSCENE_ERR_UNSUPPORTED (a 3D placement map); ::GSHSCENE_ERR_LIMIT (more than
  * ::GSHSCENE_FILTER_MAX_PRIMITIVES primitives, a kernel past ::GSHSCENE_FILTER_MAX_KERNEL entries, more than
  * ::GSHSCENE_FILTER_MAX_VALUES table entries over the filter, more than ::GSHSCENE_FILTER_MAX_MERGE merge inputs, octaves past
- * ::GSHSCENE_FILTER_MAX_OCTAVES, a magnitude past ::GSHSCENE_FILTER_VALUE_MAX).
+ * ::GSHSCENE_FILTER_MAX_OCTAVES, a magnitude past ::GSHSCENE_FILTER_VALUE_MAX, but for a `seed`, which has none).
  *
  * ### Hash, dump (FL12)
  *

@@ -525,6 +525,8 @@ TEST(Filter, ALimitIsReportedAfterEveryInvalidField) {
   EXPECT_EQ(intern_filter(sh.store, filter_of({t})), GSHSCENE_ERR_LIMIT);
   t.octaves = GSHSCENE_FILTER_MAX_OCTAVES;
   EXPECT_EQ(intern_filter(sh.store, filter_of({t})), GSHSCENE_OK);
+  t.seed = 3000000000.0; /* a seed is no coordinate: it has no limit */
+  EXPECT_EQ(intern_filter(sh.store, filter_of({t})), GSHSCENE_OK);
   // a kernel past the bound
   std::vector<double> kernel(GSHSCENE_FILTER_MAX_KERNEL + 1, 1.0);
   GSHSCENE_Filter_Primitive c = prim(GSHSCENE_FILTER_CONVOLVE_MATRIX);

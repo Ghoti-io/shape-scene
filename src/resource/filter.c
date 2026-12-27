@@ -396,7 +396,8 @@ static int check_params(const GSHSCENE_Store * store, const GSHSCENE_Filter * f,
     if (p->octaves > GSHSCENE_FILTER_MAX_OCTAVES) {
       t->limit = 1;
     }
-    if (!number(p->seed, t) || p->stitch_tiles > 1u) {
+    /* A seed is no coordinate: the generator brings any finite one into its own range, so it has no limit here. */
+    if (!gshscene_finite(p->seed) || p->stitch_tiles > 1u) {
       return 0;
     }
   }
