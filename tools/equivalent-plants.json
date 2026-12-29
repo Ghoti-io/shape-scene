@@ -84,7 +84,7 @@
 "bg-197-lt",
 "srcl",
 "src/resource/gradient.c",
-"197:<",
+"199:<",
 "<=",
 [
 "testGradient",
@@ -102,7 +102,7 @@
 "bg-198-lt",
 "srcl",
 "src/resource/gradient.c",
-"198:<",
+"200:<",
 "<=",
 [
 "testGradient",

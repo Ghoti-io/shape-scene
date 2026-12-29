@@ -30,6 +30,7 @@ static const std::uint64_t kPathKeyTwo = UINT64_C(0xf01990494f897526);
 static const std::uint64_t kPathKeyThree = UINT64_C(0xbc901b1391e9d165);
 static const std::uint64_t kGradientLinearHash = UINT64_C(0xfd39522fa10381d9);
 static const std::uint64_t kGradientRadialHash = UINT64_C(0x45a40341b6741076);
+static const std::uint64_t kGradientEndsHash = UINT64_C(0x2f01d16c7447b821);
 static const std::uint64_t kGradientSweepHash = UINT64_C(0x91e9d5ee628077be);
 static const std::uint64_t kGradientListHash = UINT64_C(0x40244174011182f3);
 static const std::uint64_t kGradientSceneHash = UINT64_C(0x3abc5c4837c1b04e);
@@ -314,6 +315,13 @@ R"DUMP(gshscene.resource 1 kind=gradient hash=91e9d5ee628077be
 gradient kind=3 extend=2 space=3:3:400199999999999a premul=0 map=1f5787abb2e02a06 stops=1
 sweep c=4008000000000000 c010000000000000 unit=1 a0=4056800000000000 a1=407c200000000000
 s 3fd0000000000000 paint=0 3fe0000000000000 3fd0000000000000 3ff0000000000000 3ff0000000000000 space=2:3:4001980000000000 entry=0
+)DUMP";
+static const char * const kGradientEndsDump =
+R"DUMP(gshscene.resource 1 kind=gradient hash=2f01d16c7447b821
+gradient kind=2 extend=0,3 space=0:0:0000000000000000 premul=0 map=ff01deda28fd860d stops=2
+radial c0=3ff0000000000000 4000000000000000 r0=bff8000000000000 c1=4010000000000000 4000000000000000 r1=4019000000000000
+s 0000000000000000 paint=0 0000000000000000 0000000000000000 0000000000000000 3ff0000000000000 space=0:0:0000000000000000 entry=0
+s 3ff0000000000000 paint=0 3ff0000000000000 3ff0000000000000 3ff0000000000000 0000000000000000 space=0:0:0000000000000000 entry=0
 )DUMP";
 static const char * const kGradientListDump =
 R"DUMP(gshscene.list 1 items=4 ties=0 fg=0000000000000000 0000000000000000 0000000000000000 3ff0000000000000 0:0:0000000000000000 palette=0000000000000000 hash=40244174011182f3

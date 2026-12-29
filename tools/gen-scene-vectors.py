@@ -417,8 +417,16 @@ def gradient(kind, geom, gmap, stops, extend=PAD, space=(0, 0, 0.0), premul=0, u
                 premul=premul, unit=unit)
 
 
+def extend_ends(g):
+    """(start, end): a gradient's extend is one mode for both ends or a pair."""
+    e = g["extend"]
+    return e if isinstance(e, tuple) else (e, e)
+
+
 def gradient_hash(g):
-    out = u32(1) + u32(KIND_GRADIENT) + u8(g["kind"]) + u8(g["extend"]) + space_bytes(g["space"]) + u8(g["premul"])
+    start, end = extend_ends(g)
+    code = start if start == end else 4 + 4 * start + end
+    out = u32(1) + u32(KIND_GRADIENT) + u8(g["kind"]) + u8(code) + space_bytes(g["space"]) + u8(g["premul"])
     out += u64(g["map"])
     if g["kind"] == SWEEP:
         cx, cy, a0, a1 = g["geom"]
@@ -435,8 +443,8 @@ def gradient_dump(g):
     h = gradient_hash(g)
     hx = lambda v: "%016x" % bits(v)
     lines = ["gshscene.resource 1 kind=gradient hash=%016x" % h,
-             "gradient kind=%d extend=%d space=%s premul=%d map=%016x stops=%d" % (
-                 g["kind"], g["extend"], space_text(g["space"]), g["premul"], g["map"], len(g["stops"]))]
+             "gradient kind=%d extend=%s space=%s premul=%d map=%016x stops=%d" % (
+                 g["kind"], ",".join("%d" % e for e in sorted(set(extend_ends(g)), key=extend_ends(g).index)), space_text(g["space"]), g["premul"], g["map"], len(g["stops"]))]
     v = g["geom"]
     if g["kind"] == LINEAR:
         lines.append("linear p0=%s %s p1=%s %s d=%s %s" % tuple(hx(x) for x in v))
@@ -467,6 +475,9 @@ GRAD_SWEEP = gradient(SWEEP, (3.0, -4.0, 90.0, 450.0), IDENTITY,
 GRAD_LINEAR_HASH = gradient_hash(GRAD_LINEAR)
 GRAD_RADIAL_HASH = gradient_hash(GRAD_RADIAL)
 GRAD_SWEEP_HASH = gradient_hash(GRAD_SWEEP)
+# The radial one with its ends apart: padded below, nothing above (mode 3).
+GRAD_ENDS = dict(GRAD_RADIAL, extend=(PAD, 3))
+GRAD_ENDS_HASH = gradient_hash(GRAD_ENDS)
 
 
 # --- stroke styles (stroke.h, SK1 to SK3, SK12; strokes story S1) ---------------------------------------
@@ -1457,6 +1468,7 @@ def render():
                     ("kPathKeyEmpty", path_key([])), ("kPathKeyOne", path_key([1])),
                     ("kPathKeyTwo", path_key([4, 5])), ("kPathKeyThree", path_key([7, 7, 3])),
                     ("kGradientLinearHash", GRAD_LINEAR_HASH), ("kGradientRadialHash", GRAD_RADIAL_HASH),
+                    ("kGradientEndsHash", GRAD_ENDS_HASH),
                     ("kGradientSweepHash", GRAD_SWEEP_HASH), ("kGradientListHash", GRAD_LIST_HASH),
                     ("kGradientSceneHash", GRAD_SCENE_HASH), ("kBlendListHash", BLEND_LIST_HASH),
                     ("kPdfGroupListHash", PDF_LIST_HASH), ("kPdfGroupSceneHash", PDF_SCENE_HASH),
@@ -1496,6 +1508,7 @@ def render():
     o.append(cxx_string("kGradientLinearDump", gradient_dump(GRAD_LINEAR)))
     o.append(cxx_string("kGradientRadialDump", gradient_dump(GRAD_RADIAL)))
     o.append(cxx_string("kGradientSweepDump", gradient_dump(GRAD_SWEEP)))
+    o.append(cxx_string("kGradientEndsDump", gradient_dump(GRAD_ENDS)))
     o.append(cxx_string("kGradientListDump", list_dump(GRAD_LIST_ITEMS)))
     o.append(cxx_string("kGradientSceneDump", version_dump(GRAD_SCENE_NODES)))
     o.append(cxx_string("kBlendListDump", list_dump(BLEND_LIST_ITEMS)))

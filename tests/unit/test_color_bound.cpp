@@ -326,7 +326,7 @@ TEST(ColorBound, TheEvaluatorsUnpremultiplySaturatesWhereDoublesWouldPassTheBoun
   std::vector<refc::GStop> stops = {{0.0, {kSat, -kSat, 0.0, 0x1p-1074}}, {1.0, {kSat, -kSat, 0.0, 0x1p-1073}}};
   const double line[6] = {0, 0, 4, 0, 0, 0};
   std::vector<refc::GMap> chain = {refc::GMap{{1, 0, 0, 1, 0, 0}}};
-  refc::GPoint at = refc::gradient_at(GSHSCENE_GRADIENT_LINEAR, line, 0, GSHSCENE_EXTEND_PAD, 1, stops, chain, 1, 0, 1);
+  refc::GPoint at = refc::gradient_at(GSHSCENE_GRADIENT_LINEAR, line, 0, GSHSCENE_EXTEND_PAD, GSHSCENE_EXTEND_PAD, 1, stops, chain, 1, 0, 1);
   ASSERT_EQ(at.drawn, 1);
   EXPECT_EQ(at.rgba[0], kSat);
   EXPECT_EQ(at.rgba[1], -kSat);

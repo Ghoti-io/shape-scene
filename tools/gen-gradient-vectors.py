@@ -41,7 +41,7 @@ oracle = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(oracle)
 
 LINEAR, RADIAL, SWEEP = oracle.LINEAR, oracle.RADIAL, oracle.SWEEP
-PAD, REPEAT, REFLECT = oracle.PAD, oracle.REPEAT, oracle.REFLECT
+PAD, REPEAT, REFLECT, NONE = oracle.PAD, oracle.REPEAT, oracle.REFLECT, oracle.NONE
 RADIANS, DEGREES, GRADIANS, TURNS = oracle.RADIANS, oracle.DEGREES, oracle.GRADIANS, oracle.TURNS
 REASON = {"": 0, "outside": 1, "degenerate": 2, "not-invertible": 3}
 
@@ -91,6 +91,8 @@ GRADIENTS = [
     ("sw_grad", SWEEP, (0, 0, 350, 50), GRADIANS, SOUT),         # a1 < a0
     ("sw_wide", SWEEP, (0, 0, -90, 450), DEGREES, STRANS),       # angles outside one turn
     ("sw_step", SWEEP, (0, 0, 135, 135), DEGREES, S3),           # a0 = a1: a step under pad
+    # Two circles that overlap past the end (ISO 32000-1 8.7.4.5.4): a point on an earlier circle and a later one.
+    ("rad_two", RADIAL, (0, 0, 2, 6, 0, 4), 0, S2),
     # degenerate (G10): every extend
     ("deg_point", LINEAR, (2, 3, 2, 3, 0, 0), 0, S2),
     ("deg_parallel", LINEAR, (0, 0, 2, 1, 4, 2), 0, S2),
@@ -144,7 +146,11 @@ def cases():
     out = []
     rejected = 0
     for gname, kind, geom, unit, stops in GRADIENTS:
+        # One mode for both ends, and for a few gradients the ends apart or not extended.
         extends = (PAD, REPEAT, REFLECT)
+        if gname in ("lin_x", "lin_skew", "rad_cone", "rad_split", "rad_concentric", "sw_deg", "sw_step",
+                     "deg_point", "deg_circles", "rad_two"):
+            extends += (NONE, (NONE, PAD), (PAD, NONE), (REPEAT, NONE), (NONE, REFLECT), (PAD, REPEAT))
         premuls = (0, 1) if gname in ("lin_x", "lin_trans", "rad_focal", "sw_wide", "lin_iso") else (0,)
         chains = CHAINS if gname in ("lin_skew", "rad_cone", "sw_turn") else CHAINS[:2]
         if gname == "lin_x":
@@ -174,7 +180,9 @@ def cases():
                             is_double(v) for v in ([r["t"]] if r["t"] is not None else []) + r["rgba"])
                         if exact and kind == LINEAR:
                             exact = all(n in ("id", "translate", "scale2", "half", "flip") for n in chain)
-                        name = "%s/%s/e%d/p%d/%d" % (gname, cname, extend, premul, i)
+                        start, end = oracle.ends_of(extend)
+                        mode = "%d" % start if start == end else "%d-%d" % (start, end)
+                        name = "%s/%s/e%s/p%d/%d" % (gname, cname, mode, premul, i)
                         out.append(dict(name=name, case=case, r=r, exact=exact))
     return out, rejected
 
@@ -227,7 +235,7 @@ def render():
              "// center a0 a1 0 0); chain[0] the target's map, chain[chain_count - 1] the gradient's.  reason: 0 drawn,\n"
              "// 1 outside the cone (G8), 2 degenerate (G10), 3 not invertible (G11).  exact: a double evaluator\n"
              "// matches bit for bit; else within 1e-12.  rgba: straight, in the interpolation space, alpha scaled.\n")
-    o.append("struct VCase {\n  const char * name;\n  int kind;\n  double geom[6];\n  int unit;\n  int extend;\n"
+    o.append("struct VCase {\n  const char * name;\n  int kind;\n  double geom[6];\n  int unit;\n  int extend_start;\n  int extend_end;\n"
              "  int premultiplied;\n  int stop_count;\n  const VStop * stops;\n  int chain_count;\n"
              "  const VMap * chain;\n  double q[2];\n  double alpha;\n  int drawn;\n  int reason;\n  double t;\n"
              "  double rgba[4];\n  bool exact;\n};\n\n")
@@ -249,8 +257,8 @@ def render():
         k = c["case"]
         r = c["r"]
         geom = list(k["geom"]) + [0] * (6 - len(k["geom"]))
-        o.append("    {\"%s\", %d, {%s}, %d, %d, %d, %d, %s, %d, %s, {%s, %s}, %s, %d, %d, %s, {%s}, %s},\n" % (
-            c["name"], k["kind"], ", ".join(hexd(v) for v in geom), k["unit"], k["extend"], k["premul"],
+        o.append("    {\"%s\", %d, {%s}, %d, %d, %d, %d, %d, %s, %d, %s, {%s, %s}, %s, %d, %d, %s, {%s}, %s},\n" % (
+            c["name"], k["kind"], ", ".join(hexd(v) for v in geom), k["unit"], *oracle.ends_of(k["extend"]), k["premul"],
             len(k["stops"]), stop_sets[tuple(k["stops"])], len(k["chain"]), chain_sets[tuple(tuple(m) for m in k["chain"])],
             hexd(k["q"][0]), hexd(k["q"][1]), hexd(k["alpha"]), r["drawn"], REASON[r["reason"]],
             hexd(r["t"]) if r["t"] is not None else "0.0", ", ".join(hexd(v) for v in r["rgba"]),

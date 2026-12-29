@@ -45,7 +45,13 @@ from fractions import Fraction as F
 getcontext().prec = 110
 
 LINEAR, RADIAL, SWEEP = 1, 2, 3
-PAD, REPEAT, REFLECT = 0, 1, 2
+PAD, REPEAT, REFLECT, NONE = 0, 1, 2, 3
+REPEATING = (REPEAT, REFLECT)
+
+
+def ends_of(extend):
+    """(start, end): a case's extend is one mode for both ends or a pair."""
+    return extend if isinstance(extend, tuple) else (extend, extend)
 RADIANS, DEGREES, GRADIANS, TURNS = 0, 1, 2, 3
 SOLID, FOREGROUND, PALETTE = 0, 2, 3
 
@@ -237,15 +243,20 @@ def extended(stops, extend, premul, t):
     n = len(stops)
     if n == 0:
         return [ZERO] * 4
-    if n == 1:
-        return interpolant(stops[0][1], premul)
+    start, end = ends_of(extend)
     o_first, o_last = stops[0][0], stops[-1][0]
     period = o_last - o_first
+    if n >= 2 and period == 0 and (start in REPEATING or end in REPEATING):
+        return None
+    below, above = start != PAD and lt(t, o_first), end != PAD and lt(o_last, t)
+    if (below and start == NONE) or (above and end == NONE):
+        return None
+    if n == 1:
+        return interpolant(stops[0][1], premul)
     if period == 0:
-        if extend != PAD:
-            return None
         return interpolant(stops[0][1] if lt(t, o_first) else stops[-1][1], premul)
     if lt(t, o_first) or lt(o_last, t):
+        extend = start if lt(t, o_first) else end
         if extend == PAD:
             return interpolant(stops[0][1] if lt(t, o_first) else stops[-1][1], premul)
         if extend == REPEAT:
@@ -289,8 +300,9 @@ def linear_t(geom, p):
     return ((p[0] - p0x) * nx + (p[1] - p0y) * ny) / den
 
 
-def radial_w(geom, p):
-    """G8: the largest w with r(w) > 0 and |p - c(w)| = r(w), as a Q; None outside; 'degenerate' for equal circles."""
+def radial_w(geom, p, ends=(PAD, PAD), line=(ZERO, ZERO), seen=None):
+    """G8: the largest w with r(w) > 0 and |p - c(w)| = r(w) whose circle is painted (not past an end of `line` whose
+    mode is NONE), as a Q; None outside; 'degenerate' for equal circles.  `seen` collects the candidates looked at."""
     c0x, c0y, r0, c1x, c1y, r1 = geom
     if c0x == c1x and c0y == c1y and r0 == r1:
         return "degenerate"
@@ -315,8 +327,13 @@ def radial_w(geom, p):
         candidates = [hi, lo]
     for w in candidates:
         rw = w * dr + r0
-        if rw.sign() > 0:
-            return w
+        if rw.sign() <= 0:
+            continue
+        if seen is not None:
+            seen.append(w)
+        if (ends[0] == NONE and lt(w, line[0])) or (ends[1] == NONE and lt(line[1], w)):
+            continue
+        return w
     return None
 
 
@@ -419,7 +436,10 @@ def evaluate(case):
         if t is None:
             return dict(nothing, reason="degenerate")
     elif kind == RADIAL:
-        w = radial_w(geom, p)
+        line = (stops[0][0], stops[-1][0]) if stops else (ZERO, ZERO)
+        seen = []
+        # With no stops there is no line to have ends.
+        w = radial_w(geom, p, ends_of(extend) if stops else (PAD, PAD), line, seen)
         if w == "degenerate":
             return dict(nothing, reason="degenerate")
         if w is None:
@@ -430,16 +450,26 @@ def evaluate(case):
         margin = abs(rw)
         if isinstance(w, Q) and w.v != 0:
             margin = min(margin, abs(dec(w.v)) * dec(w.d).sqrt())
+        # A root past an end that is not extended was passed over: how far each looked at is from such an end.
+        for side, o in zip(ends_of(extend), line):
+            if side == NONE:
+                for root in seen:
+                    d = abs(dec(root) - dec(o))
+                    if d != 0:
+                        margin = min(margin, d)
     else:
         cx, cy, a0, a1 = geom
         unit = case["unit"]
         if a0 == a1:
-            if extend != PAD:
+            start, end = ends_of(extend)
+            if start in REPEATING or end in REPEATING:
                 return dict(nothing, reason="degenerate")
             theta = sweep_t(geom, unit, p)
             if isinstance(theta, D) and abs(theta - dec(a0)) < D("1e-60"):
                 raise Undecided("on the step of a0 = a1")
             below = (dec(theta) < dec(a0)) if isinstance(theta, D) else theta < a0
+            if (start if below else end) == NONE:
+                return dict(nothing, reason="outside")
             if len(stops) == 0:
                 rgba = [ZERO] * 4
             else:
@@ -456,26 +486,29 @@ def evaluate(case):
         if cut is not None:
             margin = cut
     rgba = extended(stops, extend, premul, t)
+    start, end = ends_of(extend)
     if rgba is None:
-        return dict(nothing, reason="degenerate")
+        nowhere = len(stops) >= 2 and stops[0][0] == stops[-1][0] and (start in REPEATING or end in REPEATING)
+        return dict(nothing, reason="degenerate" if nowhere else "outside")
     # The margin to the nearest stop and period boundary, in t.
     td = dec(t)
     if len(stops) >= 2:
         o_first, o_last = stops[0][0], stops[-1][0]
         period = o_last - o_first
         for o, _ in stops:
-            if extend == PAD or period == 0:
-                d = abs(td - dec(o))
-            else:
-                per = dec(period) * (1 if extend == REPEAT else 2)
-                rel = (td - dec(o)) / per
-                frac = rel - rel.to_integral_value(rounding="ROUND_FLOOR")
-                d = min(frac, 1 - frac) * per
-                if extend == REFLECT:
-                    rel2 = (td - (2 * dec(o_last) - dec(o))) / per
-                    frac2 = rel2 - rel2.to_integral_value(rounding="ROUND_FLOOR")
-                    d = min(d, min(frac2, 1 - frac2) * per)
-            margin = d if margin is None else min(margin, d)
+            for mode in sorted(set((start, end))):
+                if mode in (PAD, NONE) or period == 0:
+                    d = abs(td - dec(o))
+                else:
+                    per = dec(period) * (1 if mode == REPEAT else 2)
+                    rel = (td - dec(o)) / per
+                    frac = rel - rel.to_integral_value(rounding="ROUND_FLOOR")
+                    d = min(frac, 1 - frac) * per
+                    if mode == REFLECT:
+                        rel2 = (td - (2 * dec(o_last) - dec(o))) / per
+                        frac2 = rel2 - rel2.to_integral_value(rounding="ROUND_FLOOR")
+                        d = min(d, min(frac2, 1 - frac2) * per)
+                margin = d if margin is None else min(margin, d)
     exact = not isinstance(t, D) and not (isinstance(t, Q) and not t.rational())
     return finish(rgba, premul, alpha, t, exact, margin)
 
@@ -687,6 +720,17 @@ def selftest():
     check(evaluate(dict(base, stops=flat, extend=PAD, q=(1, 0)))["rgba"] == [1, 0, 0, 1], "a P = 0 step below")
     check(evaluate(dict(base, stops=flat, extend=PAD, q=(4, 0)))["rgba"] == [0, 0, 1, 1], "a P = 0 step at")
     check(evaluate(dict(base, stops=flat, extend=REPEAT, q=(1, 0)))["drawn"] == 0, "a P = 0 repeat draws nothing")
+    # NONE: nothing past its end, the other end unchanged.
+    check(evaluate(dict(base, extend=(NONE, PAD), q=(-4, 0)))["reason"] == "outside", "none below draws nothing")
+    check(evaluate(dict(base, extend=(NONE, PAD), q=(100, 0)))["rgba"] == [0, 0, 1, 1], "pad above beside none below")
+    check(evaluate(dict(base, extend=(PAD, NONE), q=(100, 0)))["reason"] == "outside", "none above draws nothing")
+    check(evaluate(dict(base, extend=(PAD, NONE), q=(8, 0)))["rgba"] == [0, 0, 1, 1], "the end itself is drawn")
+    # ISO 32000-1 8.7.4.5.4: two circles, (0, 0) r 2 and (6, 0) r 4.  The point (6, 0) lies on the circles of
+    # w = 1/2 (center (3, 0), r 3) and of w = 2 (center (12, 0), r 6): unextended at the end, the earlier one paints.
+    two = dict(base, kind=RADIAL, geom=(F(0), F(0), F(2), F(6), F(0), F(4)), q=(6, 0))
+    check(evaluate(dict(two, extend=PAD))["t"] == 2, "extended: the later circle paints")
+    check(evaluate(dict(two, extend=(PAD, NONE)))["t"] == F(1, 2), "not extended: the earlier circle paints")
+    check(evaluate(dict(two, extend=(NONE, NONE)))["t"] == F(1, 2), "neither end extended: the same")
     # Premultiplied interpolation of a transparent stop keeps the other's color (G4).
     pm = [(0.0, (1, 0, 0, 1)), (1.0, (0, 0, 1, 0))]
     mid = evaluate(dict(base, stops=pm, premul=1, extend=PAD, q=(4, 0)))["rgba"]

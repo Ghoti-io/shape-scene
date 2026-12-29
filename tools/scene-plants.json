@@ -17121,90 +17121,10 @@
 ]
 ],
 [
-"bg-155-ge",
-"srcl",
-"src/resource/gradient.c",
-"155:>=",
-">",
-[
-"testGradient",
-"testColor_bound",
-"testDump",
-"testDump_sink",
-"fuzz-replay",
-"fuzz-render",
-"probe"
-]
-],
-[
-"bg-155-or",
-"srcl",
-"src/resource/gradient.c",
-"155:||",
-"&&",
-[
-"testGradient",
-"testColor_bound",
-"testDump",
-"testDump_sink",
-"fuzz-replay",
-"fuzz-render",
-"probe"
-]
-],
-[
-"bg-155-gt",
-"srcl",
-"src/resource/gradient.c",
-"155:ed > 1u",
-"ed >= 1u",
-[
-"testGradient",
-"testColor_bound",
-"testDump",
-"testDump_sink",
-"fuzz-replay",
-"fuzz-render",
-"probe"
-]
-],
-[
-"bg-155-neg",
-"srcl",
-"src/resource/gradient.c",
-"155:(in->extend >= (uint32_t)GSHSCENE_EXTEND_COUNT || in->premultiplied > 1u)",
-"(!(in->extend >= (uint32_t)GSHSCENE_EXTEND_COUNT || in->premultiplied > 1u))",
-[
-"testGradient",
-"testColor_bound",
-"testDump",
-"testDump_sink",
-"fuzz-replay",
-"fuzz-render",
-"probe"
-]
-],
-[
-"bg-156-ret",
-"srcl",
-"src/resource/gradient.c",
-"156:GSHSCENE_ERR_INVALID",
-"GSHSCENE_ERR_LIMIT",
-[
-"testGradient",
-"testColor_bound",
-"testDump",
-"testDump_sink",
-"fuzz-replay",
-"fuzz-render",
-"probe"
-]
-],
-[
 "bg-480-ret",
 "srcl",
 "src/resource/gradient.c",
-"484:GSHSCENE_ERR_INVALID",
+"497:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testGradient",
@@ -17220,7 +17140,7 @@
 "bg-483-and",
 "srcl",
 "src/resource/gradient.c",
-"487:&&",
+"500:&&",
 "||",
 [
 "testGradient",
@@ -17236,7 +17156,7 @@
 "bg-483-or",
 "srcl",
 "src/resource/gradient.c",
-"487:||",
+"500:||",
 "&&",
 [
 "testGradient",
@@ -25515,52 +25435,10 @@
 ]
 ],
 [
-"lf-502-del",
-"srcl",
-"src/list/fixed.c",
-"502:g.kind = fixed->kind;",
-";",
-[
-"testPalette",
-"testGradient",
-"testPlane",
-"testPlaceholder",
-"fuzz-replay"
-]
-],
-[
-"lf-503-del",
-"srcl",
-"src/list/fixed.c",
-"503:g.extend = fixed->extend;",
-";",
-[
-"testPalette",
-"testGradient",
-"testPlane",
-"testPlaceholder",
-"fuzz-replay"
-]
-],
-[
-"lf-504-del",
-"srcl",
-"src/list/fixed.c",
-"504:g.premultiplied = fixed->premultiplied;",
-";",
-[
-"testPalette",
-"testGradient",
-"testPlane",
-"testPlaceholder",
-"fuzz-replay"
-]
-],
-[
 "lf-505-del",
 "srcl",
 "src/list/fixed.c",
-"505:g.space.primaries = (GCOL_Primaries)fixed->primaries;",
+"506:g.space.primaries = (GCOL_Primaries)fixed->primaries;",
 ";",
 [
 "testPalette",
@@ -25574,7 +25452,7 @@
 "lf-506-del",
 "srcl",
 "src/list/fixed.c",
-"506:g.space.transfer = (GCOL_Transfer)fixed->transfer;",
+"507:g.space.transfer = (GCOL_Transfer)fixed->transfer;",
 ";",
 [
 "testPalette",
@@ -25588,7 +25466,7 @@
 "lf-511-del",
 "srcl",
 "src/list/fixed.c",
-"511:g.p0[0] = fixed_value(v[0], fixed->bits);",
+"512:g.p0[0] = fixed_value(v[0], fixed->bits);",
 ";",
 [
 "testPalette",
@@ -25602,7 +25480,7 @@
 "lf-512-del",
 "srcl",
 "src/list/fixed.c",
-"512:g.p0[1] = fixed_value(v[1], fixed->bits);",
+"513:g.p0[1] = fixed_value(v[1], fixed->bits);",
 ";",
 [
 "testPalette",
@@ -25616,7 +25494,7 @@
 "lf-513-del",
 "srcl",
 "src/list/fixed.c",
-"513:g.p1[0] = fixed_value(v[2], fixed->bits);",
+"514:g.p1[0] = fixed_value(v[2], fixed->bits);",
 ";",
 [
 "testPalette",
@@ -25630,7 +25508,7 @@
 "lf-514-del",
 "srcl",
 "src/list/fixed.c",
-"514:g.p1[1] = fixed_value(v[3], fixed->bits);",
+"515:g.p1[1] = fixed_value(v[3], fixed->bits);",
 ";",
 [
 "testPalette",
@@ -25644,7 +25522,7 @@
 "lf-516-del",
 "srcl",
 "src/list/fixed.c",
-"516:g.d[0] = ((double)v[4] - (double)v[0]) / unit;",
+"517:g.d[0] = ((double)v[4] - (double)v[0]) / unit;",
 ";",
 [
 "testPalette",
@@ -25658,7 +25536,7 @@
 "lf-517-del",
 "srcl",
 "src/list/fixed.c",
-"517:g.d[1] = ((double)v[5] - (double)v[1]) / unit;",
+"518:g.d[1] = ((double)v[5] - (double)v[1]) / unit;",
 ";",
 [
 "testPalette",
@@ -25672,7 +25550,7 @@
 "lf-520-del",
 "srcl",
 "src/list/fixed.c",
-"520:g.c0[0] = fixed_value(v[0], fixed->bits);",
+"521:g.c0[0] = fixed_value(v[0], fixed->bits);",
 ";",
 [
 "testPalette",
@@ -25686,7 +25564,7 @@
 "lf-521-del",
 "srcl",
 "src/list/fixed.c",
-"521:g.c0[1] = fixed_value(v[1], fixed->bits);",
+"522:g.c0[1] = fixed_value(v[1], fixed->bits);",
 ";",
 [
 "testPalette",
@@ -25700,7 +25578,7 @@
 "lf-522-del",
 "srcl",
 "src/list/fixed.c",
-"522:g.r0 = fixed_value(v[2], fixed->bits);",
+"523:g.r0 = fixed_value(v[2], fixed->bits);",
 ";",
 [
 "testPalette",
@@ -25714,7 +25592,7 @@
 "lf-523-del",
 "srcl",
 "src/list/fixed.c",
-"523:g.c1[0] = fixed_value(v[3], fixed->bits);",
+"524:g.c1[0] = fixed_value(v[3], fixed->bits);",
 ";",
 [
 "testPalette",
@@ -25728,7 +25606,7 @@
 "lf-524-del",
 "srcl",
 "src/list/fixed.c",
-"524:g.c1[1] = fixed_value(v[4], fixed->bits);",
+"525:g.c1[1] = fixed_value(v[4], fixed->bits);",
 ";",
 [
 "testPalette",
@@ -25742,7 +25620,7 @@
 "lf-525-del",
 "srcl",
 "src/list/fixed.c",
-"525:g.r1 = fixed_value(v[5], fixed->bits);",
+"526:g.r1 = fixed_value(v[5], fixed->bits);",
 ";",
 [
 "testPalette",
@@ -25756,7 +25634,7 @@
 "lf-528-del",
 "srcl",
 "src/list/fixed.c",
-"528:g.center[0] = fixed_value(v[0], fixed->bits);",
+"529:g.center[0] = fixed_value(v[0], fixed->bits);",
 ";",
 [
 "testPalette",
@@ -25770,7 +25648,7 @@
 "lf-529-del",
 "srcl",
 "src/list/fixed.c",
-"529:g.center[1] = fixed_value(v[1], fixed->bits);",
+"530:g.center[1] = fixed_value(v[1], fixed->bits);",
 ";",
 [
 "testPalette",
@@ -25784,7 +25662,7 @@
 "lf-530-del",
 "srcl",
 "src/list/fixed.c",
-"530:g.angle_unit = GSHGEOM_ANGLE_DEGREES;",
+"531:g.angle_unit = GSHGEOM_ANGLE_DEGREES;",
 ";",
 [
 "testPalette",
@@ -25798,7 +25676,7 @@
 "lf-532-del",
 "srcl",
 "src/list/fixed.c",
-"532:g.a0 = (double)v[2] * 180.0 / unit;",
+"533:g.a0 = (double)v[2] * 180.0 / unit;",
 ";",
 [
 "testPalette",
@@ -25812,7 +25690,7 @@
 "lf-533-del",
 "srcl",
 "src/list/fixed.c",
-"533:g.a1 = (double)v[3] * 180.0 / unit;",
+"534:g.a1 = (double)v[3] * 180.0 / unit;",
 ";",
 [
 "testPalette",
@@ -25826,7 +25704,7 @@
 "lf-537-ne",
 "srcl",
 "src/list/fixed.c",
-"537:!=",
+"538:!=",
 "==",
 [
 "testPalette",
@@ -25840,7 +25718,7 @@
 "lf-537-neg",
 "srcl",
 "src/list/fixed.c",
-"537:(r != GSHSCENE_OK)",
+"538:(r != GSHSCENE_OK)",
 "(!(r != GSHSCENE_OK))",
 [
 "testPalette",
@@ -25854,7 +25732,7 @@
 "lf-541-neg",
 "srcl",
 "src/list/fixed.c",
-"541:(fixed->stop_count)",
+"542:(fixed->stop_count)",
 "(!(fixed->stop_count))",
 [
 "testPalette",
@@ -25868,7 +25746,7 @@
 "lf-542-del",
 "srcl",
 "src/list/fixed.c",
-"542:stops = gshscene_alloc(&store->alloc, fixed->stop_count * sizeof *stops);",
+"543:stops = gshscene_alloc(&store->alloc, fixed->stop_count * sizeof *stops);",
 ";",
 [
 "testPalette",
@@ -25882,7 +25760,7 @@
 "lf-543-neg",
 "srcl",
 "src/list/fixed.c",
-"543:(!stops)",
+"544:(!stops)",
 "(!(!stops))",
 [
 "testPalette",
@@ -25896,7 +25774,7 @@
 "lf-547-lt",
 "srcl",
 "src/list/fixed.c",
-"547:<",
+"548:<",
 "<=",
 [
 "testPalette",
@@ -25910,7 +25788,7 @@
 "lf-547-and",
 "srcl",
 "src/list/fixed.c",
-"547:&&",
+"548:&&",
 "||",
 [
 "testPalette",
@@ -25924,7 +25802,7 @@
 "lf-547-eq",
 "srcl",
 "src/list/fixed.c",
-"547:==",
+"548:==",
 "!=",
 [
 "testPalette",
@@ -25938,7 +25816,7 @@
 "lf-549-gt",
 "srcl",
 "src/list/fixed.c",
-"549:ts > GS",
+"550:ts > GS",
 "ts >= GS",
 [
 "testPalette",
@@ -25952,7 +25830,7 @@
 "lf-549-neg",
 "srcl",
 "src/list/fixed.c",
-"549:(s->bits > GSHSCENE_FIXED_MAX_BITS)",
+"550:(s->bits > GSHSCENE_FIXED_MAX_BITS)",
 "(!(s->bits > GSHSCENE_FIXED_MAX_BITS))",
 [
 "testPalette",
@@ -25966,7 +25844,7 @@
 "lf-550-del",
 "srcl",
 "src/list/fixed.c",
-"550:r = GSHSCENE_ERR_INVALID;",
+"551:r = GSHSCENE_ERR_INVALID;",
 ";",
 [
 "testPalette",
@@ -25980,7 +25858,7 @@
 "lf-553-del",
 "srcl",
 "src/list/fixed.c",
-"553:stops[i].offset = fixed_value(s->offset, s->bits);",
+"554:stops[i].offset = fixed_value(s->offset, s->bits);",
 ";",
 [
 "testPalette",
@@ -25994,7 +25872,7 @@
 "lf-554-del",
 "srcl",
 "src/list/fixed.c",
-"554:r = fixed_paint(&s->color, &stops[i].color);",
+"555:r = fixed_paint(&s->color, &stops[i].color);",
 ";",
 [
 "testPalette",
@@ -26008,7 +25886,7 @@
 "lf-556-eq",
 "srcl",
 "src/list/fixed.c",
-"556:==",
+"557:==",
 "!=",
 [
 "testPalette",
@@ -26022,7 +25900,7 @@
 "lf-556-neg",
 "srcl",
 "src/list/fixed.c",
-"556:(r == GSHSCENE_OK)",
+"557:(r == GSHSCENE_OK)",
 "(!(r == GSHSCENE_OK))",
 [
 "testPalette",
@@ -26036,7 +25914,7 @@
 "lf-557-del",
 "srcl",
 "src/list/fixed.c",
-"557:g.stop_count = fixed->stop_count;",
+"558:g.stop_count = fixed->stop_count;",
 ";",
 [
 "testPalette",
@@ -26050,7 +25928,7 @@
 "lf-558-del",
 "srcl",
 "src/list/fixed.c",
-"558:g.stops = stops;",
+"559:g.stops = stops;",
 ";",
 [
 "testPalette",
@@ -26064,7 +25942,7 @@
 "lf-559-del",
 "srcl",
 "src/list/fixed.c",
-"559:r = gshscene_store_intern_gradient(store, &g, out);",
+"560:r = gshscene_store_intern_gradient(store, &g, out);",
 ";",
 [
 "testPalette",
@@ -26078,7 +25956,7 @@
 "lf-561-del",
 "srcl",
 "src/list/fixed.c",
-"561:gshscene_free(&store->alloc, stops);",
+"562:gshscene_free(&store->alloc, stops);",
 ";",
 [
 "testPalette",
@@ -28835,7 +28713,7 @@
 "bg-570-and",
 "srcl",
 "src/resource/gradient.c",
-"580:&&",
+"599:&&",
 "||",
 [
 "testGradient",
@@ -43109,7 +42987,7 @@
 "bg-160-ne",
 "srcl",
 "src/resource/gradient.c",
-"160:im != 2 ",
+"161:im != 2 ",
 "im == 2 ",
 [
 "testGradient",
@@ -43127,7 +43005,7 @@
 "bg-160-and",
 "srcl",
 "src/resource/gradient.c",
-"160:&&",
+"161:&&",
 "||",
 [
 "testGradient",
@@ -43145,7 +43023,7 @@
 "bg-160-ne2",
 "srcl",
 "src/resource/gradient.c",
-"160:im != 3)",
+"161:im != 3)",
 "im == 3)",
 [
 "testGradient",
@@ -43163,7 +43041,7 @@
 "bg-160-or",
 "srcl",
 "src/resource/gradient.c",
-"160:||",
+"161:||",
 "&&",
 [
 "testGradient",
@@ -43181,7 +43059,7 @@
 "bg-160-ne3",
 "srcl",
 "src/resource/gradient.c",
-"160:p) != GS",
+"161:p) != GS",
 "p) == GS",
 [
 "testGradient",
@@ -43199,7 +43077,7 @@
 "bg-160-neg",
 "srcl",
 "src/resource/gradient.c",
-"160:((in->map.dim != 2 && in->map.dim != 3) || gshscene_list_canonical_map(&in->map, &out->map) != GSHSCENE_OK)",
+"161:((in->map.dim != 2 && in->map.dim != 3) || gshscene_list_canonical_map(&in->map, &out->map) != GSHSCENE_OK)",
 "(!((in->map.dim != 2 && in->map.dim != 3) || gshscene_list_canonical_map(&in->map, &out->map) != GSHSCENE_OK))",
 [
 "testGradient",
@@ -43217,7 +43095,7 @@
 "bg-161-ret",
 "srcl",
 "src/resource/gradient.c",
-"161:GSHSCENE_ERR_INVALID",
+"162:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testGradient",
@@ -43235,7 +43113,7 @@
 "bg-163-eq",
 "srcl",
 "src/resource/gradient.c",
-"163:==",
+"164:==",
 "!=",
 [
 "testGradient",
@@ -43253,7 +43131,7 @@
 "bg-165-ne",
 "srcl",
 "src/resource/gradient.c",
-"165:!=",
+"166:!=",
 "==",
 [
 "testGradient",
@@ -43271,44 +43149,8 @@
 "bg-165-neg",
 "srcl",
 "src/resource/gradient.c",
-"165:(result != GSHSCENE_OK)",
+"166:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
-[
-"testGradient",
-"testColor_bound",
-"testDump",
-"testDump_sink",
-"fuzz-replay",
-"fuzz-render",
-"probe",
-"testStroke",
-"testImage_paint"
-]
-],
-[
-"bg-168-del",
-"srcl",
-"src/resource/gradient.c",
-"168:out->extend = in->extend;",
-";",
-[
-"testGradient",
-"testColor_bound",
-"testDump",
-"testDump_sink",
-"fuzz-replay",
-"fuzz-render",
-"probe",
-"testStroke",
-"testImage_paint"
-]
-],
-[
-"bg-169-del",
-"srcl",
-"src/resource/gradient.c",
-"169:out->space = in->space;",
-";",
 [
 "testGradient",
 "testColor_bound",
@@ -43325,7 +43167,7 @@
 "bg-170-del",
 "srcl",
 "src/resource/gradient.c",
-"170:out->premultiplied = in->premultiplied;",
+"172:out->premultiplied = in->premultiplied;",
 ";",
 [
 "testGradient",
@@ -43343,7 +43185,7 @@
 "bg-172-lt",
 "srcl",
 "src/resource/gradient.c",
-"172:<",
+"174:<",
 "<=",
 [
 "testGradient",
@@ -43361,7 +43203,7 @@
 "bg-174-eq",
 "srcl",
 "src/resource/gradient.c",
-"174: || s->color.kind == GSHSCENE_PAINT_GR",
+"176: || s->color.kind == GSHSCENE_PAINT_GR",
 " || s->color.kind != GSHSCENE_PAINT_GR",
 [
 "testGradient",
@@ -43379,7 +43221,7 @@
 "bg-174-eq2",
 "srcl",
 "src/resource/gradient.c",
-"174: || s->color.kind == GSHSCENE_PAINT_IM",
+"176: || s->color.kind == GSHSCENE_PAINT_IM",
 " || s->color.kind != GSHSCENE_PAINT_IM",
 [
 "testGradient",
@@ -43397,7 +43239,7 @@
 "bg-175-eq",
 "srcl",
 "src/resource/gradient.c",
-"175:    s->color.kind == GSHSCENE_PAINT_PA",
+"177:    s->color.kind == GSHSCENE_PAINT_PA",
 "    s->color.kind != GSHSCENE_PAINT_PA",
 [
 "testGradient",
@@ -43415,7 +43257,7 @@
 "bg-175-eq2",
 "srcl",
 "src/resource/gradient.c",
-"175: || s->color.kind == GSHSCENE_PAINT_HA",
+"177: || s->color.kind == GSHSCENE_PAINT_HA",
 " || s->color.kind != GSHSCENE_PAINT_HA",
 [
 "testGradient",
@@ -43433,7 +43275,7 @@
 "bg-176-ret",
 "srcl",
 "src/resource/gradient.c",
-"176:GSHSCENE_ERR_INVALID",
+"178:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testGradient",
@@ -43451,7 +43293,7 @@
 "bg-179-ne",
 "srcl",
 "src/resource/gradient.c",
-"179:!=",
+"181:!=",
 "==",
 [
 "testGradient",
@@ -43469,7 +43311,7 @@
 "bg-179-neg",
 "srcl",
 "src/resource/gradient.c",
-"179:(result != GSHSCENE_OK)",
+"181:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testGradient",
@@ -43487,7 +43329,7 @@
 "bg-183-eq",
 "srcl",
 "src/resource/gradient.c",
-"183:==",
+"185:==",
 "!=",
 [
 "testGradient",
@@ -43505,7 +43347,7 @@
 "bg-183-neg",
 "srcl",
 "src/resource/gradient.c",
-"183:(stops[i].color.kind == GSHSCENE_PAINT_SOLID && !target && gshscene_color_space_is_target(&stops[i].color.space))",
+"185:(stops[i].color.kind == GSHSCENE_PAINT_SOLID && !target && gshscene_color_space_is_target(&stops[i].color.space))",
 "(!(stops[i].color.kind == GSHSCENE_PAINT_SOLID && !target && gshscene_color_space_is_target(&stops[i].color.space)))",
 [
 "testGradient",
@@ -43523,7 +43365,7 @@
 "bg-184-ret",
 "srcl",
 "src/resource/gradient.c",
-"184:GSHSCENE_ERR_INVALID",
+"186:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testGradient",
@@ -43541,7 +43383,7 @@
 "bg-186-del",
 "srcl",
 "src/resource/gradient.c",
-"186:stops[i].offset = canonical_zero(s->offset);",
+"188:stops[i].offset = canonical_zero(s->offset);",
 ";",
 [
 "testGradient",
@@ -43559,7 +43401,7 @@
 "bg-188-del",
 "srcl",
 "src/resource/gradient.c",
-"188:out->stop_count = in->stop_count;",
+"190:out->stop_count = in->stop_count;",
 ";",
 [
 "testGradient",
@@ -43577,7 +43419,7 @@
 "bg-189-del",
 "srcl",
 "src/resource/gradient.c",
-"189:out->stops = stops;",
+"191:out->stops = stops;",
 ";",
 [
 "testGradient",
@@ -43595,7 +43437,7 @@
 "bg-202-lt-n",
 "srcl",
 "src/resource/gradient.c",
-"202:(a < mi",
+"204:(a < mi",
 "(a <= mi",
 [
 "testGradient",
@@ -43613,7 +43455,7 @@
 "bg-202-and",
 "srcl",
 "src/resource/gradient.c",
-"202:&&",
+"204:&&",
 "||",
 [
 "testGradient",
@@ -43631,7 +43473,7 @@
 "bg-202-lt2",
 "srcl",
 "src/resource/gradient.c",
-"202: b < hi",
+"204: b < hi",
 " b <= hi",
 [
 "testGradient",
@@ -43649,7 +43491,7 @@
 "bg-202-neg",
 "srcl",
 "src/resource/gradient.c",
-"202:(a < mid && b < hi)",
+"204:(a < mid && b < hi)",
 "(!(a < mid && b < hi))",
 [
 "testGradient",
@@ -43667,7 +43509,7 @@
 "bg-204-lt",
 "srcl",
 "src/resource/gradient.c",
-"204:<",
+"206:<",
 "<=",
 [
 "testGradient",
@@ -43685,7 +43527,7 @@
 "bg-204-del",
 "srcl",
 "src/resource/gradient.c",
-"204:scratch[k++] = stops[b].offset < stops[a].offset ? stops[b++] : stops[a++];",
+"206:scratch[k++] = stops[b].offset < stops[a].offset ? stops[b++] : stops[a++];",
 ";",
 [
 "testGradient",
@@ -43703,7 +43545,7 @@
 "bg-206-lt",
 "srcl",
 "src/resource/gradient.c",
-"206:<",
+"208:<",
 "<=",
 [
 "testGradient",
@@ -43721,7 +43563,7 @@
 "bg-206-neg",
 "srcl",
 "src/resource/gradient.c",
-"206:(a < mid)",
+"208:(a < mid)",
 "(!(a < mid))",
 [
 "testGradient",
@@ -43739,7 +43581,7 @@
 "bg-207-del",
 "srcl",
 "src/resource/gradient.c",
-"207:scratch[k++] = stops[a++];",
+"209:scratch[k++] = stops[a++];",
 ";",
 [
 "testGradient",
@@ -43757,7 +43599,7 @@
 "bg-209-lt",
 "srcl",
 "src/resource/gradient.c",
-"209:<",
+"211:<",
 "<=",
 [
 "testGradient",
@@ -43775,7 +43617,7 @@
 "bg-209-neg",
 "srcl",
 "src/resource/gradient.c",
-"209:(b < hi)",
+"211:(b < hi)",
 "(!(b < hi))",
 [
 "testGradient",
@@ -43793,7 +43635,7 @@
 "bg-210-del",
 "srcl",
 "src/resource/gradient.c",
-"210:scratch[k++] = stops[b++];",
+"212:scratch[k++] = stops[b++];",
 ";",
 [
 "testGradient",
@@ -43811,7 +43653,7 @@
 "bg-213-del",
 "srcl",
 "src/resource/gradient.c",
-"213:memcpy(stops, scratch, count * sizeof *stops);",
+"215:memcpy(stops, scratch, count * sizeof *stops);",
 ";",
 [
 "testGradient",
@@ -43829,7 +43671,7 @@
 "bg-220-del",
 "srcl",
 "src/resource/gradient.c",
-"220:gshgeom_hash_u8(h, (uint8_t)paint->kind);",
+"222:gshgeom_hash_u8(h, (uint8_t)paint->kind);",
 ";",
 [
 "testGradient",
@@ -43847,7 +43689,7 @@
 "bg-220-hwu8",
 "srcl",
 "src/resource/gradient.c",
-"220:gshgeom_hash_u8(",
+"222:gshgeom_hash_u8(",
 "gshgeom_hash_u32(",
 [
 "testGradient",
@@ -43865,7 +43707,7 @@
 "bg-222-del",
 "srcl",
 "src/resource/gradient.c",
-"222:gshgeom_hash_f64(h, paint->rgba[k]);",
+"224:gshgeom_hash_f64(h, paint->rgba[k]);",
 ";",
 [
 "testGradient",
@@ -43883,7 +43725,7 @@
 "bg-224-del",
 "srcl",
 "src/resource/gradient.c",
-"224:gshscene_space_hash(h, &paint->space);",
+"226:gshscene_space_hash(h, &paint->space);",
 ";",
 [
 "testGradient",
@@ -43901,7 +43743,7 @@
 "bg-225-del",
 "srcl",
 "src/resource/gradient.c",
-"225:gshgeom_hash_u32(h, paint->entry);",
+"227:gshgeom_hash_u32(h, paint->entry);",
 ";",
 [
 "testGradient",
@@ -43919,7 +43761,7 @@
 "bg-225-hwu32",
 "srcl",
 "src/resource/gradient.c",
-"225:gshgeom_hash_u32(",
+"227:gshgeom_hash_u32(",
 "gshgeom_hash_u64(",
 [
 "testGradient",
@@ -43937,7 +43779,7 @@
 "bg-230-del",
 "srcl",
 "src/resource/gradient.c",
-"230:gshgeom_hash_init(&h);",
+"240:gshgeom_hash_init(&h);",
 ";",
 [
 "testGradient",
@@ -43955,7 +43797,7 @@
 "bg-231-del",
 "srcl",
 "src/resource/gradient.c",
-"231:gshgeom_hash_u32(&h, GRADIENT_FORMAT_VERSION);",
+"241:gshgeom_hash_u32(&h, GRADIENT_FORMAT_VERSION);",
 ";",
 [
 "testGradient",
@@ -43973,7 +43815,7 @@
 "bg-231-hwu32",
 "srcl",
 "src/resource/gradient.c",
-"231:gshgeom_hash_u32(",
+"241:gshgeom_hash_u32(",
 "gshgeom_hash_u64(",
 [
 "testGradient",
@@ -43991,7 +43833,7 @@
 "bg-232-del",
 "srcl",
 "src/resource/gradient.c",
-"232:gshgeom_hash_u32(&h, (uint32_t)GSHSCENE_RESOURCE_GRADIENT);",
+"242:gshgeom_hash_u32(&h, (uint32_t)GSHSCENE_RESOURCE_GRADIENT);",
 ";",
 [
 "testGradient",
@@ -44009,98 +43851,8 @@
 "bg-232-hwu32",
 "srcl",
 "src/resource/gradient.c",
-"232:gshgeom_hash_u32(",
+"242:gshgeom_hash_u32(",
 "gshgeom_hash_u64(",
-[
-"testGradient",
-"testColor_bound",
-"testDump",
-"testDump_sink",
-"fuzz-replay",
-"fuzz-render",
-"probe",
-"testStroke",
-"testImage_paint"
-]
-],
-[
-"bg-233-del",
-"srcl",
-"src/resource/gradient.c",
-"233:gshgeom_hash_u8(&h, (uint8_t)g->kind);",
-";",
-[
-"testGradient",
-"testColor_bound",
-"testDump",
-"testDump_sink",
-"fuzz-replay",
-"fuzz-render",
-"probe",
-"testStroke",
-"testImage_paint"
-]
-],
-[
-"bg-233-hwu8",
-"srcl",
-"src/resource/gradient.c",
-"233:gshgeom_hash_u8(",
-"gshgeom_hash_u32(",
-[
-"testGradient",
-"testColor_bound",
-"testDump",
-"testDump_sink",
-"fuzz-replay",
-"fuzz-render",
-"probe",
-"testStroke",
-"testImage_paint"
-]
-],
-[
-"bg-234-del",
-"srcl",
-"src/resource/gradient.c",
-"234:gshgeom_hash_u8(&h, (uint8_t)g->extend);",
-";",
-[
-"testGradient",
-"testColor_bound",
-"testDump",
-"testDump_sink",
-"fuzz-replay",
-"fuzz-render",
-"probe",
-"testStroke",
-"testImage_paint"
-]
-],
-[
-"bg-234-hwu8",
-"srcl",
-"src/resource/gradient.c",
-"234:gshgeom_hash_u8(",
-"gshgeom_hash_u32(",
-[
-"testGradient",
-"testColor_bound",
-"testDump",
-"testDump_sink",
-"fuzz-replay",
-"fuzz-render",
-"probe",
-"testStroke",
-"testImage_paint"
-]
-],
-[
-"bg-235-del",
-"srcl",
-"src/resource/gradient.c",
-"235:gshscene_space_hash(&h, &g->space);",
-";",
 [
 "testGradient",
 "testColor_bound",
@@ -44117,7 +43869,7 @@
 "bg-236-del",
 "srcl",
 "src/resource/gradient.c",
-"236:gshgeom_hash_u8(&h, (uint8_t)g->premultiplied);",
+"246:gshgeom_hash_u8(&h, (uint8_t)g->premultiplied);",
 ";",
 [
 "testGradient",
@@ -44135,7 +43887,7 @@
 "bg-236-hwu8",
 "srcl",
 "src/resource/gradient.c",
-"236:gshgeom_hash_u8(",
+"246:gshgeom_hash_u8(",
 "gshgeom_hash_u32(",
 [
 "testGradient",
@@ -44153,7 +43905,7 @@
 "bg-237-del",
 "srcl",
 "src/resource/gradient.c",
-"237:gshgeom_hash_u64(&h, gshgeom_map_hash(&g->map));",
+"247:gshgeom_hash_u64(&h, gshgeom_map_hash(&g->map));",
 ";",
 [
 "testGradient",
@@ -44171,7 +43923,7 @@
 "bg-237-hwu64",
 "srcl",
 "src/resource/gradient.c",
-"237:gshgeom_hash_u64(",
+"247:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testGradient",
@@ -44189,7 +43941,7 @@
 "bg-240-del",
 "srcl",
 "src/resource/gradient.c",
-"240:gshgeom_hash_f64(&h, g->p0[0]);",
+"250:gshgeom_hash_f64(&h, g->p0[0]);",
 ";",
 [
 "testGradient",
@@ -44207,7 +43959,7 @@
 "bg-241-del",
 "srcl",
 "src/resource/gradient.c",
-"241:gshgeom_hash_f64(&h, g->p0[1]);",
+"251:gshgeom_hash_f64(&h, g->p0[1]);",
 ";",
 [
 "testGradient",
@@ -44225,7 +43977,7 @@
 "bg-242-del",
 "srcl",
 "src/resource/gradient.c",
-"242:gshgeom_hash_f64(&h, g->p1[0]);",
+"252:gshgeom_hash_f64(&h, g->p1[0]);",
 ";",
 [
 "testGradient",
@@ -44243,7 +43995,7 @@
 "bg-243-del",
 "srcl",
 "src/resource/gradient.c",
-"243:gshgeom_hash_f64(&h, g->p1[1]);",
+"253:gshgeom_hash_f64(&h, g->p1[1]);",
 ";",
 [
 "testGradient",
@@ -44261,7 +44013,7 @@
 "bg-244-del",
 "srcl",
 "src/resource/gradient.c",
-"244:gshgeom_hash_f64(&h, g->d[0]);",
+"254:gshgeom_hash_f64(&h, g->d[0]);",
 ";",
 [
 "testGradient",
@@ -44279,7 +44031,7 @@
 "bg-245-del",
 "srcl",
 "src/resource/gradient.c",
-"245:gshgeom_hash_f64(&h, g->d[1]);",
+"255:gshgeom_hash_f64(&h, g->d[1]);",
 ";",
 [
 "testGradient",
@@ -44297,7 +44049,7 @@
 "bg-248-del",
 "srcl",
 "src/resource/gradient.c",
-"248:gshgeom_hash_f64(&h, g->c0[0]);",
+"258:gshgeom_hash_f64(&h, g->c0[0]);",
 ";",
 [
 "testGradient",
@@ -44315,7 +44067,7 @@
 "bg-249-del",
 "srcl",
 "src/resource/gradient.c",
-"249:gshgeom_hash_f64(&h, g->c0[1]);",
+"259:gshgeom_hash_f64(&h, g->c0[1]);",
 ";",
 [
 "testGradient",
@@ -44333,7 +44085,7 @@
 "bg-250-del",
 "srcl",
 "src/resource/gradient.c",
-"250:gshgeom_hash_f64(&h, g->r0);",
+"260:gshgeom_hash_f64(&h, g->r0);",
 ";",
 [
 "testGradient",
@@ -44351,7 +44103,7 @@
 "bg-251-del",
 "srcl",
 "src/resource/gradient.c",
-"251:gshgeom_hash_f64(&h, g->c1[0]);",
+"261:gshgeom_hash_f64(&h, g->c1[0]);",
 ";",
 [
 "testGradient",
@@ -44369,7 +44121,7 @@
 "bg-252-del",
 "srcl",
 "src/resource/gradient.c",
-"252:gshgeom_hash_f64(&h, g->c1[1]);",
+"262:gshgeom_hash_f64(&h, g->c1[1]);",
 ";",
 [
 "testGradient",
@@ -44387,7 +44139,7 @@
 "bg-253-del",
 "srcl",
 "src/resource/gradient.c",
-"253:gshgeom_hash_f64(&h, g->r1);",
+"263:gshgeom_hash_f64(&h, g->r1);",
 ";",
 [
 "testGradient",
@@ -44405,7 +44157,7 @@
 "bg-256-del",
 "srcl",
 "src/resource/gradient.c",
-"256:gshgeom_hash_f64(&h, g->center[0]);",
+"266:gshgeom_hash_f64(&h, g->center[0]);",
 ";",
 [
 "testGradient",
@@ -44423,7 +44175,7 @@
 "bg-257-del",
 "srcl",
 "src/resource/gradient.c",
-"257:gshgeom_hash_f64(&h, g->center[1]);",
+"267:gshgeom_hash_f64(&h, g->center[1]);",
 ";",
 [
 "testGradient",
@@ -44441,7 +44193,7 @@
 "bg-258-del",
 "srcl",
 "src/resource/gradient.c",
-"258:gshgeom_hash_u8(&h, (uint8_t)g->angle_unit);",
+"268:gshgeom_hash_u8(&h, (uint8_t)g->angle_unit);",
 ";",
 [
 "testGradient",
@@ -44459,7 +44211,7 @@
 "bg-258-hwu8",
 "srcl",
 "src/resource/gradient.c",
-"258:gshgeom_hash_u8(",
+"268:gshgeom_hash_u8(",
 "gshgeom_hash_u32(",
 [
 "testGradient",
@@ -44477,7 +44229,7 @@
 "bg-259-del",
 "srcl",
 "src/resource/gradient.c",
-"259:gshgeom_hash_f64(&h, g->a0);",
+"269:gshgeom_hash_f64(&h, g->a0);",
 ";",
 [
 "testGradient",
@@ -44495,7 +44247,7 @@
 "bg-260-del",
 "srcl",
 "src/resource/gradient.c",
-"260:gshgeom_hash_f64(&h, g->a1);",
+"270:gshgeom_hash_f64(&h, g->a1);",
 ";",
 [
 "testGradient",
@@ -44513,7 +44265,7 @@
 "bg-263-del",
 "srcl",
 "src/resource/gradient.c",
-"263:gshgeom_hash_u64(&h, (uint64_t)g->stop_count);",
+"273:gshgeom_hash_u64(&h, (uint64_t)g->stop_count);",
 ";",
 [
 "testGradient",
@@ -44531,7 +44283,7 @@
 "bg-263-hwu64",
 "srcl",
 "src/resource/gradient.c",
-"263:gshgeom_hash_u64(",
+"273:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testGradient",
@@ -44549,7 +44301,7 @@
 "bg-264-lt",
 "srcl",
 "src/resource/gradient.c",
-"264:<",
+"274:<",
 "<=",
 [
 "testGradient",
@@ -44567,7 +44319,7 @@
 "bg-265-del",
 "srcl",
 "src/resource/gradient.c",
-"265:gshgeom_hash_f64(&h, g->stops[i].offset);",
+"275:gshgeom_hash_f64(&h, g->stops[i].offset);",
 ";",
 [
 "testGradient",
@@ -44585,7 +44337,7 @@
 "bg-266-del",
 "srcl",
 "src/resource/gradient.c",
-"266:paint_hash(&h, &g->stops[i].color);",
+"276:paint_hash(&h, &g->stops[i].color);",
 ";",
 [
 "testGradient",
@@ -44603,7 +44355,7 @@
 "bg-272-eq",
 "srcl",
 "src/resource/gradient.c",
-"272:==",
+"282:==",
 "!=",
 [
 "testGradient",
@@ -44621,7 +44373,7 @@
 "bg-276-ne",
 "srcl",
 "src/resource/gradient.c",
-"276:im != b-",
+"286:im != b-",
 "im == b-",
 [
 "testGradient",
@@ -44639,7 +44391,7 @@
 "bg-276-or",
 "srcl",
 "src/resource/gradient.c",
-"276:||",
+"286:||",
 "&&",
 [
 "testGradient",
@@ -44657,7 +44409,7 @@
 "bg-276-ne2",
 "srcl",
 "src/resource/gradient.c",
-"276:nd != b-",
+"286:nd != b-",
 "nd == b-",
 [
 "testGradient",
@@ -44675,7 +44427,7 @@
 "bg-276-neg",
 "srcl",
 "src/resource/gradient.c",
-"276:(a->dim != b->dim || a->kind != b->kind)",
+"286:(a->dim != b->dim || a->kind != b->kind)",
 "(!(a->dim != b->dim || a->kind != b->kind))",
 [
 "testGradient",
@@ -44693,7 +44445,7 @@
 "bg-281-neg",
 "srcl",
 "src/resource/gradient.c",
-"281:(!same_bits(a->m[i][j], b->m[i][j]))",
+"291:(!same_bits(a->m[i][j], b->m[i][j]))",
 "(!(!same_bits(a->m[i][j], b->m[i][j])))",
 [
 "testGradient",
@@ -44711,7 +44463,7 @@
 "bg-285-neg",
 "srcl",
 "src/resource/gradient.c",
-"285:(!same_bits(a->t[i], b->t[i]))",
+"295:(!same_bits(a->t[i], b->t[i]))",
 "(!(!same_bits(a->t[i], b->t[i])))",
 [
 "testGradient",
@@ -44729,7 +44481,7 @@
 "bg-293-ne",
 "srcl",
 "src/resource/gradient.c",
-"293:nd != b-",
+"303:nd != b-",
 "nd == b-",
 [
 "testGradient",
@@ -44747,7 +44499,7 @@
 "bg-293-ne2",
 "srcl",
 "src/resource/gradient.c",
-"293:ry != b-",
+"303:ry != b-",
 "ry == b-",
 [
 "testGradient",
@@ -44765,7 +44517,7 @@
 "bg-293-neg",
 "srcl",
 "src/resource/gradient.c",
-"293:(a->kind != b->kind || a->entry != b->entry || !gshscene_space_equal(&a->space, &b->space))",
+"303:(a->kind != b->kind || a->entry != b->entry || !gshscene_space_equal(&a->space, &b->space))",
 "(!(a->kind != b->kind || a->entry != b->entry || !gshscene_space_equal(&a->space, &b->space)))",
 [
 "testGradient",
@@ -44783,7 +44535,7 @@
 "bg-296-lt",
 "srcl",
 "src/resource/gradient.c",
-"296:<",
+"306:<",
 "<=",
 [
 "testGradient",
@@ -44801,80 +44553,8 @@
 "bg-297-neg",
 "srcl",
 "src/resource/gradient.c",
-"297:(!same_bits(a->rgba[k], b->rgba[k]))",
+"307:(!same_bits(a->rgba[k], b->rgba[k]))",
 "(!(!same_bits(a->rgba[k], b->rgba[k])))",
-[
-"testGradient",
-"testColor_bound",
-"testDump",
-"testDump_sink",
-"fuzz-replay",
-"fuzz-render",
-"probe",
-"testStroke",
-"testImage_paint"
-]
-],
-[
-"bg-307-ne",
-"srcl",
-"src/resource/gradient.c",
-"307:>kind != b->ki",
-">kind == b->ki",
-[
-"testGradient",
-"testColor_bound",
-"testDump",
-"testDump_sink",
-"fuzz-replay",
-"fuzz-render",
-"probe",
-"testStroke",
-"testImage_paint"
-]
-],
-[
-"bg-307-ne2",
-"srcl",
-"src/resource/gradient.c",
-"307:xtend != b->ex",
-"xtend == b->ex",
-[
-"testGradient",
-"testColor_bound",
-"testDump",
-"testDump_sink",
-"fuzz-replay",
-"fuzz-render",
-"probe",
-"testStroke",
-"testImage_paint"
-]
-],
-[
-"bg-307-ne3",
-"srcl",
-"src/resource/gradient.c",
-"307:ed != b-",
-"ed == b-",
-[
-"testGradient",
-"testColor_bound",
-"testDump",
-"testDump_sink",
-"fuzz-replay",
-"fuzz-render",
-"probe",
-"testStroke",
-"testImage_paint"
-]
-],
-[
-"bg-308-ne",
-"srcl",
-"src/resource/gradient.c",
-"308:!=",
-"==",
 [
 "testGradient",
 "testColor_bound",
@@ -44891,7 +44571,7 @@
 "bg-309-ne",
 "srcl",
 "src/resource/gradient.c",
-"309:!=",
+"320:!=",
 "==",
 [
 "testGradient",
@@ -44909,7 +44589,7 @@
 "bg-316-lt",
 "srcl",
 "src/resource/gradient.c",
-"316:<",
+"327:<",
 "<=",
 [
 "testGradient",
@@ -44927,7 +44607,7 @@
 "bg-317-neg",
 "srcl",
 "src/resource/gradient.c",
-"317:(!same_bits(ga[i], gb[i]))",
+"328:(!same_bits(ga[i], gb[i]))",
 "(!(!same_bits(ga[i], gb[i])))",
 [
 "testGradient",
@@ -44945,7 +44625,7 @@
 "bg-321-lt",
 "srcl",
 "src/resource/gradient.c",
-"321:<",
+"332:<",
 "<=",
 [
 "testGradient",
@@ -44963,7 +44643,7 @@
 "bg-322-or",
 "srcl",
 "src/resource/gradient.c",
-"322:||",
+"333:||",
 "&&",
 [
 "testGradient",
@@ -44981,7 +44661,7 @@
 "bg-322-neg",
 "srcl",
 "src/resource/gradient.c",
-"322:(!same_bits(a->stops[i].offset, b->stops[i].offset) || !paint_same(&a->stops[i].color, &b->stops[i].color))",
+"333:(!same_bits(a->stops[i].offset, b->stops[i].offset) || !paint_same(&a->stops[i].color, &b->stops[i].color))",
 "(!(!same_bits(a->stops[i].offset, b->stops[i].offset) || !paint_same(&a->stops[i].color, &b->stops[i].color)))",
 [
 "testGradient",
@@ -44999,7 +44679,7 @@
 "bg-334-neg",
 "srcl",
 "src/resource/gradient.c",
-"334:(!resource)",
+"345:(!resource)",
 "(!(!resource))",
 [
 "testGradient",
@@ -45017,7 +44697,7 @@
 "bg-337-neg",
 "srcl",
 "src/resource/gradient.c",
-"337:(g->stop_count)",
+"348:(g->stop_count)",
 "(!(g->stop_count))",
 [
 "testGradient",
@@ -45035,7 +44715,7 @@
 "bg-338-del",
 "srcl",
 "src/resource/gradient.c",
-"338:resource->u.gradient.stops = gshscene_alloc(&store->alloc, g->stop_count * sizeof(GSHSCENE_Gradient_Stop));",
+"349:resource->u.gradient.stops = gshscene_alloc(&store->alloc, g->stop_count * sizeof(GSHSCENE_Gradient_Stop));",
 ";",
 [
 "testGradient",
@@ -45053,7 +44733,7 @@
 "bg-340-del",
 "srcl",
 "src/resource/gradient.c",
-"340:gshscene_store_discard_resource(resource);",
+"351:gshscene_store_discard_resource(resource);",
 ";",
 [
 "testGradient",
@@ -45071,7 +44751,7 @@
 "bg-343-del",
 "srcl",
 "src/resource/gradient.c",
-"343:memcpy(resource->u.gradient.stops, g->stops, g->stop_count * sizeof(GSHSCENE_Gradient_Stop));",
+"354:memcpy(resource->u.gradient.stops, g->stops, g->stop_count * sizeof(GSHSCENE_Gradient_Stop));",
 ";",
 [
 "testGradient",
@@ -45089,7 +44769,7 @@
 "bg-345-del",
 "srcl",
 "src/resource/gradient.c",
-"345:resource->u.gradient.g = *g;",
+"356:resource->u.gradient.g = *g;",
 ";",
 [
 "testGradient",
@@ -45107,7 +44787,7 @@
 "bg-346-del",
 "srcl",
 "src/resource/gradient.c",
-"346:resource->u.gradient.g.stops = resource->u.gradient.stops;",
+"357:resource->u.gradient.g.stops = resource->u.gradient.stops;",
 ";",
 [
 "testGradient",
@@ -45125,7 +44805,7 @@
 "bg-347-lt",
 "srcl",
 "src/resource/gradient.c",
-"347:<",
+"358:<",
 "<=",
 [
 "testGradient",
@@ -45143,7 +44823,7 @@
 "bg-349-eq",
 "srcl",
 "src/resource/gradient.c",
-"349:==",
+"360:==",
 "!=",
 [
 "testGradient",
@@ -45161,7 +44841,7 @@
 "bg-349-neg",
 "srcl",
 "src/resource/gradient.c",
-"349:(p->kind == GSHSCENE_PAINT_FOREGROUND)",
+"360:(p->kind == GSHSCENE_PAINT_FOREGROUND)",
 "(!(p->kind == GSHSCENE_PAINT_FOREGROUND))",
 [
 "testGradient",
@@ -45179,7 +44859,7 @@
 "bg-350-del",
 "srcl",
 "src/resource/gradient.c",
-"350:resource->u.gradient.foreground = 1;",
+"361:resource->u.gradient.foreground = 1;",
 ";",
 [
 "testGradient",
@@ -45197,7 +44877,7 @@
 "bg-351-eq",
 "srcl",
 "src/resource/gradient.c",
-"351:==",
+"362:==",
 "!=",
 [
 "testGradient",
@@ -45215,7 +44895,7 @@
 "bg-351-and",
 "srcl",
 "src/resource/gradient.c",
-"351:&&",
+"362:&&",
 "||",
 [
 "testGradient",
@@ -45233,7 +44913,7 @@
 "bg-351-neg",
 "srcl",
 "src/resource/gradient.c",
-"351:(p->kind == GSHSCENE_PAINT_PALETTE && p->entry + 1u > resource->u.gradient.palette_need)",
+"362:(p->kind == GSHSCENE_PAINT_PALETTE && p->entry + 1u > resource->u.gradient.palette_need)",
 "(!(p->kind == GSHSCENE_PAINT_PALETTE && p->entry + 1u > resource->u.gradient.palette_need))",
 [
 "testGradient",
@@ -45251,7 +44931,7 @@
 "bg-352-del",
 "srcl",
 "src/resource/gradient.c",
-"352:resource->u.gradient.palette_need = p->entry + 1u;",
+"363:resource->u.gradient.palette_need = p->entry + 1u;",
 ";",
 [
 "testGradient",
@@ -45269,7 +44949,7 @@
 "bg-365-and",
 "srcl",
 "src/resource/gradient.c",
-"365:&&",
+"376:&&",
 "||",
 [
 "testGradient",
@@ -45287,7 +44967,7 @@
 "bg-365-neg",
 "srcl",
 "src/resource/gradient.c",
-"365:(!store || !gradient || !out || (gradient->stop_count && !gradient->stops))",
+"376:(!store || !gradient || !out || (gradient->stop_count && !gradient->stops))",
 "(!(!store || !gradient || !out || (gradient->stop_count && !gradient->stops)))",
 [
 "testGradient",
@@ -45305,7 +44985,7 @@
 "bg-366-ret",
 "srcl",
 "src/resource/gradient.c",
-"366:GSHSCENE_ERR_INVALID",
+"377:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testGradient",
@@ -45323,7 +45003,7 @@
 "bg-369-gt",
 "srcl",
 "src/resource/gradient.c",
-"369:nt > st",
+"380:nt > st",
 "nt >= st",
 [
 "testGradient",
@@ -45341,7 +45021,7 @@
 "bg-369-or",
 "srcl",
 "src/resource/gradient.c",
-"369:||",
+"380:||",
 "&&",
 [
 "testGradient",
@@ -45359,7 +45039,7 @@
 "bg-369-gt2",
 "srcl",
 "src/resource/gradient.c",
-"369:nt > GS",
+"380:nt > GS",
 "nt >= GS",
 [
 "testGradient",
@@ -45377,7 +45057,7 @@
 "bg-369-neg",
 "srcl",
 "src/resource/gradient.c",
-"369:(count > store->limits.max_resource_elements || count > GSHSCENE_GRADIENT_STOPS_MAX)",
+"380:(count > store->limits.max_resource_elements || count > GSHSCENE_GRADIENT_STOPS_MAX)",
 "(!(count > store->limits.max_resource_elements || count > GSHSCENE_GRADIENT_STOPS_MAX))",
 [
 "testGradient",
@@ -45395,7 +45075,7 @@
 "bg-370-ret",
 "srcl",
 "src/resource/gradient.c",
-"370:GSHSCENE_ERR_LIMIT",
+"381:GSHSCENE_ERR_LIMIT",
 "GSHSCENE_ERR_INVALID",
 [
 "testGradient",
@@ -45413,7 +45093,7 @@
 "bg-373-neg",
 "srcl",
 "src/resource/gradient.c",
-"373:(count)",
+"384:(count)",
 "(!(count))",
 [
 "testGradient",
@@ -45431,7 +45111,7 @@
 "bg-375-del",
 "srcl",
 "src/resource/gradient.c",
-"375:stops = gshscene_alloc(&store->alloc, 2 * count * sizeof *stops);",
+"386:stops = gshscene_alloc(&store->alloc, 2 * count * sizeof *stops);",
 ";",
 [
 "testGradient",
@@ -45449,7 +45129,7 @@
 "bg-382-eq",
 "srcl",
 "src/resource/gradient.c",
-"382:==",
+"393:==",
 "!=",
 [
 "testGradient",
@@ -45467,7 +45147,7 @@
 "bg-382-and",
 "srcl",
 "src/resource/gradient.c",
-"382:&&",
+"393:&&",
 "||",
 [
 "testGradient",
@@ -45485,7 +45165,7 @@
 "bg-382-neg",
 "srcl",
 "src/resource/gradient.c",
-"382:(result == GSHSCENE_OK && !limited(&g))",
+"393:(result == GSHSCENE_OK && !limited(&g))",
 "(!(result == GSHSCENE_OK && !limited(&g)))",
 [
 "testGradient",
@@ -45503,7 +45183,7 @@
 "bg-385-eq",
 "srcl",
 "src/resource/gradient.c",
-"385:==",
+"396:==",
 "!=",
 [
 "testGradient",
@@ -45521,7 +45201,7 @@
 "bg-385-neg",
 "srcl",
 "src/resource/gradient.c",
-"385:(result == GSHSCENE_OK)",
+"396:(result == GSHSCENE_OK)",
 "(!(result == GSHSCENE_OK))",
 [
 "testGradient",
@@ -45539,7 +45219,7 @@
 "bg-386-del",
 "srcl",
 "src/resource/gradient.c",
-"386:sort_stops(stops, count ? stops + count : NULL, count);",
+"397:sort_stops(stops, count ? stops + count : NULL, count);",
 ";",
 [
 "testGradient",
@@ -45557,7 +45237,7 @@
 "bg-391-del",
 "srcl",
 "src/resource/gradient.c",
-"391:gshscene_free(&store->alloc, stops);",
+"402:gshscene_free(&store->alloc, stops);",
 ";",
 [
 "testGradient",
@@ -45575,7 +45255,7 @@
 "bg-396-ne",
 "srcl",
 "src/resource/gradient.c",
-"396:!=",
+"407:!=",
 "==",
 [
 "testGradient",
@@ -45593,7 +45273,7 @@
 "bg-396-neg",
 "srcl",
 "src/resource/gradient.c",
-"396:(!resource || !out || resource->kind != GSHSCENE_RESOURCE_GRADIENT)",
+"407:(!resource || !out || resource->kind != GSHSCENE_RESOURCE_GRADIENT)",
 "(!(!resource || !out || resource->kind != GSHSCENE_RESOURCE_GRADIENT))",
 [
 "testGradient",
@@ -45611,7 +45291,7 @@
 "bg-397-ret",
 "srcl",
 "src/resource/gradient.c",
-"397:GSHSCENE_ERR_INVALID",
+"408:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testGradient",
@@ -45629,7 +45309,7 @@
 "bg-406-wd",
 "srcl",
 "src/resource/gradient.c",
-"406:%s=%016llx %0",
+"417:%s=%016llx %0",
 "%s=%llx %0",
 [
 "testGradient",
@@ -45647,26 +45327,8 @@
 "bg-406-wd2",
 "srcl",
 "src/resource/gradient.c",
-"406:lx %016llx\", ",
+"417:lx %016llx\", ",
 "lx %llx\", ",
-[
-"testGradient",
-"testColor_bound",
-"testDump",
-"testDump_sink",
-"fuzz-replay",
-"fuzz-render",
-"probe",
-"testStroke",
-"testImage_paint"
-]
-],
-[
-"bg-411-str",
-"srcl",
-"src/resource/gradient.c",
-"411:, \"grad",
-", \"Zrad",
 [
 "testGradient",
 "testColor_bound",
@@ -45683,7 +45345,7 @@
 "bg-420-eq",
 "srcl",
 "src/resource/gradient.c",
-"420:==",
+"433:==",
 "!=",
 [
 "testGradient",
@@ -45701,7 +45363,7 @@
 "bg-420-del",
 "srcl",
 "src/resource/gradient.c",
-"420:w = fputs(\"linear\", out) == EOF ? -1 : 0;",
+"433:w = fputs(\"linear\", out) == EOF ? -1 : 0;",
 ";",
 [
 "testGradient",
@@ -45719,7 +45381,7 @@
 "bg-420-str",
 "srcl",
 "src/resource/gradient.c",
-"420:l",
+"433:l",
 "Z",
 [
 "testGradient",
@@ -45737,7 +45399,7 @@
 "bg-421-ge",
 "srcl",
 "src/resource/gradient.c",
-"421:>=",
+"434:>=",
 ">",
 [
 "testGradient",
@@ -45755,7 +45417,7 @@
 "bg-421-neg",
 "srcl",
 "src/resource/gradient.c",
-"421:(w >= 0)",
+"434:(w >= 0)",
 "(!(w >= 0))",
 [
 "testGradient",
@@ -45773,7 +45435,7 @@
 "bg-422-del",
 "srcl",
 "src/resource/gradient.c",
-"422:w = dump_xy(out, \"p0\", g->p0);",
+"435:w = dump_xy(out, \"p0\", g->p0);",
 ";",
 [
 "testGradient",
@@ -45791,7 +45453,7 @@
 "bg-422-str",
 "srcl",
 "src/resource/gradient.c",
-"422:, \"p0\",",
+"435:, \"p0\",",
 ", \"Z0\",",
 [
 "testGradient",
@@ -45809,7 +45471,7 @@
 "bg-424-neg",
 "srcl",
 "src/resource/gradient.c",
-"424:(w >= 0)",
+"437:(w >= 0)",
 "(!(w >= 0))",
 [
 "testGradient",
@@ -45827,7 +45489,7 @@
 "bg-425-del",
 "srcl",
 "src/resource/gradient.c",
-"425:w = dump_xy(out, \"p1\", g->p1);",
+"438:w = dump_xy(out, \"p1\", g->p1);",
 ";",
 [
 "testGradient",
@@ -45845,7 +45507,7 @@
 "bg-425-str",
 "srcl",
 "src/resource/gradient.c",
-"425:, \"p1\",",
+"438:, \"p1\",",
 ", \"Z1\",",
 [
 "testGradient",
@@ -45863,7 +45525,7 @@
 "bg-427-neg",
 "srcl",
 "src/resource/gradient.c",
-"427:(w >= 0)",
+"440:(w >= 0)",
 "(!(w >= 0))",
 [
 "testGradient",
@@ -45881,7 +45543,7 @@
 "bg-428-del",
 "srcl",
 "src/resource/gradient.c",
-"428:w = dump_xy(out, \"d\", g->d);",
+"441:w = dump_xy(out, \"d\", g->d);",
 ";",
 [
 "testGradient",
@@ -45899,7 +45561,7 @@
 "bg-428-str",
 "srcl",
 "src/resource/gradient.c",
-"428:, \"d\", ",
+"441:, \"d\", ",
 ", \"Z\", ",
 [
 "testGradient",
@@ -45917,7 +45579,7 @@
 "bg-432-eq",
 "srcl",
 "src/resource/gradient.c",
-"432:==",
+"445:==",
 "!=",
 [
 "testGradient",
@@ -45935,7 +45597,7 @@
 "bg-432-del",
 "srcl",
 "src/resource/gradient.c",
-"432:w = fputs(\"radial\", out) == EOF ? -1 : 0;",
+"445:w = fputs(\"radial\", out) == EOF ? -1 : 0;",
 ";",
 [
 "testGradient",
@@ -45953,7 +45615,7 @@
 "bg-432-str",
 "srcl",
 "src/resource/gradient.c",
-"432:r",
+"445:r",
 "Z",
 [
 "testGradient",
@@ -45971,7 +45633,7 @@
 "bg-433-ge",
 "srcl",
 "src/resource/gradient.c",
-"433:>=",
+"446:>=",
 ">",
 [
 "testGradient",
@@ -45989,7 +45651,7 @@
 "bg-433-neg",
 "srcl",
 "src/resource/gradient.c",
-"433:(w >= 0)",
+"446:(w >= 0)",
 "(!(w >= 0))",
 [
 "testGradient",
@@ -46007,7 +45669,7 @@
 "bg-434-del",
 "srcl",
 "src/resource/gradient.c",
-"434:w = dump_xy(out, \"c0\", g->c0);",
+"447:w = dump_xy(out, \"c0\", g->c0);",
 ";",
 [
 "testGradient",
@@ -46025,7 +45687,7 @@
 "bg-434-str",
 "srcl",
 "src/resource/gradient.c",
-"434:, \"c0\",",
+"447:, \"c0\",",
 ", \"Z0\",",
 [
 "testGradient",
@@ -46043,7 +45705,7 @@
 "bg-436-neg",
 "srcl",
 "src/resource/gradient.c",
-"436:(w >= 0)",
+"449:(w >= 0)",
 "(!(w >= 0))",
 [
 "testGradient",
@@ -46061,7 +45723,7 @@
 "bg-437-del",
 "srcl",
 "src/resource/gradient.c",
-"437:w = fprintf(out, \" r0=%016llx\", HEX(gshgeom_f64_bits(g->r0)));",
+"450:w = fprintf(out, \" r0=%016llx\", HEX(gshgeom_f64_bits(g->r0)));",
 ";",
 [
 "testGradient",
@@ -46079,7 +45741,7 @@
 "bg-437-wd",
 "srcl",
 "src/resource/gradient.c",
-"437:%016llx",
+"450:%016llx",
 "%llx",
 [
 "testGradient",
@@ -46097,7 +45759,7 @@
 "bg-439-neg",
 "srcl",
 "src/resource/gradient.c",
-"439:(w >= 0)",
+"452:(w >= 0)",
 "(!(w >= 0))",
 [
 "testGradient",
@@ -46115,7 +45777,7 @@
 "bg-440-del",
 "srcl",
 "src/resource/gradient.c",
-"440:w = dump_xy(out, \"c1\", g->c1);",
+"453:w = dump_xy(out, \"c1\", g->c1);",
 ";",
 [
 "testGradient",
@@ -46133,7 +45795,7 @@
 "bg-440-str",
 "srcl",
 "src/resource/gradient.c",
-"440:, \"c1\",",
+"453:, \"c1\",",
 ", \"Z1\",",
 [
 "testGradient",
@@ -46151,7 +45813,7 @@
 "bg-442-neg",
 "srcl",
 "src/resource/gradient.c",
-"442:(w >= 0)",
+"455:(w >= 0)",
 "(!(w >= 0))",
 [
 "testGradient",
@@ -46169,7 +45831,7 @@
 "bg-443-del",
 "srcl",
 "src/resource/gradient.c",
-"443:w = fprintf(out, \" r1=%016llx\", HEX(gshgeom_f64_bits(g->r1)));",
+"456:w = fprintf(out, \" r1=%016llx\", HEX(gshgeom_f64_bits(g->r1)));",
 ";",
 [
 "testGradient",
@@ -46187,7 +45849,7 @@
 "bg-447-eq",
 "srcl",
 "src/resource/gradient.c",
-"447:==",
+"460:==",
 "!=",
 [
 "testGradient",
@@ -46205,7 +45867,7 @@
 "bg-447-del",
 "srcl",
 "src/resource/gradient.c",
-"447:w = fputs(\"sweep\", out) == EOF ? -1 : 0;",
+"460:w = fputs(\"sweep\", out) == EOF ? -1 : 0;",
 ";",
 [
 "testGradient",
@@ -46223,7 +45885,7 @@
 "bg-447-str",
 "srcl",
 "src/resource/gradient.c",
-"447:s(\"swee",
+"460:s(\"swee",
 "s(\"Zwee",
 [
 "testGradient",
@@ -46241,7 +45903,7 @@
 "bg-448-ge",
 "srcl",
 "src/resource/gradient.c",
-"448:>=",
+"461:>=",
 ">",
 [
 "testGradient",
@@ -46259,7 +45921,7 @@
 "bg-448-neg",
 "srcl",
 "src/resource/gradient.c",
-"448:(w >= 0)",
+"461:(w >= 0)",
 "(!(w >= 0))",
 [
 "testGradient",
@@ -46277,7 +45939,7 @@
 "bg-449-del",
 "srcl",
 "src/resource/gradient.c",
-"449:w = dump_xy(out, \"c\", g->center);",
+"462:w = dump_xy(out, \"c\", g->center);",
 ";",
 [
 "testGradient",
@@ -46295,7 +45957,7 @@
 "bg-449-str",
 "srcl",
 "src/resource/gradient.c",
-"449:, \"c\", ",
+"462:, \"c\", ",
 ", \"Z\", ",
 [
 "testGradient",
@@ -46313,7 +45975,7 @@
 "bg-451-neg",
 "srcl",
 "src/resource/gradient.c",
-"451:(w >= 0)",
+"464:(w >= 0)",
 "(!(w >= 0))",
 [
 "testGradient",
@@ -46331,7 +45993,7 @@
 "bg-452-wd",
 "srcl",
 "src/resource/gradient.c",
-"452:a0=%016llx a1",
+"465:a0=%016llx a1",
 "a0=%llx a1",
 [
 "testGradient",
@@ -46349,7 +46011,7 @@
 "bg-452-wd2",
 "srcl",
 "src/resource/gradient.c",
-"452:a1=%016llx\", ",
+"465:a1=%016llx\", ",
 "a1=%llx\", ",
 [
 "testGradient",
@@ -46367,7 +46029,7 @@
 "bg-457-or",
 "srcl",
 "src/resource/gradient.c",
-"457:||",
+"470:||",
 "&&",
 [
 "testGradient",
@@ -46385,7 +46047,7 @@
 "bg-457-eq",
 "srcl",
 "src/resource/gradient.c",
-"457:==",
+"470:==",
 "!=",
 [
 "testGradient",
@@ -46403,7 +46065,7 @@
 "bg-457-neg",
 "srcl",
 "src/resource/gradient.c",
-"457:(w < 0 || fputc('\\n', out) == EOF)",
+"470:(w < 0 || fputc('\\n', out) == EOF)",
 "(!(w < 0 || fputc('\\n', out) == EOF))",
 [
 "testGradient",
@@ -46421,7 +46083,7 @@
 "bg-460-lt",
 "srcl",
 "src/resource/gradient.c",
-"460:<",
+"473:<",
 "<=",
 [
 "testGradient",
@@ -46439,7 +46101,7 @@
 "bg-462-str",
 "srcl",
 "src/resource/gradient.c",
-"462:, \"s %0",
+"475:, \"s %0",
 ", \"Z %0",
 [
 "testGradient",
@@ -46457,7 +46119,7 @@
 "bg-462-wd",
 "srcl",
 "src/resource/gradient.c",
-"462:\"s %016llx pa",
+"475:\"s %016llx pa",
 "\"s %llx pa",
 [
 "testGradient",
@@ -46475,7 +46137,7 @@
 "bg-462-wd2",
 "srcl",
 "src/resource/gradient.c",
-"462:%u %016llx %0",
+"475:%u %016llx %0",
 "%u %llx %0",
 [
 "testGradient",
@@ -46493,7 +46155,7 @@
 "bg-462-wd3",
 "srcl",
 "src/resource/gradient.c",
-"462:lx %016llx %0",
+"475:lx %016llx %0",
 "lx %llx %0",
 [
 "testGradient",
@@ -46511,7 +46173,7 @@
 "bg-462-wd4",
 "srcl",
 "src/resource/gradient.c",
-"462:lx %016llx %0",
+"475:lx %016llx %0",
 "lx %llx %0",
 [
 "testGradient",
@@ -46529,7 +46191,7 @@
 "bg-462-wd5",
 "srcl",
 "src/resource/gradient.c",
-"462:lx %016llx sp",
+"475:lx %016llx sp",
 "lx %llx sp",
 [
 "testGradient",
@@ -46547,7 +46209,7 @@
 "bg-477-ne",
 "srcl",
 "src/resource/gradient.c",
-"477:!=",
+"490:!=",
 "==",
 [
 "testGradient",
@@ -46565,7 +46227,7 @@
 "bg-478-and",
 "srcl",
 "src/resource/gradient.c",
-"478:&&",
+"491:&&",
 "||",
 [
 "testGradient",
@@ -46583,7 +46245,7 @@
 "bg-478-ne",
 "srcl",
 "src/resource/gradient.c",
-"478:!=",
+"491:!=",
 "==",
 [
 "testGradient",
@@ -46601,7 +46263,7 @@
 "bg-479-ne",
 "srcl",
 "src/resource/gradient.c",
-"479:!=",
+"492:!=",
 "==",
 [
 "testGradient",
@@ -46619,7 +46281,7 @@
 "bg-483-lt",
 "srcl",
 "src/resource/gradient.c",
-"483:<",
+"496:<",
 "<=",
 [
 "testGradient",
@@ -46637,7 +46299,7 @@
 "bg-483-neg",
 "srcl",
 "src/resource/gradient.c",
-"483:(capacity < g->stop_count || (g->stop_count && !out))",
+"496:(capacity < g->stop_count || (g->stop_count && !out))",
 "(!(capacity < g->stop_count || (g->stop_count && !out)))",
 [
 "testGradient",
@@ -46655,7 +46317,7 @@
 "bg-484-ret",
 "srcl",
 "src/resource/gradient.c",
-"484:GSHSCENE_ERR_INVALID",
+"497:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testGradient",
@@ -46673,7 +46335,7 @@
 "bg-487-and",
 "srcl",
 "src/resource/gradient.c",
-"487:&&",
+"500:&&",
 "||",
 [
 "testGradient",
@@ -46691,7 +46353,7 @@
 "bg-487-or",
 "srcl",
 "src/resource/gradient.c",
-"487:||",
+"500:||",
 "&&",
 [
 "testGradient",
@@ -46709,7 +46371,7 @@
 "bg-487-gt",
 "srcl",
 "src/resource/gradient.c",
-"487:ed > pa",
+"500:ed > pa",
 "ed >= pa",
 [
 "testGradient",
@@ -46727,7 +46389,7 @@
 "bg-487-neg",
 "srcl",
 "src/resource/gradient.c",
-"487:(gradient->u.gradient.palette_need && (!palette || gradient->u.gradient.palette_need > palette->u.palette.count))",
+"500:(gradient->u.gradient.palette_need && (!palette || gradient->u.gradient.palette_need > palette->u.palette.count))",
 "(!(gradient->u.gradient.palette_need && (!palette || gradient->u.gradient.palette_need > palette->u.palette.count)))",
 [
 "testGradient",
@@ -46745,7 +46407,7 @@
 "bg-491-lt",
 "srcl",
 "src/resource/gradient.c",
-"491:<",
+"504:<",
 "<=",
 [
 "testGradient",
@@ -46763,7 +46425,7 @@
 "bg-494-ne",
 "srcl",
 "src/resource/gradient.c",
-"494:!=",
+"507:!=",
 "==",
 [
 "testGradient",
@@ -46781,7 +46443,7 @@
 "bg-494-neg",
 "srcl",
 "src/resource/gradient.c",
-"494:(r != GSHSCENE_OK)",
+"507:(r != GSHSCENE_OK)",
 "(!(r != GSHSCENE_OK))",
 [
 "testGradient",
@@ -46799,7 +46461,7 @@
 "bg-498-del",
 "srcl",
 "src/resource/gradient.c",
-"498:out[i].offset = g->stops[i].offset;",
+"511:out[i].offset = g->stops[i].offset;",
 ";",
 [
 "testGradient",
@@ -46817,7 +46479,7 @@
 "bg-500-del",
 "srcl",
 "src/resource/gradient.c",
-"500:out[i].rgba[3] = c.rgba[3];",
+"513:out[i].rgba[3] = c.rgba[3];",
 ";",
 [
 "testGradient",
@@ -46835,7 +46497,7 @@
 "bg-502-neg",
 "srcl",
 "src/resource/gradient.c",
-"502:(out_space)",
+"515:(out_space)",
 "(!(out_space))",
 [
 "testGradient",
@@ -46853,7 +46515,7 @@
 "bg-517-ne",
 "srcl",
 "src/resource/gradient.c",
-"517:!=",
+"530:!=",
 "==",
 [
 "testGradient",
@@ -46871,7 +46533,7 @@
 "bg-517-eq",
 "srcl",
 "src/resource/gradient.c",
-"517:n) == GS",
+"530:n) == GS",
 "n) != GS",
 [
 "testGradient",
@@ -46889,26 +46551,8 @@
 "bg-517-eq2",
 "srcl",
 "src/resource/gradient.c",
-"517:gn == 0;",
+"530:gn == 0;",
 "gn != 0;",
-[
-"testGradient",
-"testColor_bound",
-"testDump",
-"testDump_sink",
-"fuzz-replay",
-"fuzz-render",
-"probe",
-"testStroke",
-"testImage_paint"
-]
-],
-[
-"bg-522-ne",
-"srcl",
-"src/resource/gradient.c",
-"522:!=",
-"==",
 [
 "testGradient",
 "testColor_bound",
@@ -46925,7 +46569,7 @@
 "bg-525-eq",
 "srcl",
 "src/resource/gradient.c",
-"525:0] == 0.",
+"544:0] == 0.",
 "0] != 0.",
 [
 "testGradient",
@@ -46943,7 +46587,7 @@
 "bg-525-and",
 "srcl",
 "src/resource/gradient.c",
-"525:&&",
+"544:&&",
 "||",
 [
 "testGradient",
@@ -46961,7 +46605,7 @@
 "bg-525-eq2",
 "srcl",
 "src/resource/gradient.c",
-"525:1] == 0.",
+"544:1] == 0.",
 "1] != 0.",
 [
 "testGradient",
@@ -46979,7 +46623,7 @@
 "bg-525-neg",
 "srcl",
 "src/resource/gradient.c",
-"525:(g->d[0] == 0.0 && g->d[1] == 0.0)",
+"544:(g->d[0] == 0.0 && g->d[1] == 0.0)",
 "(!(g->d[0] == 0.0 && g->d[1] == 0.0))",
 [
 "testGradient",
@@ -46997,7 +46641,7 @@
 "bg-526-eq",
 "srcl",
 "src/resource/gradient.c",
-"526:0] == g-",
+"545:0] == g-",
 "0] != g-",
 [
 "testGradient",
@@ -47015,7 +46659,7 @@
 "bg-526-and",
 "srcl",
 "src/resource/gradient.c",
-"526:&&",
+"545:&&",
 "||",
 [
 "testGradient",
@@ -47033,7 +46677,7 @@
 "bg-526-eq2",
 "srcl",
 "src/resource/gradient.c",
-"526:1] == g-",
+"545:1] == g-",
 "1] != g-",
 [
 "testGradient",
@@ -47051,7 +46695,7 @@
 "bg-526-neg",
 "srcl",
 "src/resource/gradient.c",
-"526:(g->p0[0] == g->p1[0] && g->p0[1] == g->p1[1])",
+"545:(g->p0[0] == g->p1[0] && g->p0[1] == g->p1[1])",
 "(!(g->p0[0] == g->p1[0] && g->p0[1] == g->p1[1]))",
 [
 "testGradient",
@@ -47069,7 +46713,7 @@
 "bg-537-eq",
 "srcl",
 "src/resource/gradient.c",
-"537:n) == GS",
+"556:n) == GS",
 "n) != GS",
 [
 "testGradient",
@@ -47087,7 +46731,7 @@
 "bg-537-and",
 "srcl",
 "src/resource/gradient.c",
-"537:&&",
+"556:&&",
 "||",
 [
 "testGradient",
@@ -47105,7 +46749,7 @@
 "bg-537-eq2",
 "srcl",
 "src/resource/gradient.c",
-"537:gn == 0)",
+"556:gn == 0)",
 "gn != 0)",
 [
 "testGradient",
@@ -47123,7 +46767,7 @@
 "bg-537-neg",
 "srcl",
 "src/resource/gradient.c",
-"537:(gshgeom_orient3d(o, b, c, d, &sign) == GSHGEOM_OK && sign == 0)",
+"556:(gshgeom_orient3d(o, b, c, d, &sign) == GSHGEOM_OK && sign == 0)",
 "(!(gshgeom_orient3d(o, b, c, d, &sign) == GSHGEOM_OK && sign == 0))",
 [
 "testGradient",
@@ -47141,7 +46785,7 @@
 "bg-543-eq",
 "srcl",
 "src/resource/gradient.c",
-"543:0] == g-",
+"562:0] == g-",
 "0] != g-",
 [
 "testGradient",
@@ -47159,7 +46803,7 @@
 "bg-543-eq2",
 "srcl",
 "src/resource/gradient.c",
-"543:1] == g-",
+"562:1] == g-",
 "1] != g-",
 [
 "testGradient",
@@ -47177,7 +46821,7 @@
 "bg-543-eq3",
 "srcl",
 "src/resource/gradient.c",
-"543:r0 == g-",
+"562:r0 == g-",
 "r0 != g-",
 [
 "testGradient",
@@ -47195,7 +46839,7 @@
 "bg-543-neg",
 "srcl",
 "src/resource/gradient.c",
-"543:(g->c0[0] == g->c1[0] && g->c0[1] == g->c1[1] && g->r0 == g->r1)",
+"562:(g->c0[0] == g->c1[0] && g->c0[1] == g->c1[1] && g->r0 == g->r1)",
 "(!(g->c0[0] == g->c1[0] && g->c0[1] == g->c1[1] && g->r0 == g->r1))",
 [
 "testGradient",
@@ -47213,7 +46857,7 @@
 "bg-548-and",
 "srcl",
 "src/resource/gradient.c",
-"548:&&",
+"567:&&",
 "||",
 [
 "testGradient",
@@ -47231,7 +46875,7 @@
 "bg-548-eq",
 "srcl",
 "src/resource/gradient.c",
-"548:==",
+"567:==",
 "!=",
 [
 "testGradient",
@@ -47249,7 +46893,7 @@
 "bg-548-neg",
 "srcl",
 "src/resource/gradient.c",
-"548:(repeats && g->a0 == g->a1)",
+"567:(repeats && g->a0 == g->a1)",
 "(!(repeats && g->a0 == g->a1))",
 [
 "testGradient",
@@ -47267,7 +46911,7 @@
 "bg-553-ge",
 "srcl",
 "src/resource/gradient.c",
-"553:>=",
+"572:>=",
 ">",
 [
 "testGradient",
@@ -47285,7 +46929,7 @@
 "bg-553-eq",
 "srcl",
 "src/resource/gradient.c",
-"553:==",
+"572:==",
 "!=",
 [
 "testGradient",
@@ -47303,7 +46947,7 @@
 "bg-558-ne",
 "srcl",
 "src/resource/gradient.c",
-"558:!=",
+"577:!=",
 "==",
 [
 "testGradient",
@@ -47321,7 +46965,7 @@
 "bg-558-neg",
 "srcl",
 "src/resource/gradient.c",
-"558:(!item || item->kind != GSHSCENE_ITEM_FILL || !item->paint.resource)",
+"577:(!item || item->kind != GSHSCENE_ITEM_FILL || !item->paint.resource)",
 "(!(!item || item->kind != GSHSCENE_ITEM_FILL || !item->paint.resource))",
 [
 "testGradient",
@@ -47339,7 +46983,7 @@
 "bg-561-eq",
 "srcl",
 "src/resource/gradient.c",
-"561:==",
+"580:==",
 "!=",
 [
 "testGradient",
@@ -47357,7 +47001,7 @@
 "bg-561-neg",
 "srcl",
 "src/resource/gradient.c",
-"561:(item->paint.kind == GSHSCENE_PAINT_PATTERN)",
+"580:(item->paint.kind == GSHSCENE_PAINT_PATTERN)",
 "(!(item->paint.kind == GSHSCENE_PAINT_PATTERN))",
 [
 "testGradient",
@@ -47375,7 +47019,7 @@
 "bg-564-eq",
 "srcl",
 "src/resource/gradient.c",
-"564:==",
+"583:==",
 "!=",
 [
 "testGradient",
@@ -47393,7 +47037,7 @@
 "bg-564-neg",
 "srcl",
 "src/resource/gradient.c",
-"564:(item->paint.kind == GSHSCENE_PAINT_HATCH)",
+"583:(item->paint.kind == GSHSCENE_PAINT_HATCH)",
 "(!(item->paint.kind == GSHSCENE_PAINT_HATCH))",
 [
 "testGradient",
@@ -47411,7 +47055,7 @@
 "bg-570-eq",
 "srcl",
 "src/resource/gradient.c",
-"570:.kind == GSHSC",
+"589:.kind == GSHSC",
 ".kind != GSHSC",
 [
 "testGradient",
@@ -47429,7 +47073,7 @@
 "bg-570-eq2",
 "srcl",
 "src/resource/gradient.c",
-"570:>kind == GSHSC",
+"589:>kind == GSHSC",
 ">kind != GSHSC",
 [
 "testGradient",
@@ -47447,7 +47091,7 @@
 "bg-570-neg",
 "srcl",
 "src/resource/gradient.c",
-"570:(item->paint.kind == GSHSCENE_PAINT_GRADIENT && item->paint.resource->kind == GSHSCENE_RESOURCE_GRADIENT)",
+"589:(item->paint.kind == GSHSCENE_PAINT_GRADIENT && item->paint.resource->kind == GSHSCENE_RESOURCE_GRADIENT)",
 "(!(item->paint.kind == GSHSCENE_PAINT_GRADIENT && item->paint.resource->kind == GSHSCENE_RESOURCE_GRADIENT))",
 [
 "testGradient",
@@ -47465,7 +47109,7 @@
 "bg-571-del",
 "srcl",
 "src/resource/gradient.c",
-"571:g = &item->paint.resource->u.gradient.g;",
+"590:g = &item->paint.resource->u.gradient.g;",
 ";",
 [
 "testGradient",
@@ -47483,7 +47127,7 @@
 "bg-573-eq",
 "srcl",
 "src/resource/gradient.c",
-"573:.kind == GSHSC",
+"592:.kind == GSHSC",
 ".kind != GSHSC",
 [
 "testGradient",
@@ -47501,7 +47145,7 @@
 "bg-573-eq2",
 "srcl",
 "src/resource/gradient.c",
-"573:>kind == GSHSC",
+"592:>kind == GSHSC",
 ">kind != GSHSC",
 [
 "testGradient",
@@ -47519,7 +47163,7 @@
 "bg-573-neg",
 "srcl",
 "src/resource/gradient.c",
-"573:(item->paint.kind == GSHSCENE_PAINT_IMAGE && item->paint.resource->kind == GSHSCENE_RESOURCE_IMAGE_PAINT)",
+"592:(item->paint.kind == GSHSCENE_PAINT_IMAGE && item->paint.resource->kind == GSHSCENE_RESOURCE_IMAGE_PAINT)",
 "(!(item->paint.kind == GSHSCENE_PAINT_IMAGE && item->paint.resource->kind == GSHSCENE_RESOURCE_IMAGE_PAINT))",
 [
 "testGradient",
@@ -47537,7 +47181,7 @@
 "bg-578-and",
 "srcl",
 "src/resource/gradient.c",
-"578:&&",
+"597:&&",
 "||",
 [
 "testGradient",
@@ -47555,7 +47199,7 @@
 "bg-580-lt",
 "srcl",
 "src/resource/gradient.c",
-"580:<",
+"599:<",
 "<=",
 [
 "testGradient",
@@ -47573,7 +47217,7 @@
 "bg-580-and",
 "srcl",
 "src/resource/gradient.c",
-"580:&&",
+"599:&&",
 "||",
 [
 "testGradient",
@@ -47591,7 +47235,7 @@
 "bg-581-del",
 "srcl",
 "src/resource/gradient.c",
-"581:not_invertible = gshscene_map_singular(&instance_maps[i]);",
+"600:not_invertible = gshscene_map_singular(&instance_maps[i]);",
 ";",
 [
 "testGradient",
@@ -47609,7 +47253,7 @@
 "bg-583-neg",
 "srcl",
 "src/resource/gradient.c",
-"583:(not_invertible)",
+"602:(not_invertible)",
 "(!(not_invertible))",
 [
 "testGradient",
@@ -47627,7 +47271,7 @@
 "bg-586-and",
 "srcl",
 "src/resource/gradient.c",
-"586:&&",
+"605:&&",
 "||",
 [
 "testGradient",
@@ -59166,7 +58810,7 @@
 "bg-202-lt",
 "srcl",
 "src/resource/gradient.c",
-"202:(a < mi",
+"204:(a < mi",
 "(a <= mi",
 [
 "testGradient",
@@ -61230,52 +60874,6 @@
 ]
 ],
 [
-"bl-268-del",
-"srcl",
-"src/list/list.c",
-"268:gshscene_resource_release(item->group.soft_mask);",
-";",
-[
-"testBytes",
-"testCore",
-"testStore",
-"testScene_limits",
-"testOrder",
-"testList",
-"testColor",
-"testDump",
-"testComposite",
-"testPaint_scene",
-"testEmit",
-"testPalette",
-"testGradient",
-"testColor_bound",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"testImage_paint",
-"testMask"
-]
-],
-[
-"cs-134-neg",
-"srcl",
-"src/paint/color_space.c",
-"134:(!color)",
-"(!(!color))",
-[
-"testColor",
-"testColor_bound",
-"testList",
-"testNode",
-"testPaint_scene",
-"testScene_dump",
-"testPlane",
-"testImage_paint"
-]
-],
-[
 "df-370-ne",
 "srcl",
 "src/scene/diff.c",
@@ -61360,24 +60958,6 @@
 ]
 ],
 [
-"ed-247-del",
-"srcl",
-"src/scene/edit.c",
-"247:gshscene_version_release(edit->base);",
-";",
-[
-"testEdit",
-"testScene",
-"testNode",
-"testPaint_scene",
-"fuzz-replay",
-"testPalette",
-"testPlane",
-"testPlaceholder",
-"testImage_paint"
-]
-],
-[
 "ed-258-del",
 "srcl",
 "src/scene/edit.c",
@@ -61396,407 +60976,11 @@
 ]
 ],
 [
-"em-136-neg",
-"srcl",
-"src/scene/emit.c",
-"136:(gshscene_group_pushes(p, walk->context))",
-"(!(gshscene_group_pushes(p, walk->context)))",
-[
-"testEmit",
-"testScene_limits",
-"testVersion",
-"testDiff",
-"testOrder",
-"testPaint_scene",
-"testPalette",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"testImage_paint"
-]
-],
-[
-"em-139-neg",
-"srcl",
-"src/scene/emit.c",
-"139:(p->soft_mask)",
-"(!(p->soft_mask))",
-[
-"testEmit",
-"testScene_limits",
-"testVersion",
-"testDiff",
-"testOrder",
-"testPaint_scene",
-"testPalette",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"testImage_paint"
-]
-],
-[
-"em-185-eq",
-"srcl",
-"src/scene/emit.c",
-"185:==",
-"!=",
-[
-"testEmit",
-"testScene_limits",
-"testVersion",
-"testDiff",
-"testOrder",
-"testPaint_scene",
-"testPalette",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"testImage_paint"
-]
-],
-[
-"em-187-eq",
-"srcl",
-"src/scene/emit.c",
-"187:==",
-"!=",
-[
-"testEmit",
-"testScene_limits",
-"testVersion",
-"testDiff",
-"testOrder",
-"testPaint_scene",
-"testPalette",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"testImage_paint"
-]
-],
-[
-"em-192-eq",
-"srcl",
-"src/scene/emit.c",
-"192:==",
-"!=",
-[
-"testEmit",
-"testScene_limits",
-"testVersion",
-"testDiff",
-"testOrder",
-"testPaint_scene",
-"testPalette",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"testImage_paint"
-]
-],
-[
-"em-192-neg",
-"srcl",
-"src/scene/emit.c",
-"192:(result == GSHSCENE_OK)",
-"(!(result == GSHSCENE_OK))",
-[
-"testEmit",
-"testScene_limits",
-"testVersion",
-"testDiff",
-"testOrder",
-"testPaint_scene",
-"testPalette",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"testImage_paint"
-]
-],
-[
-"lf-299-del",
-"srcl",
-"src/list/fixed.c",
-"299:p.rgba[3] = fixed_value(alpha, bits);",
-";",
-[
-"testPalette",
-"testGradient",
-"testPlane",
-"testPlaceholder",
-"fuzz-replay",
-"testImage_paint"
-]
-],
-[
-"lf-303-eq",
-"srcl",
-"src/list/fixed.c",
-"303:==",
-"!=",
-[
-"testPalette",
-"testGradient",
-"testPlane",
-"testPlaceholder",
-"fuzz-replay",
-"testImage_paint"
-]
-],
-[
-"lf-337-del",
-"srcl",
-"src/list/fixed.c",
-"337:p.rgba[3] = fixed_value(alpha, bits);",
-";",
-[
-"testPalette",
-"testGradient",
-"testPlane",
-"testPlaceholder",
-"fuzz-replay",
-"testImage_paint"
-]
-],
-[
-"nd-144-del",
-"srcl",
-"src/scene/node.c",
-"144:gshgeom_map_identity(2, &node->clip_map);",
-";",
-[
-"testNode",
-"testDiff",
-"testEdit",
-"testScene",
-"testScene_dump",
-"testVersion",
-"testPaint_scene",
-"testOrder",
-"testEmit",
-"testPalette",
-"testGradient",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"testImage_paint"
-]
-],
-[
-"nd-156-ne",
-"srcl",
-"src/scene/node.c",
-"156:!=",
-"==",
-[
-"testNode",
-"testDiff",
-"testEdit",
-"testScene",
-"testScene_dump",
-"testVersion",
-"testPaint_scene",
-"testOrder",
-"testEmit",
-"testPalette",
-"testGradient",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"testImage_paint"
-]
-],
-[
-"nd-157-ne",
-"srcl",
-"src/scene/node.c",
-"157:!=",
-"==",
-[
-"testNode",
-"testDiff",
-"testEdit",
-"testScene",
-"testScene_dump",
-"testVersion",
-"testPaint_scene",
-"testOrder",
-"testEmit",
-"testPalette",
-"testGradient",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"testImage_paint"
-]
-],
-[
-"nd-159-ne",
-"srcl",
-"src/scene/node.c",
-"159:!=",
-"==",
-[
-"testNode",
-"testDiff",
-"testEdit",
-"testScene",
-"testScene_dump",
-"testVersion",
-"testPaint_scene",
-"testOrder",
-"testEmit",
-"testPalette",
-"testGradient",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"testImage_paint"
-]
-],
-[
-"nd-182-ne",
-"srcl",
-"src/scene/node.c",
-"182:!=",
-"==",
-[
-"testNode",
-"testDiff",
-"testEdit",
-"testScene",
-"testScene_dump",
-"testVersion",
-"testPaint_scene",
-"testOrder",
-"testEmit",
-"testPalette",
-"testGradient",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"testImage_paint"
-]
-],
-[
-"nd-182-neg",
-"srcl",
-"src/scene/node.c",
-"182:(!resource || resource->store != store)",
-"(!(!resource || resource->store != store))",
-[
-"testNode",
-"testDiff",
-"testEdit",
-"testScene",
-"testScene_dump",
-"testVersion",
-"testPaint_scene",
-"testOrder",
-"testEmit",
-"testPalette",
-"testGradient",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"testImage_paint"
-]
-],
-[
-"nd-182-or",
-"srcl",
-"src/scene/node.c",
-"182:||",
-"&&",
-[
-"testNode",
-"testDiff",
-"testEdit",
-"testScene",
-"testScene_dump",
-"testVersion",
-"testPaint_scene",
-"testOrder",
-"testEmit",
-"testPalette",
-"testGradient",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"testImage_paint"
-]
-],
-[
-"nd-183-ret",
-"srcl",
-"src/scene/node.c",
-"183:GSHSCENE_ERR_INVALID",
-"GSHSCENE_ERR_LIMIT",
-[
-"testNode",
-"testDiff",
-"testEdit",
-"testScene",
-"testScene_dump",
-"testVersion",
-"testPaint_scene",
-"testOrder",
-"testEmit",
-"testPalette",
-"testGradient",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"testImage_paint"
-]
-],
-[
 "nd-185-and.2",
 "srcl",
 "src/scene/node.c",
 "185:&&",
 "||",
-[
-"testNode",
-"testDiff",
-"testEdit",
-"testScene",
-"testScene_dump",
-"testVersion",
-"testPaint_scene",
-"testOrder",
-"testEmit",
-"testPalette",
-"testGradient",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"testImage_paint"
-]
-],
-[
-"nd-241-del",
-"srcl",
-"src/scene/node.c",
-"241:node.soft_mask = canonical.soft_mask;",
-";",
 [
 "testNode",
 "testDiff",
@@ -62117,70 +61301,11 @@
 ]
 ],
 [
-"sc-90-del",
-"srcl",
-"src/scene/scene.c",
-"90:nodes[0] = root;",
-";",
-[
-"testScene",
-"testEdit",
-"testScene_limits",
-"testDiff",
-"testEmit",
-"testPaint_scene",
-"fuzz-replay",
-"testPalette",
-"testPlane",
-"testPlaceholder",
-"testImage_paint"
-]
-],
-[
-"sc-92-del",
-"srcl",
-"src/scene/scene.c",
-"92:gshscene_color_init(&foreground);",
-";",
-[
-"testScene",
-"testEdit",
-"testScene_limits",
-"testDiff",
-"testEmit",
-"testPaint_scene",
-"fuzz-replay",
-"testPalette",
-"testPlane",
-"testPlaceholder",
-"testImage_paint"
-]
-],
-[
 "va-187-ne.2",
 "srcl",
 "src/scene/validate.c",
 "187:!=",
 "==",
-[
-"testScene",
-"testScene_limits",
-"testEdit",
-"testPaint_scene",
-"fuzz-replay",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"testImage_paint"
-]
-],
-[
-"va-195-del",
-"srcl",
-"src/scene/validate.c",
-"195:m->occ = 1;",
-";",
 [
 "testScene",
 "testScene_limits",
@@ -62206,94 +61331,6 @@
 "testEdit",
 "testPaint_scene",
 "fuzz-replay",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"testImage_paint"
-]
-],
-[
-"va-54-str",
-"srcl",
-"src/scene/validate.c",
-"54:n \"cycl",
-"n \"Zycl",
-[
-"testScene",
-"testScene_limits",
-"testEdit",
-"testPaint_scene",
-"fuzz-replay",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"testImage_paint"
-]
-],
-[
-"vs-270-lt",
-"srcl",
-"src/scene/version.c",
-"270:<",
-"<=",
-[
-"testVersion",
-"testScene_dump",
-"testScene",
-"testEmit",
-"testDiff",
-"testPaint_scene",
-"testOrder",
-"testPalette",
-"testGradient",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"testImage_paint"
-]
-],
-[
-"vs-271-wd",
-"srcl",
-"src/scene/version.c",
-"271:%016llx",
-"%llx",
-[
-"testVersion",
-"testScene_dump",
-"testScene",
-"testEmit",
-"testDiff",
-"testPaint_scene",
-"testOrder",
-"testPalette",
-"testGradient",
-"testGroup_fields",
-"testStroke",
-"testPlane",
-"testPlaceholder",
-"testImage_paint"
-]
-],
-[
-"vs-307-wd2",
-"srcl",
-"src/scene/version.c",
-"307:th=%016llx\", ",
-"th=%llx\", ",
-[
-"testVersion",
-"testScene_dump",
-"testScene",
-"testEmit",
-"testDiff",
-"testPaint_scene",
-"testOrder",
-"testPalette",
-"testGradient",
 "testGroup_fields",
 "testStroke",
 "testPlane",

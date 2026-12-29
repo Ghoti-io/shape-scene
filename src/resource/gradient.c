@@ -152,7 +152,8 @@ static GSHSCENE_Result canonical(const GSHSCENE_Store * store, const GSHSCENE_Gr
     default:
       return GSHSCENE_ERR_INVALID;
   }
-  if (in->extend >= (uint32_t)GSHSCENE_EXTEND_COUNT || in->premultiplied > 1u) {
+  if (in->extend_start >= (uint32_t)GSHSCENE_EXTEND_COUNT || in->extend_end >= (uint32_t)GSHSCENE_EXTEND_COUNT ||
+      in->premultiplied > 1u) {
     return GSHSCENE_ERR_INVALID;
   }
   /* A valid 3D map is a map this resource does not carry: UNSUPPORTED, as every 3D map of the waist is, but decided after every
@@ -165,7 +166,8 @@ static GSHSCENE_Result canonical(const GSHSCENE_Store * store, const GSHSCENE_Gr
   if (result != GSHSCENE_OK) {
     return result;
   }
-  out->extend = in->extend;
+  out->extend_start = in->extend_start;
+  out->extend_end = in->extend_end;
   out->space = in->space;
   out->premultiplied = in->premultiplied;
   int target = gshscene_color_space_is_target(&in->space);
@@ -225,13 +227,21 @@ static void paint_hash(GSHGEOM_Hash * h, const GSHSCENE_Paint * paint) {
   gshgeom_hash_u32(h, paint->entry);
 }
 
+/**
+ * The hash's one byte for the two ends: the mode itself (0 to 3) where they agree, and `4 + 4 start + end` (5 to 18)
+ * where they differ, so that no two pairs share a byte.
+ */
+static uint8_t extend_code(const GSHSCENE_Gradient * g) {
+  return (uint8_t)(g->extend_start == g->extend_end ? g->extend_start : 4u + 4u * g->extend_start + g->extend_end);
+}
+
 static uint64_t content_hash(const GSHSCENE_Gradient * g) {
   GSHGEOM_Hash h;
   gshgeom_hash_init(&h);
   gshgeom_hash_u32(&h, GRADIENT_FORMAT_VERSION);
   gshgeom_hash_u32(&h, (uint32_t)GSHSCENE_RESOURCE_GRADIENT);
   gshgeom_hash_u8(&h, (uint8_t)g->kind);
-  gshgeom_hash_u8(&h, (uint8_t)g->extend);
+  gshgeom_hash_u8(&h, extend_code(g));
   gshscene_space_hash(&h, &g->space);
   gshgeom_hash_u8(&h, (uint8_t)g->premultiplied);
   gshgeom_hash_u64(&h, gshgeom_map_hash(&g->map));
@@ -304,7 +314,8 @@ static int paint_same(const GSHSCENE_Paint * a, const GSHSCENE_Paint * b) {
 int gshscene_gradient_matches(const GSHSCENE_Resource * resource, const void * source) {
   const GSHSCENE_Gradient * a = &resource->u.gradient.g;
   const GSHSCENE_Gradient * b = (const GSHSCENE_Gradient *)source;
-  if (a->kind != b->kind || a->extend != b->extend || a->premultiplied != b->premultiplied ||
+  if (a->kind != b->kind || a->extend_start != b->extend_start || a->extend_end != b->extend_end ||
+      a->premultiplied != b->premultiplied ||
       a->angle_unit != b->angle_unit || !gshscene_space_equal(&a->space, &b->space) || !map_same(&a->map, &b->map) ||
       a->stop_count != b->stop_count) {
     return 0;
@@ -408,8 +419,10 @@ static int dump_xy(FILE * out, const char * name, const double xy[2]) {
 
 int gshscene_gradient_dump(const GSHSCENE_Resource * resource, FILE * out) {
   const GSHSCENE_Gradient * g = &resource->u.gradient.g;
-  if (fprintf(out, "gradient kind=%u extend=%u space=", (unsigned)g->kind, (unsigned)g->extend) < 0 ||
-      gshscene_space_dump(out, &g->space) < 0 ||
+  /* One number where the ends agree, `start,end` where they differ. */
+  if (fprintf(out, "gradient kind=%u extend=%u", (unsigned)g->kind, (unsigned)g->extend_start) < 0 ||
+      (g->extend_end != g->extend_start && fprintf(out, ",%u", (unsigned)g->extend_end) < 0) ||
+      fputs(" space=", out) == EOF || gshscene_space_dump(out, &g->space) < 0 ||
       fprintf(out, " premul=%u map=%016llx stops=%llu\n", (unsigned)g->premultiplied, HEX(gshgeom_map_hash(&g->map)),
           HEX(g->stop_count)) < 0) {
     return -1;
@@ -517,9 +530,15 @@ int gshscene_map_singular(const GSHGEOM_Map * map) {
   return map->dim != 0 && gshgeom_orient2d(o, a, b, &sign) == GSHGEOM_OK && sign == 0;
 }
 
+/** Whether either end repeats or reflects the line (G5, G9, G10). */
+static int either_repeats(const GSHSCENE_Gradient * g) {
+  return g->extend_start == GSHSCENE_EXTEND_REPEAT || g->extend_start == GSHSCENE_EXTEND_REFLECT ||
+      g->extend_end == GSHSCENE_EXTEND_REPEAT || g->extend_end == GSHSCENE_EXTEND_REFLECT;
+}
+
 /** G10: whether the gradient draws nothing wherever it is. */
 int gshscene_gradient_degenerate(const GSHSCENE_Gradient * g) {
-  int repeats = g->extend != GSHSCENE_EXTEND_PAD;
+  int repeats = either_repeats(g);
   switch (g->kind) {
     case GSHSCENE_GRADIENT_LINEAR: {
       if (g->d[0] == 0.0 && g->d[1] == 0.0) {

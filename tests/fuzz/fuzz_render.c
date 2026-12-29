@@ -554,7 +554,7 @@ static const GSHSCENE_Resource * gradient_from(Scene * s, unsigned k) {
     g.center[0] = g.center[1] = 24;
     g.angle_unit = GSHGEOM_ANGLE_TURNS;
     g.a1 = k == 2 ? 1.0 : 0.0;
-    g.extend = k == 4 ? GSHSCENE_EXTEND_REPEAT : GSHSCENE_EXTEND_PAD;
+    g.extend_start = g.extend_end = k == 4 ? GSHSCENE_EXTEND_REPEAT : GSHSCENE_EXTEND_PAD;
   }
   if (k == 5) {
     stops[0].color.kind = GSHSCENE_PAINT_PALETTE;
@@ -604,7 +604,8 @@ static const GSHSCENE_Resource * gradient_built(Scene * s, Input * in) {
     g.angle_unit = (k >> 3) % GSHGEOM_ANGLE_UNIT_COUNT;
   }
   uint8_t f = next(in);
-  g.extend = f % GSHSCENE_EXTEND_COUNT;
+  g.extend_start = f & 0x40 ? (uint32_t)GSHSCENE_EXTEND_NONE : (uint32_t)(f % 3);
+  g.extend_end = f & 0x80 ? (uint32_t)GSHSCENE_EXTEND_NONE : (uint32_t)(f % 3);
   g.premultiplied = (f >> 2) & 1u;
   if (f & 8) {
     g.space.primaries = GCOL_PRIMARIES_SRGB;

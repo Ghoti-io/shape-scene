@@ -194,7 +194,8 @@ typedef struct GSHSCENE_Gradient_Stop_Fixed {
 /** @brief A gradient in integers (see the file comment). */
 typedef struct GSHSCENE_Gradient_Fixed {
   uint32_t kind;          ///< ::GSHSCENE_FIXED_GRADIENT_LINEAR, `_RADIAL` or `_SWEEP`.
-  uint32_t extend;        ///< 0 pad, 1 repeat, 2 reflect (`GSHSCENE_Extend`).
+  uint32_t extend_start;  ///< Below the first stop: 0 pad, 1 repeat, 2 reflect, 3 none (`GSHSCENE_Extend`).
+  uint32_t extend_end;    ///< Above the last stop: the same values.
   uint32_t bits;          ///< The fraction bits of @p v, at most ::GSHSCENE_FIXED_MAX_BITS.
   int32_t v[6];           ///< The geometry (see the table); the values a kind does not use are zero.
   uint32_t primaries;     ///< A `GCOL_Primaries` value: sRGB, Adobe RGB, Display P3 or BT.2020.

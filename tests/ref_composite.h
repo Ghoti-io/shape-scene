@@ -779,21 +779,27 @@ inline void g_line(const std::vector<GStop> & stops, int premul, double t, doubl
 }
 
 /** G4, G5: the interpolant at t; false where nothing is drawn. */
-inline bool g_extended(const std::vector<GStop> & stops, int extend, int premul, double t, double out[4]) {
+inline bool g_extended(const std::vector<GStop> & stops, int extend_start, int extend_end, int premul, double t,
+    double out[4]) {
   size_t n = stops.size();
   if (n == 0) {
     out[0] = out[1] = out[2] = out[3] = 0.0;
     return true;
   }
+  double o0 = stops.front().offset, o1 = stops.back().offset, period = o1 - o0;
+  auto repeats = [](int e) { return e == GSHSCENE_EXTEND_REPEAT || e == GSHSCENE_EXTEND_REFLECT; };
+  if (n >= 2 && period == 0.0 && (repeats(extend_start) || repeats(extend_end))) {
+    return false;
+  }
+  int extend = t < o0 ? extend_start : extend_end;  // the mode of the side t is on, where it is past an end
+  if ((t < o0 || t > o1) && extend == GSHSCENE_EXTEND_NONE) {
+    return false;
+  }
   if (n == 1) {
     g_interpolant(stops[0], premul, out);
     return true;
   }
-  double o0 = stops.front().offset, o1 = stops.back().offset, period = o1 - o0;
   if (period == 0.0) {
-    if (extend != GSHSCENE_EXTEND_PAD) {
-      return false;
-    }
     g_interpolant(t < o0 ? stops.front() : stops.back(), premul, out);
     return true;
   }
@@ -817,7 +823,7 @@ inline bool g_extended(const std::vector<GStop> & stops, int extend, int premul,
  * The gradient's straight color at target point (qx, qy) (G6 to G12), in doubles: the chain's maps (target first,
  * gradient last), the stops already resolved into the interpolation space (sorted), the paint's alpha.
  */
-inline GPoint gradient_at(int kind, const double geom[6], int unit, int extend, int premul,
+inline GPoint gradient_at(int kind, const double geom[6], int unit, int extend_start, int extend_end, int premul,
     const std::vector<GStop> & stops, const std::vector<GMap> & chain, double qx, double qy, double alpha) {
   GPoint r;
   for (const GMap & m : chain) {
@@ -872,9 +878,12 @@ inline GPoint gradient_at(int kind, const double geom[6], int unit, int extend, 
         w[nw++] = lo;
       }
     }
+    double o0 = stops.empty() ? 0.0 : stops.front().offset, o1 = stops.empty() ? 0.0 : stops.back().offset;
     bool found = false;
     for (int i = 0; i < nw && !found; i++) {
-      if (r0 + w[i] * dr > 0.0) {
+      bool painted = stops.empty() || (!(w[i] < o0 && extend_start == GSHSCENE_EXTEND_NONE) &&
+          !(w[i] > o1 && extend_end == GSHSCENE_EXTEND_NONE));
+      if (painted && r0 + w[i] * dr > 0.0) {
         t = w[i];
         found = true;
       }
@@ -904,8 +913,13 @@ inline GPoint gradient_at(int kind, const double geom[6], int unit, int extend, 
     }
     double a0 = geom[2], a1 = geom[3];
     if (a0 == a1) {
-      if (extend != GSHSCENE_EXTEND_PAD) {
+      auto repeats = [](int e) { return e == GSHSCENE_EXTEND_REPEAT || e == GSHSCENE_EXTEND_REFLECT; };
+      if (repeats(extend_start) || repeats(extend_end)) {
         r.reason = 2;
+        return r;
+      }
+      if ((theta < a0 ? extend_start : extend_end) == GSHSCENE_EXTEND_NONE) {
+        r.reason = 1;
         return r;
       }
       double c[4] = {0, 0, 0, 0};
@@ -923,8 +937,14 @@ inline GPoint gradient_at(int kind, const double geom[6], int unit, int extend, 
   }
   {
     double c[4];
-    if (!g_extended(stops, extend, premul, t, c)) {
-      r.reason = 2;
+    if (!g_extended(stops, extend_start, extend_end, premul, t, c)) {
+      // Past an end that is not extended (1, as outside the cone), or a gradient that draws nothing anywhere (2).
+      bool past = !stops.empty() && ((t < stops.front().offset && extend_start == GSHSCENE_EXTEND_NONE) ||
+          (t > stops.back().offset && extend_end == GSHSCENE_EXTEND_NONE));
+      auto repeats = [](int e) { return e == GSHSCENE_EXTEND_REPEAT || e == GSHSCENE_EXTEND_REFLECT; };
+      bool nowhere = stops.size() >= 2 && stops.front().offset == stops.back().offset &&
+          (repeats(extend_start) || repeats(extend_end));
+      r.reason = past && !nowhere ? 1 : 2;
       return r;
     }
     r.drawn = 1;

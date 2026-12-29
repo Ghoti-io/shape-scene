@@ -22,6 +22,7 @@
 #include "../scene_helpers.h"
 #include "../alloc_tracker.h"
 
+#include <set>
 #include <ghoti.io/shape-scene/fixed.h>
 
 #include <cmath>
@@ -151,7 +152,7 @@ Desc sweep(double cx, double cy, uint32_t unit, double a0, double a1) {
 Desc gen_linear() {
   Desc d = linear(0, 0, 10, 0, 1, 3);
   d.g.map = translate(1.5, -2.25);
-  d.g.extend = GSHSCENE_EXTEND_REPEAT;
+  d.g.extend_start = d.g.extend_end = GSHSCENE_EXTEND_REPEAT;
   d.g.space = linear_srgb_space();
   d.g.premultiplied = 1;
   d.stop(1.0, spaced(1.0, 0.5, 0.25, 1.0, srgb_space()))
@@ -170,7 +171,7 @@ Desc gen_radial() {
 
 Desc gen_sweep() {
   Desc d = sweep(3.0, -4.0, GSHGEOM_ANGLE_DEGREES, 90.0, 450.0);
-  d.g.extend = GSHSCENE_EXTEND_REFLECT;
+  d.g.extend_start = d.g.extend_end = GSHSCENE_EXTEND_REFLECT;
   d.g.space = p3_gamma();
   d.stop(0.25, spaced(0.5, 0.25, 1.0, 1.0, adobe_gamma()));
   return d;
@@ -211,7 +212,8 @@ TEST(GradientValues, ThePinnedValuesArePinned) {
   EXPECT_EQ((int)GSHSCENE_EXTEND_PAD, 0);
   EXPECT_EQ((int)GSHSCENE_EXTEND_REPEAT, 1);
   EXPECT_EQ((int)GSHSCENE_EXTEND_REFLECT, 2);
-  EXPECT_EQ((int)GSHSCENE_EXTEND_COUNT, 3);
+  EXPECT_EQ((int)GSHSCENE_EXTEND_NONE, 3);
+  EXPECT_EQ((int)GSHSCENE_EXTEND_COUNT, 4);
   EXPECT_EQ(GSHSCENE_BYTES_PER_STOP, 96u);
   EXPECT_EQ(GSHSCENE_FIXED_GRADIENT_LINEAR, (unsigned)GSHSCENE_GRADIENT_LINEAR);
   EXPECT_EQ(GSHSCENE_FIXED_GRADIENT_RADIAL, (unsigned)GSHSCENE_GRADIENT_RADIAL);
@@ -236,7 +238,8 @@ TEST(GradientResource, EachKindInternsAndReadsBackCanonically) {
     GSHSCENE_Gradient back;
     ASSERT_EQ(gshscene_resource_gradient(g.get(), &back), GSHSCENE_OK);
     EXPECT_EQ(back.kind, d.g.kind);
-    EXPECT_EQ(back.extend, d.g.extend);
+    EXPECT_EQ(back.extend_start, d.g.extend_start);
+    EXPECT_EQ(back.extend_end, d.g.extend_end);
     EXPECT_EQ(back.premultiplied, d.g.premultiplied);
     EXPECT_EQ(back.angle_unit, d.g.angle_unit);
     EXPECT_EQ(gshgeom_map_hash(&back.map), gshgeom_map_hash(&d.g.map));
@@ -332,7 +335,7 @@ TEST(GradientResource, EqualContentIsOneHandleAndEveryFieldTellsTwoApart) {
       case 3: d.g.p1[1] = 1; break;
       case 4: d.g.d[0] = 2; break;
       case 5: d.g.d[1] = 2; break;
-      case 6: d.g.extend = GSHSCENE_EXTEND_REFLECT; break;
+      case 6: d.g.extend_start = GSHSCENE_EXTEND_REFLECT; break;
       case 7: d.g.premultiplied = 0; break;
       case 8: d.g.space = srgb(); break;
       case 9: d.g.map = translate(1.5, 2.25); break;
@@ -409,7 +412,7 @@ TEST(GradientResource, APlantedCollisionNeverMergesUnequalGradients) {
       case 14: v.g.a0 += 1; break;
       case 15: v.g.a1 += 1; break;
       case 16: v.g.angle_unit = GSHGEOM_ANGLE_TURNS; break;
-      case 17: v.g.extend = GSHSCENE_EXTEND_PAD; break;
+      case 17: v.g.extend_start = v.g.extend_end = GSHSCENE_EXTEND_PAD; break;
       case 18: v.g.premultiplied = 0; break;
       case 19: v.g.space = srgb(); break;
       case 20: v.g.map = translate(1.5, 2.25); break;
@@ -452,7 +455,8 @@ TEST(GradientResource, EveryRuleIsCheckedAndAFailureKeepsNothing) {
   };
   bad([](Desc & d) { d.g.kind = 0; }, INV, "kind 0");
   bad([](Desc & d) { d.g.kind = GSHSCENE_GRADIENT_KIND_COUNT; }, INV, "a kind past the last");
-  bad([](Desc & d) { d.g.extend = GSHSCENE_EXTEND_COUNT; }, INV, "an extend past the last");
+  bad([](Desc & d) { d.g.extend_start = GSHSCENE_EXTEND_COUNT; }, INV, "a start extend past the last");
+  bad([](Desc & d) { d.g.extend_end = GSHSCENE_EXTEND_COUNT; }, INV, "an end extend past the last");
   bad([](Desc & d) { d.g.premultiplied = 2; }, INV, "a flag of 2");
   // Every double of the kind finite.
   for (int i = 0; i < 6; i++) {
@@ -486,7 +490,7 @@ TEST(GradientResource, EveryRuleIsCheckedAndAFailureKeepsNothing) {
   const GSHSCENE_Result UNS = GSHSCENE_ERR_UNSUPPORTED;
   bad([](Desc & d) { gshgeom_map_identity(3, &d.g.map); }, UNS, "a 3D map");
   bad([](Desc & d) { gshgeom_map_identity(3, &d.g.map); d.g.map.m[1][1] = kNaN; }, INV, "a 3D map with a NaN");
-  bad([](Desc & d) { gshgeom_map_identity(3, &d.g.map); d.g.extend = GSHSCENE_EXTEND_COUNT; }, INV, "a 3D map beside a bad enum");
+  bad([](Desc & d) { gshgeom_map_identity(3, &d.g.map); d.g.extend_end = GSHSCENE_EXTEND_COUNT; }, INV, "a 3D map beside a bad enum");
   bad([](Desc & d) { gshgeom_map_identity(3, &d.g.map); d.g.p1[0] = kNaN; }, INV, "a 3D map beside a non-finite field");
   bad([](Desc & d) { gshgeom_map_identity(3, &d.g.map); d.stops[0].offset = kNaN; }, INV, "a 3D map beside a non-finite stop offset");
   bad([](Desc & d) { gshgeom_map_identity(3, &d.g.map); d.stops[0].color.kind = GSHSCENE_PAINT_GRADIENT; }, INV, "a 3D map beside a gradient stop");
@@ -614,7 +618,7 @@ TEST(GradientResource, G14TheValuesAreLimitedAtEachBoundAndOneStepPast) {
   // A value past a bound in a gradient that is invalid otherwise (a bad extend, read after the geometry) is invalid.
   {
     Desc d = linear(past_big, 0, 1, 0);
-    d.g.extend = 7;
+    d.g.extend_start = d.g.extend_end = 7;
     EXPECT_EQ(try_intern(s.store, d), GSHSCENE_ERR_INVALID) << "invalid is decided before G14";
   }
   // Each entry of the gradient's map: the linear part and the translation.
@@ -659,6 +663,46 @@ TEST(GradientResource, G14TheStopsNumberAtMost65535) {
   gshscene_resource_release(r);
   d.stop(3, solid(0, 0, 0, 1));
   EXPECT_EQ(try_intern(s.store, d), GSHSCENE_ERR_LIMIT) << "one more is refused";
+}
+
+// --- G5: each end of the line has its own mode -----------------------------------------------------------------------
+
+// The hash and the dump of ends that differ, against the generator's own statement of them.
+TEST(GradientEnds, TheHashAndTheDumpOfEndsThatDifferAreTheGenerators) {
+  StoreHolder s;
+  Desc d = gen_radial();
+  d.g.extend_end = GSHSCENE_EXTEND_NONE;
+  Ref r(intern_g(s.store, d));
+  EXPECT_EQ(gshscene_resource_hash(r.get()), known::kGradientEndsHash);
+  EXPECT_EQ(dump_resource(r.get()), known::kGradientEndsDump);
+}
+
+TEST(GradientEnds, EveryPairOfModesIsItsOwnGradientAndReadsBack) {
+  StoreHolder s;
+  std::vector<Ref> held;
+  std::set<uint64_t> hashes;
+  std::set<const GSHSCENE_Resource *> handles;
+  for (uint32_t start = 0; start < GSHSCENE_EXTEND_COUNT; start++) {
+    for (uint32_t end = 0; end < GSHSCENE_EXTEND_COUNT; end++) {
+      Desc d = gen_radial();
+      d.g.extend_start = start;
+      d.g.extend_end = end;
+      held.emplace_back(intern_g(s.store, d));
+      const GSHSCENE_Resource * r = held.back().get();
+      ASSERT_NE(r, nullptr);
+      hashes.insert(gshscene_resource_hash(r));
+      handles.insert(r);
+      GSHSCENE_Gradient back;
+      ASSERT_EQ(gshscene_resource_gradient(r, &back), GSHSCENE_OK);
+      EXPECT_EQ(back.extend_start, start);
+      EXPECT_EQ(back.extend_end, end);
+      // One number where the ends agree (as it was when there was one mode), two where they differ.
+      std::string want = "extend=" + std::to_string(start) + (start == end ? "" : "," + std::to_string(end)) + " ";
+      EXPECT_NE(dump_resource(r).find(want), std::string::npos) << want;
+    }
+  }
+  EXPECT_EQ(handles.size(), 16u);
+  EXPECT_EQ(hashes.size(), 16u);
 }
 
 // --- hash and dump against the independent generator ---------------------------------------------------------------
@@ -1076,24 +1120,24 @@ TEST(GradientNotice, EachDegenerateCaseAndEachSingularMapIsNamed) {
   // G9: a0 = a1 under repeat and reflect, never under pad.
   for (uint32_t e : {GSHSCENE_EXTEND_PAD, GSHSCENE_EXTEND_REPEAT, GSHSCENE_EXTEND_REFLECT}) {
     Desc w = sweep(0, 0, GSHGEOM_ANGLE_DEGREES, 45, 45);
-    w.g.extend = e;
+    w.g.extend_start = w.g.extend_end = e;
     EXPECT_EQ(notice(w), e == GSHSCENE_EXTEND_PAD ? NONE : DEG) << "a0 = a1, extend " << e;
     Desc w2 = sweep(0, 0, GSHGEOM_ANGLE_DEGREES, 45, 46);
-    w2.g.extend = e;
+    w2.g.extend_start = w2.g.extend_end = e;
     EXPECT_EQ(notice(w2), NONE);
   }
   // G5: P = 0 with two or more stops under repeat and reflect; one stop never.
   for (uint32_t e : {GSHSCENE_EXTEND_PAD, GSHSCENE_EXTEND_REPEAT, GSHSCENE_EXTEND_REFLECT}) {
     Desc flat = linear(0, 0, 4, 0);
-    flat.g.extend = e;
+    flat.g.extend_start = flat.g.extend_end = e;
     flat.stop(0.5, solid(1, 0, 0, 1)).stop(0.5, solid(0, 0, 1, 1));
     EXPECT_EQ(notice(flat), e == GSHSCENE_EXTEND_PAD ? NONE : DEG) << "P = 0, extend " << e;
     Desc one = linear(0, 0, 4, 0);
-    one.g.extend = e;
+    one.g.extend_start = one.g.extend_end = e;
     one.stop(0.5, solid(1, 0, 0, 1));
     EXPECT_EQ(notice(one), NONE) << "one stop";
     Desc spread = linear(0, 0, 4, 0);
-    spread.g.extend = e;
+    spread.g.extend_start = spread.g.extend_end = e;
     spread.stop(0.5, solid(1, 0, 0, 1)).stop(0.5, solid(0, 0, 1, 1)).stop(0.5000000000000001, solid(0, 1, 0, 1));
     EXPECT_EQ(notice(spread), NONE) << "a period of one ulp is a period";
   }
@@ -1130,6 +1174,22 @@ TEST(GradientNotice, EachDegenerateCaseAndEachSingularMapIsNamed) {
   item.paint.resource = sq.get();
   EXPECT_EQ(gshscene_paint_notice(&item, nullptr, 0, nullptr), NONE) << "not a gradient";
   EXPECT_EQ(gshscene_paint_notice(nullptr, nullptr, 0, nullptr), NONE);
+  // G5, G9: a repeating or reflecting end makes a flat line or a zero-width sweep draw nothing; NONE alone does not.
+  for (uint32_t start = 0; start < GSHSCENE_EXTEND_COUNT; start++) {
+    for (uint32_t end = 0; end < GSHSCENE_EXTEND_COUNT; end++) {
+      auto repeating = [](uint32_t e) { return e == GSHSCENE_EXTEND_REPEAT || e == GSHSCENE_EXTEND_REFLECT; };
+      const GSHSCENE_Reason want = repeating(start) || repeating(end) ? DEG : NONE;
+      Desc flat = linear(0, 0, 4, 0);
+      flat.g.extend_start = start;
+      flat.g.extend_end = end;
+      flat.stop(0.5, solid(1, 0, 0, 1)).stop(0.5, solid(0, 0, 1, 1));
+      EXPECT_EQ(notice(flat), want) << "P = 0, " << start << "," << end;
+      Desc step = sweep(0, 0, GSHGEOM_ANGLE_DEGREES, 45, 45);
+      step.g.extend_start = start;
+      step.g.extend_end = end;
+      EXPECT_EQ(notice(step), want) << "a0 = a1, " << start << "," << end;
+    }
+  }
 }
 
 // --- S17: the planning pass and the test sink ------------------------------------------------------------------------
@@ -1528,7 +1588,7 @@ TEST(GradientFixed, IntegersConvertExactlyAndTheMapPlacesTheDesignSpace) {
   };
   GSHSCENE_Gradient_Fixed f{};
   f.kind = GSHSCENE_FIXED_GRADIENT_LINEAR;
-  f.extend = GSHSCENE_EXTEND_REFLECT;
+  f.extend_start = f.extend_end = GSHSCENE_EXTEND_REFLECT;
   f.bits = 0;
   int32_t v[6] = {-100, 50, 900, 50, -100, 2050};
   std::memcpy(f.v, v, sizeof v);
@@ -1546,7 +1606,8 @@ TEST(GradientFixed, IntegersConvertExactlyAndTheMapPlacesTheDesignSpace) {
   EXPECT_EQ(back.p1[0], 900.0);
   EXPECT_EQ(back.d[0], 0.0) << "d = p2 - p0";
   EXPECT_EQ(back.d[1], 2000.0);
-  EXPECT_EQ(back.extend, (uint32_t)GSHSCENE_EXTEND_REFLECT);
+  EXPECT_EQ(back.extend_start, (uint32_t)GSHSCENE_EXTEND_REFLECT);
+  EXPECT_EQ(back.extend_end, (uint32_t)GSHSCENE_EXTEND_REFLECT);
   EXPECT_EQ(back.premultiplied, 1u);
   EXPECT_EQ(back.space.primaries, GCOL_PRIMARIES_SRGB);
   EXPECT_EQ(back.space.transfer, GCOL_TRANSFER_LINEAR);
@@ -1668,7 +1729,10 @@ TEST(GradientFixed, EveryRuleIsChecked) {
   g.primaries = GCOL_PRIMARIES_PROPHOTO;
   EXPECT_EQ(try_(g, run.get()), GSHSCENE_ERR_UNSUPPORTED);
   g = f;
-  g.extend = 3;
+  g.extend_start = 4;
+  EXPECT_EQ(try_(g, run.get()), INV);
+  g = f;
+  g.extend_end = 4;
   EXPECT_EQ(try_(g, run.get()), INV);
   g = f;
   g.premultiplied = 2;
@@ -1759,10 +1823,10 @@ TEST(GradientVectors, TheEvaluatorTakesTheLastOfEqualOffsetsAtThatOffset) {
   std::vector<refc::GStop> stops = {{0.0, {1, 0, 0, 1}}, {0.5, {0, 1, 0, 1}}, {0.5, {0, 0, 1, 1}}, {1.0, {1, 1, 1, 1}}};
   const double line[6] = {0, 0, 8, 0, 0, 0};
   std::vector<refc::GMap> chain = {refc::GMap{{1, 0, 0, 1, 0, 0}}};
-  refc::GPoint at = refc::gradient_at(GSHSCENE_GRADIENT_LINEAR, line, 0, GSHSCENE_EXTEND_PAD, 0, stops, chain, 4, 0, 1);
+  refc::GPoint at = refc::gradient_at(GSHSCENE_GRADIENT_LINEAR, line, 0, GSHSCENE_EXTEND_PAD, GSHSCENE_EXTEND_PAD, 0, stops, chain, 4, 0, 1);
   EXPECT_EQ(at.rgba[2], 1.0) << "the last of the stops at 0.5";
   EXPECT_EQ(at.rgba[1], 0.0);
-  refc::GPoint below = refc::gradient_at(GSHSCENE_GRADIENT_LINEAR, line, 0, GSHSCENE_EXTEND_PAD, 0, stops, chain,
+  refc::GPoint below = refc::gradient_at(GSHSCENE_GRADIENT_LINEAR, line, 0, GSHSCENE_EXTEND_PAD, GSHSCENE_EXTEND_PAD, 0, stops, chain,
       3.9999999999999996, 0, 1);
   EXPECT_GT(below.rgba[1], 0.99) << "the first just below";
 }
@@ -1786,7 +1850,8 @@ TEST(GradientVectors, TheEvaluatorAgreesWithTheOracleAndTheLibraryResolvesItsSto
     } else {
       d = sweep(c.geom[0], c.geom[1], (uint32_t)c.unit, c.geom[2], c.geom[3]);
     }
-    d.g.extend = (uint32_t)c.extend;
+    d.g.extend_start = (uint32_t)c.extend_start;
+    d.g.extend_end = (uint32_t)c.extend_end;
     d.g.premultiplied = (uint32_t)c.premultiplied;
     d.g.space = linear_srgb_space();
     const gradient_vectors::VMap & gm = c.chain[c.chain_count - 1];
@@ -1827,7 +1892,7 @@ TEST(GradientVectors, TheEvaluatorAgreesWithTheOracleAndTheLibraryResolvesItsSto
       int want = c.reason == 3 ? GSHSCENE_REASON_MAP_NOT_INVERTIBLE : c.reason == 2 ? GSHSCENE_REASON_GRADIENT_DEGENERATE : 0;
       EXPECT_EQ((int)n, want) << c.name;
     }
-    refc::GPoint r = refc::gradient_at(c.kind, c.geom, c.unit, c.extend, c.premultiplied, stops, chain, c.q[0], c.q[1],
+    refc::GPoint r = refc::gradient_at(c.kind, c.geom, c.unit, c.extend_start, c.extend_end, c.premultiplied, stops, chain, c.q[0], c.q[1],
         c.alpha);
     ASSERT_EQ(r.drawn, c.drawn) << c.name;
     EXPECT_EQ(r.reason, c.reason) << c.name;

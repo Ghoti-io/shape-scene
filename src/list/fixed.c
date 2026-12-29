@@ -500,7 +500,8 @@ GSHSCENE_Result gshscene_store_intern_gradient_fixed(GSHSCENE_Store * store, con
   GSHSCENE_Gradient g;
   memset(&g, 0, sizeof g);
   g.kind = fixed->kind;
-  g.extend = fixed->extend;
+  g.extend_start = fixed->extend_start;
+  g.extend_end = fixed->extend_end;
   g.premultiplied = fixed->premultiplied;
   g.space.primaries = (GCOL_Primaries)fixed->primaries;
   g.space.transfer = (GCOL_Transfer)fixed->transfer;

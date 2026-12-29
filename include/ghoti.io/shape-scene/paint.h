@@ -126,7 +126,8 @@
  * the doubles given.
  *
  * **G1 The resource.**  A gradient (::GSHSCENE_Gradient, interned as a resource:
- * resource.h) is `{kind, geometry, map, stops, extend, space, premultiplied}`.
+ * resource.h) is `{kind, geometry, map, stops, extend_start,
+ * extend_end, space, premultiplied}`.
  * `kind` is linear, radial or sweep; `map` is a valid 2D map (a valid 3D map is unsupported) from **gradient
  * space** to the local space of the item that paints with it (the space its path
  * or run is in, before the item's map); `space` is an N1 space, the
@@ -154,18 +155,21 @@
  * space, its **interpolant** is `(a r, a g, a b, a)` when `premultiplied` is 1
  * and `(r, g, b, a)` when it is 0.  `C(t)` for `t` in `[o_first, o_last]`: with
  * `n = 0`, transparent black everywhere; with `n = 1`, that stop's interpolant
- * everywhere (whatever the extend).  Otherwise, among stops of equal offset `o`
+ * everywhere but past an end whose mode is `NONE` (G5).  Otherwise, among stops of equal offset `o`
  * the **first** given is used below `o` and the **last** given at and above `o`;
  * for adjacent distinct offsets `o_i <= t < o_j`, `C(t) = I_i + (t - o_i) / (o_j -
  * o_i) (I_j - I_i)`; `C(o_last)` is the last stop's interpolant.  The **straight
  * color at t** is `C(t)` (flag 0) or `C(t)` un-premultiplied and saturated (flag
  * 1, N1; an alpha of 0 gives `(0, 0, 0, 0)`).
  *
- * **G5 Extend.**  For `t` outside `[o_first, o_last]` and `n >= 2`: `PAD` uses
- * `C(o_first)` below and `C(o_last)` above.  With `P > 0`, `REPEAT` uses
- * `C(o_first + ((t - o_first) mod P))`, `mod` into `[0, P)`, and `REFLECT` uses
- * `C(o_first + P - |((t - o_first) mod 2P) - P|)`.  With `P = 0`: `PAD` is G4's
- * step at `o`; `REPEAT` and `REFLECT` draw **nothing**.
+ * **G5 Extend.**  Each end has its own mode: `extend_start` rules `t < o_first`
+ * and `extend_end` rules `t > o_last`.  `NONE` draws **nothing** there.  With
+ * `n >= 2`: `PAD` uses `C(o_first)` below and `C(o_last)` above; with `P > 0`,
+ * `REPEAT` uses `C(o_first + ((t - o_first) mod P))`, `mod` into `[0, P)`, and
+ * `REFLECT` uses `C(o_first + P - |((t - o_first) mod 2P) - P|)`.  With `n = 1`,
+ * every mode but `NONE` draws that stop.  With `P = 0` and `n >= 2`: a gradient
+ * with `REPEAT` or `REFLECT` at either end draws **nothing** at all; otherwise
+ * it is G4's step at `o`, cut off on a side whose mode is `NONE`.
  *
  * **G6 Where a point gets its color (AD-24).**  For a fill whose chain is the
  * target map `T`, the instance maps root to leaf, the item map `M` and the
@@ -181,21 +185,27 @@
  * **G8 Radial: the two-circle cone.**  `c0, r0, c1, r1`, radii any finite double.
  * With `c(w) = c0 + w (c1 - c0)` and `r(w) = r0 + w (r1 - r0)`, the value at `p`
  * is the color at the **largest** real `w` with `r(w) > 0` and
- * `|p - c(w)| = r(w)`; with no such `w`, `p` gets nothing (transparent).  Equal
- * circles (`c0 = c1` and `r0 = r1`) are degenerate: nothing is drawn.
+ * `|p - c(w)| = r(w)` **whose circle is painted**: a `w < o_first` only when
+ * `extend_start` is not `NONE`, a `w > o_last` only when `extend_end` is not
+ * `NONE`.  With no such `w`, `p` gets nothing (transparent).  So a point on a
+ * circle of the color line and on a later circle past an end that is not
+ * extended takes the earlier circle's color, as ISO 32000-1 8.7.4.5.4 paints
+ * PDF's type 3 shading.  Equal circles (`c0 = c1` and `r0 = r1`) are
+ * degenerate: nothing is drawn.
  *
  * **G9 Sweep (AD-6).**  A center `c`, a start and end angle `a0, a1` and their
  * unit (`GSHGEOM_Angle_Unit`, the source's).  `theta(p)` is the angle of `p - c`
  * in `[0, one turn)`, from `+x` toward `+y` (shape-geometry's positive
  * direction), 0 at `p = c`; `t = (theta - a0) / (a1 - a0)`.  Angles outside
  * `[0, one turn)` are legal; only `theta` in `[0, one turn)` is sampled.  With
- * `a0 = a1`: `REPEAT` and `REFLECT` draw nothing; `PAD` uses `C(o_first)` for
- * `theta < a0` and `C(o_last)` for `theta >= a0`.
+ * `a0 = a1`: `REPEAT` or `REFLECT` at either end draws nothing; otherwise
+ * `theta < a0` is below the color line (`PAD`: `C(o_first)`) and `theta >= a0` is
+ * above it (`PAD`: `C(o_last)`), and `NONE` draws nothing on its side.
  *
  * **G10 Degenerate.**  Never refused at record.  G7's zero denominator, G8's
- * equal circles and G9's `a0 = a1` with repeat or reflect draw nothing whatever
- * the stops; G5's `P = 0` with two or more stops and repeat or reflect draws
- * nothing; the render report says so (G13).
+ * equal circles and G9's `a0 = a1` with repeat or reflect at either end draw
+ * nothing whatever the stops; G5's `P = 0` with two or more stops and repeat or
+ * reflect at either end draws nothing; the render report says so (G13).
  *
  * **G11 Not invertible (AD-24's open question, D7).**  A gradient fill's chain is
  * **not invertible** exactly when some map of it (G6's `T`, `I_1` to `I_k`, `M`,
@@ -207,7 +217,7 @@
  * **G12 The fill.**  N7 with a gradient: at each point the source is the
  * straight color at `t` (G4, G5) in the interpolation space, its alpha multiplied
  * by the paint's `rgba[3]`, converted (N3) to the layer's blend space and
- * premultiplied; where G8, G10 or G11 says nothing, the source is `(0, 0, 0, 0)`.
+ * premultiplied; where G5, G8, G10 or G11 says nothing, the source is `(0, 0, 0, 0)`.
  * A picture's foreground and palette stops resolve against the list that draws it.
  *
  * **G13 Sinks.**  A sink gets the gradient by handle and reads it with
@@ -385,11 +395,12 @@ typedef enum GSHSCENE_Gradient_Kind {
   GSHSCENE_GRADIENT_KIND_COUNT  ///< Closes the enum.
 } GSHSCENE_Gradient_Kind;
 
-/** @brief What a gradient does outside its color line (G5).  The values are pinned (they are hashed). */
+/** @brief What a gradient does past one end of its color line (G5).  The values are pinned (they are hashed). */
 typedef enum GSHSCENE_Extend {
-  GSHSCENE_EXTEND_PAD = 0,     ///< The end colors continue.
+  GSHSCENE_EXTEND_PAD = 0,     ///< The end color continues.
   GSHSCENE_EXTEND_REPEAT = 1,  ///< The line repeats with period `o_last - o_first`.
   GSHSCENE_EXTEND_REFLECT = 2, ///< The line repeats, every other copy reversed.
+  GSHSCENE_EXTEND_NONE = 3,    ///< Nothing is drawn past this end.
   GSHSCENE_EXTEND_COUNT        ///< Closes the enum.
 } GSHSCENE_Extend;
 
@@ -421,7 +432,8 @@ typedef struct GSHSCENE_Gradient {
   double a1;            ///< Sweep: the angle of offset 1.
   /** From gradient space to the item's local space: a valid 2D map (a zero-filled map is invalid; use the identity; a valid 3D map is unsupported). */
   GSHGEOM_Map map;
-  uint32_t extend;            ///< A ::GSHSCENE_Extend.
+  uint32_t extend_start;      ///< A ::GSHSCENE_Extend: what happens below the first stop's offset.
+  uint32_t extend_end;        ///< A ::GSHSCENE_Extend: what happens above the last stop's offset.
   GSHSCENE_Color_Space space; ///< The interpolation space; zero is the target's.
   uint32_t premultiplied;     ///< 1: interpolate premultiplied (G4); 0: straight.
   size_t stop_count;          ///< The stops, at most the store's `max_resource_elements` and 65535 (G14).

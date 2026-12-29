@@ -2037,7 +2037,9 @@ static GSHSCENE_Result fuzz_gradient(S * s, GSHSCENE_Store * store, const GSHSCE
                 : d.angle_unit == GSHGEOM_ANGLE_TURNS ? 0.125 : 0.75;
     d.a0 = v[2] * turn, d.a1 = v[3] * turn;
   }
-  d.extend = pick(s, 3);
+  const unsigned modes = arg(s); /* one mode for both ends, and apart for the high bytes */
+  d.extend_start = modes % 3;
+  d.extend_end = modes < 192 ? d.extend_start : (modes / 3) % 4;
   d.premultiplied = pick(s, 2);
   d.space = pool_space(arg(s) % 6); /* the target's, or a space every sink can carry */
   unsigned mk = pick(s, 8);
@@ -3282,7 +3284,9 @@ static void op(S * s, unsigned code) {
         GSHSCENE_Gradient_Fixed f;
         memset(&f, 0, sizeof f);
         f.kind = pick(s, 5);
-        f.extend = pick(s, 4);
+        const unsigned fm = arg(s);
+        f.extend_start = fm % 4;
+        f.extend_end = fm < 192 ? f.extend_start : (fm / 4) % 5;
         f.bits = pick(s, 3);
         for (int v = 0; v < 6; v++) {
           f.v[v] = pick(s, 3) ? (int32_t)arg(s) - 128 : 0;
@@ -3323,7 +3327,9 @@ static void op(S * s, unsigned code) {
           d.center[0] = v[0], d.center[1] = v[1], d.a0 = v[2] * 45.0, d.a1 = v[3] * 45.0;
           d.angle_unit = pick(s, 5);
         }
-        d.extend = pick(s, 4);
+        const unsigned dm = arg(s);
+        d.extend_start = dm % 4;
+        d.extend_end = dm < 192 ? d.extend_start : (dm / 4) % 5;
         d.premultiplied = pick(s, 3) == 2 ? 2 : pick(s, 2);
         d.space = pool_space(arg(s));
         int use;

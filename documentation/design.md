@@ -61,7 +61,7 @@ states.
 
 A gradient (color-paint story P1, G1) is a resource too: a kind (linear, radial, sweep), its geometry in gradient
 space, a 2D map into the item's local space, a color line of stops (an offset and a solid, foreground or palette paint),
-an extend, an interpolation space and a premultiplied flag, interned by content with its stops sorted stably by offset
+an extend for each end of the line (pad, repeat, reflect, or nothing drawn there), an interpolation space and a premultiplied flag, interned by content with its stops sorted stably by offset
 and `-0` stored as `+0`, so equal gradients are one handle and a writer or a GPU sink dedupes them by id. Nothing in it
 is converted: the stops are kept as given and hashed as given, so a better `gmath_pow` changes pixels and never handles.
 

@@ -1050,7 +1050,8 @@ static const GSHSCENE_Resource * random_gradient(GSHSCENE_Store * store) {
     g.a1 = degenerate == 0 ? v[2] : v[3];
   }
   g.map = random_map();
-  g.extend = between(0, 2);
+  g.extend_start = between(0, 2);
+  g.extend_end = g.extend_start;
   g.premultiplied = between(0, 1);
   g.space = random_space();
   GSHSCENE_Gradient_Stop stops[6];
@@ -1152,7 +1153,8 @@ static void gradient_section(void) {
     GSHSCENE_Gradient_Fixed f;
     memset(&f, 0, sizeof f);
     f.kind = 1u + i % 3u;
-    f.extend = between(0, 2);
+    f.extend_start = between(0, 2);
+    f.extend_end = f.extend_start;
     f.bits = between(0, 14);
     for (int k = 0; k < (f.kind == GSHSCENE_FIXED_GRADIENT_SWEEP ? 4 : 6); k++) {
       f.v[k] = (int32_t)between(0, 65535) - 32768;

@@ -79,7 +79,8 @@
  * - **palette** (1): `u64` the entry count, then per entry four `f64` (straight
  *   `r, g, b, a`) and its space (`u8` primaries, `u8` transfer, `f64` gamma, as
  *   list.h spells a space).
- * - **gradient** (1): `u8` kind, `u8` extend, the interpolation space, `u8`
+ * - **gradient** (1): `u8` kind, `u8` extend (the mode, where `extend_start` and
+ *   `extend_end` are one; `4 + 4 * start + end` where they differ), the interpolation space, `u8`
  *   premultiplied, `u64` the map's hash (`gshgeom_map_hash`); the geometry
  *   (linear: six `f64`, `p0`, `p1`, `d`; radial: six `f64`, `c0`, `r0`, `c1`,
  *   `r1`; sweep: two `f64` the center, `u8` the unit, two `f64` `a0`, `a1`);
@@ -116,7 +117,7 @@
  * unbound face, whose upem and flags are 0); a palette is a line `palette
  * entries=N` and a line `p <r> <g> <b> <a> <space>` per entry, a space spelled
  * `P:T:<gamma hex>` as in list.h; a gradient is a line `gradient kind=K
- * extend=E space=<space> premul=N map=<hash> stops=N`, a line of its geometry
+ * extend=E space=<space> premul=N map=<hash> stops=N` (E is the mode, or `start,end` where the two differ), a line of its geometry
  * (`linear p0=<x> <y> p1=<x> <y> d=<x> <y>`, `radial c0=<x> <y> r0=<r> c1=<x> <y>
  * r1=<r>` or `sweep c=<x> <y> unit=U a0=<a> a1=<a>`) and a line `s <offset>
  * paint=K <r> <g> <b> <a> space=<space> entry=E` per stop; a stroke style is a
