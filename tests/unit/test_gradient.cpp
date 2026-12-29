@@ -1572,6 +1572,66 @@ TEST(GradientPlan, TheCapsGradientKindsAreValidated) {
   gshscene_sink_destroy(sink);
 }
 
+TEST(GradientPlan, ASinkRefusesEndsItCannotDrawByName) {
+  StoreHolder s;
+  Ref sq(intern_square(s.store));
+  const uint32_t pad = 1u << GSHSCENE_EXTEND_PAD, repeat = 1u << GSHSCENE_EXTEND_REPEAT, reflect = 1u << GSHSCENE_EXTEND_REFLECT,
+      none = 1u << GSHSCENE_EXTEND_NONE, differ = GSHSCENE_GRADIENT_EXTENDS_DIFFERENT;
+  EXPECT_EQ(GSHSCENE_GRADIENT_EXTENDS_ALL, pad | repeat | reflect | none | differ);
+  // A writer with one spread method and no unextended end; one with an on or off for each end; one with nothing but pad;
+  // every bit; none.
+  for (uint32_t have : {pad | repeat | reflect, pad | none | differ, pad, (uint32_t)GSHSCENE_GRADIENT_EXTENDS_ALL, 0u}) {
+    for (uint32_t start = 0; start < GSHSCENE_EXTEND_COUNT; start++) {
+      for (uint32_t end = 0; end < GSHSCENE_EXTEND_COUNT; end++) {
+        Desc d = linear(0, 0, 4, 0);
+        d.g.extend_start = start;
+        d.g.extend_end = end;
+        d.stop(0, solid(0, 0, 0, 1)).stop(1, solid(1, 1, 1, 1));
+        Ref g(intern_g(s.store, d));
+        GSHSCENE_Item item = fill_item(g.get(), identity());
+        GSHSCENE_Dump_Sink_Config c = full_config();
+        c.raster_caps.gradient_extends = have;
+        const uint32_t missing = ((1u << start) | (1u << end) | (start != end ? differ : 0u)) & ~have;
+        const GSHSCENE_Disposition got = gshscene_caps_disposition(&c.raster_caps, &item, nullptr, 0, nullptr, nullptr, nullptr);
+        if (missing) {
+          EXPECT_EQ(got.entry_class, GSHSCENE_ENTRY_REFUSED) << have << ": " << start << "," << end;
+          EXPECT_EQ(got.reason, GSHSCENE_REASON_GRADIENT_EXTEND) << have << ": " << start << "," << end;
+          EXPECT_EQ(got.detail, missing) << have << ": " << start << "," << end;
+        }
+        else {
+          EXPECT_EQ(got.entry_class, 0) << have << ": " << start << "," << end;
+        }
+      }
+    }
+  }
+  // Through a render: the report names it, nothing is resolved, strict never calls the sink.
+  Desc d = linear(0, 0, 4, 0);
+  d.g.extend_end = GSHSCENE_EXTEND_NONE;
+  d.stop(0, solid(0, 0, 0, 1)).stop(1, solid(1, 1, 1, 1));
+  Ref g(intern_g(s.store, d));
+  ListHolder l(s.store);
+  GSHSCENE_Paint p = gradient_paint(g.get(), 1.0);
+  ASSERT_EQ(gshscene_list_fill(l.list, sq.get(), nullptr, GSHGEOM_FILL_NONZERO, &p, 0, 0.0), GSHSCENE_OK);
+  ASSERT_EQ(gshscene_list_close(l.list), GSHSCENE_OK);
+  GSHSCENE_Dump_Sink_Config c = full_config();
+  c.raster_caps.gradient_extends = pad | repeat | reflect;
+  Render r(c);
+  EXPECT_EQ(r.run(l.list), GSHSCENE_OK);
+  auto refused = r.entries(GSHSCENE_ENTRY_REFUSED);
+  ASSERT_EQ(refused.size(), 1u);
+  EXPECT_EQ(refused[0].reason, GSHSCENE_REASON_GRADIENT_EXTEND);
+  EXPECT_EQ(refused[0].second, (uint64_t)(none | differ));
+  EXPECT_STREQ(gshscene_reason_string(refused[0].reason), "gradient-extend");
+  EXPECT_EQ(count_of(r.dump, "R "), 0u);
+  EXPECT_EQ(r.run(l.list, GSHSCENE_RENDER_STRICT), GSHSCENE_ERR_REFUSED);
+  EXPECT_TRUE(r.dump.empty());
+  // And the caps are validated: a bit that names nothing is refused at creation.
+  c = full_config();
+  c.raster_caps.gradient_extends |= 1u << GSHSCENE_EXTEND_COUNT;
+  GSHSCENE_Sink * sink = nullptr;
+  EXPECT_EQ(gshscene_dump_sink_create(nullptr, nullptr, &c, &sink), GSHSCENE_ERR_INVALID);
+}
+
 // --- the float-free constructor (fixed.h) -------------------------------------------------------------------------------
 
 TEST(GradientFixed, IntegersConvertExactlyAndTheMapPlacesTheDesignSpace) {

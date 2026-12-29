@@ -1546,6 +1546,7 @@ GSHSCENE_Sink_Caps all_caps() {
   c.flags = GSHSCENE_CAP_CAN_BLOCK | GSHSCENE_CAP_GLYPHS_FROM_FONT | GSHSCENE_CAP_CLIP_AA | GSHSCENE_CAP_BLEND_SPACES |
       GSHSCENE_CAP_GRADIENT_SPACES | GSHSCENE_CAP_STROKE_RUNS;
   c.gradient_kinds = 0xeu;
+  c.gradient_extends = GSHSCENE_GRADIENT_EXTENDS_ALL;
   c.stroke_native = GSHSCENE_STROKE_NATIVE_ALL;
   c.cancel_unit = GSHSCENE_CANCEL_BETWEEN_UNITS;
   c.work_measure = "units";

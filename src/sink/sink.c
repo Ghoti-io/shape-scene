@@ -285,6 +285,16 @@ GSHSCENE_Disposition gshscene_caps_disposition_unit(const GSHSCENE_Sink_Caps * c
       d.reason = GSHSCENE_REASON_GRADIENT;
       return d;
     }
+    /* S17: and so are ends it cannot draw.  The modes are below GSHSCENE_EXTEND_COUNT: the store refused any other. */
+    const uint32_t start = gradient->u.gradient.g.extend_start, end = gradient->u.gradient.g.extend_end;
+    const uint32_t ends = (UINT32_C(1) << start) | (UINT32_C(1) << end) |
+        (start != end ? GSHSCENE_GRADIENT_EXTENDS_DIFFERENT : 0);
+    if (ends & ~caps->gradient_extends) {
+      d.entry_class = GSHSCENE_ENTRY_REFUSED;
+      d.reason = GSHSCENE_REASON_GRADIENT_EXTEND;
+      d.detail = ends & ~caps->gradient_extends;
+      return d;
+    }
     /* G3, N14: a palette stop whose entry the palette in force does not have refuses the fill. */
     uint32_t need = gradient->u.gradient.palette_need;
     if (need && (!palette || palette->kind != GSHSCENE_RESOURCE_PALETTE || need > palette->u.palette.count)) {

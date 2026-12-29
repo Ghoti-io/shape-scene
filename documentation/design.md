@@ -1723,7 +1723,10 @@ the list it emits, and the list's chain is what G11 reads.)
 
 **G13 Sinks.** By handle (`gshscene_resource_gradient`, `gshscene_gradient_resolve`); the scene bakes no ramp. The caps'
 `gradient_kinds` name the kinds a sink draws; another kind is refused (`GRADIENT`) by the planning pass, so a sink
-without gradients never draws one wrong. Without `GRADIENT_SPACES` a stated space other than the target's is
+without gradients never draws one wrong. `gradient_extends` names the modes of the ends a sink draws (bit
+`1 << mode`), and `GSHSCENE_GRADIENT_EXTENDS_DIFFERENT` says the two ends may differ; a gradient needing a bit that is
+absent is refused (`GRADIENT_EXTEND`, the missing bits in `second`), so a writer with one spread method, or with no way
+to leave an end unpainted, never draws one wrong. Without `GRADIENT_SPACES` a stated space other than the target's is
 approximated (`INTERPOLATION_SPACE`). The planning pass reports G11, then G10, as one `NOTICE` per fill
 (`MAP_NOT_INVERTIBLE`, `GRADIENT_DEGENERATE`) by the one predicate `gshscene_paint_notice`, which a sink also skips
 by; a notice never fails a render. N13 extends to gradients: a changed foreground damages the shapes whose gradient has
@@ -1990,7 +1993,8 @@ conformance suite (`tests/sink_conformance.h`) cite the rules by number.
   cell by enlarging the written tile and a smaller one by instancing the neighbours the lattice order puts under it; a GPU sink
   caches a tile by the tile picture's id and drops it at release.
 - **S17 Gradients** (color-paint story P1). A gradient reaches a sink by handle. A kind not in the caps'
-  `gradient_kinds` is refused (`GRADIENT`) by the planning pass, so strict fails before the sink is called; without
+  `gradient_kinds` is refused (`GRADIENT`), and ends its `gradient_extends` lacks (`GRADIENT_EXTEND`), by the planning
+  pass, so strict fails before the sink is called; without
   `GRADIENT_SPACES` a stated interpolation space other than the target's is approximated; a palette stop the palette
   lacks refuses the fill; a gradient fill that draws nothing (G10, G11) is a `NOTICE`, which never fails a render. A
   sink converts the stops with `gshscene_gradient_resolve` once per gradient per render, by id, against the request's

@@ -1037,6 +1037,7 @@ static void check_report(const GSHSCENE_Report * report, size_t cap, GSHSCENE_Re
       }
     }
     CHECK(e.reason != GSHSCENE_REASON_GRADIENT || e.entry_class == GSHSCENE_ENTRY_REFUSED);
+    CHECK(e.reason != GSHSCENE_REASON_GRADIENT_EXTEND || (e.entry_class == GSHSCENE_ENTRY_REFUSED && e.second != 0));
     CHECK(e.reason != GSHSCENE_REASON_INTERPOLATION_SPACE || e.entry_class == GSHSCENE_ENTRY_APPROXIMATED);
     outcomes[OUT_GRADIENT_REFUSED] += e.reason == GSHSCENE_REASON_GRADIENT;
     /* S19: PDF's group fields are refused, never approximated, and only by caps that lack them. */
@@ -1158,9 +1159,11 @@ int LLVMFuzzerTestOneInput(const uint8_t * data, size_t size) {
     /* S17: a sink without radial gradients, without any, or interpolating only in the target's space. */
     if (h_step & 32) {
       c->gradient_kinds &= ~(UINT32_C(1) << GSHSCENE_GRADIENT_RADIAL);
+      c->gradient_extends &= ~(UINT32_C(1) << GSHSCENE_EXTEND_NONE);
     }
     if (h_step & 64) {
       c->gradient_kinds = 0;
+      c->gradient_extends &= ~GSHSCENE_GRADIENT_EXTENDS_DIFFERENT;
     }
     if (h_step & 128) {
       c->flags &= ~GSHSCENE_CAP_GRADIENT_SPACES;

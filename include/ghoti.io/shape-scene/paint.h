@@ -223,8 +223,9 @@
  * **G13 Sinks.**  A sink gets the gradient by handle and reads it with
  * ::gshscene_resource_gradient (the stops as given, sorted) and
  * ::gshscene_gradient_resolve; the scene bakes no ramp or table.  The caps name
- * the gradient kinds a sink draws (sink.h): a kind it lacks is `REFUSED`, reason
- * `GRADIENT`; without `GRADIENT_SPACES`, a stated interpolation space other than
+ * the gradient kinds a sink draws and the modes of its ends (sink.h): a kind it
+ * lacks is `REFUSED`, reason `GRADIENT`, and ends it cannot draw (a mode, or two
+ * that differ) are `REFUSED`, reason `GRADIENT_EXTEND`; without `GRADIENT_SPACES`, a stated interpolation space other than
  * the target's is `APPROXIMATED`, reason `INTERPOLATION_SPACE`.  The planning
  * pass reports G11 and G10 as `NOTICE` entries (drawn as defined, never failing
  * strict), reasons `MAP_NOT_INVERTIBLE` and `GRADIENT_DEGENERATE`, through the

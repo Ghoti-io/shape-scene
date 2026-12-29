@@ -813,6 +813,7 @@ GSHSCENE_Sink_Caps all_caps(bool hatch, bool expand = true, uint32_t native = GS
   caps.composites = 0xFFFFFFFFu;
   caps.stroke_native = native;
   caps.gradient_kinds = 0xe;
+  caps.gradient_extends = GSHSCENE_GRADIENT_EXTENDS_ALL;
   caps.image_filters = 0xf;
   caps.image_extends = 0xf;
   caps.image_formats = GSHSCENE_IMAGE_FORMAT_ALL;

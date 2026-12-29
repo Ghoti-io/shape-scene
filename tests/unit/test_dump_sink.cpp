@@ -1722,6 +1722,8 @@ TEST(DumpSink, TheConfigurationIsValidated) {
     EXPECT_EQ(caps->cancel_work_bound, 1u);
     EXPECT_STREQ(caps->work_measure, "units");
     EXPECT_EQ(caps->gradient_kinds, 0xeu) << "linear, radial and sweep (S17)";
+    EXPECT_EQ(caps->gradient_extends, GSHSCENE_GRADIENT_EXTENDS_ALL) << "every mode, and ends that differ";
+    EXPECT_EQ(caps->gradient_extends, GSHSCENE_GRADIENT_EXTENDS_ALL) << "every mode, and ends that differ";
     EXPECT_EQ(caps->image_filters, 0xfu) << "every image filter (S21)";
     EXPECT_EQ(caps->image_extends, 0xfu) << "every edge mode";
     EXPECT_EQ(caps->image_formats, 0xffu) << "every sample type, layout and the alpha-only mark";

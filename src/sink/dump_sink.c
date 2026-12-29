@@ -195,6 +195,7 @@ static void caps_full(GSHSCENE_Sink_Caps * caps, int readback) {
   for (uint32_t k = GSHSCENE_GRADIENT_LINEAR; k < GSHSCENE_GRADIENT_KIND_COUNT; k++) {
     caps->gradient_kinds |= UINT32_C(1) << k;
   }
+  caps->gradient_extends = GSHSCENE_GRADIENT_EXTENDS_ALL;
   /* Every image paint: it records each, by handle (S21). */
   caps->image_filters = (UINT32_C(1) << GSHSCENE_IMAGE_FILTER_COUNT) - 1u;
   caps->image_extends = (UINT32_C(1) << GSHSCENE_IMAGE_EXTEND_COUNT) - 1u;
@@ -237,6 +238,7 @@ static int caps_valid(const GSHSCENE_Sink_Caps * caps) {
   }
   const uint32_t kinds = ((UINT32_C(1) << GSHSCENE_GRADIENT_KIND_COUNT) - 1u) & ~UINT32_C(1);
   return !(caps->flags & ~GSHSCENE_CAP_FLAGS_ALL) && !(caps->gradient_kinds & ~kinds) &&
+      !(caps->gradient_extends & ~GSHSCENE_GRADIENT_EXTENDS_ALL) &&
       !(caps->image_filters & ~((UINT32_C(1) << GSHSCENE_IMAGE_FILTER_COUNT) - 1u)) &&
       !(caps->image_extends & ~((UINT32_C(1) << GSHSCENE_IMAGE_EXTEND_COUNT) - 1u)) &&
       !(caps->image_formats & ~GSHSCENE_IMAGE_FORMAT_ALL) &&

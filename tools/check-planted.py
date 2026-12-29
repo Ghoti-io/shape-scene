@@ -1936,6 +1936,11 @@ PLANTS += [
     ('gr-sweep-unit', 'src', GR, '          in->angle_unit >= (uint32_t)GSHGEOM_ANGLE_UNIT_COUNT) {', '          in->angle_unit > (uint32_t)GSHGEOM_ANGLE_UNIT_COUNT) {', GT),
     ('gr-sweep-keeps-unit', 'src', GR, '      out->angle_unit = in->angle_unit;\n', '', GT),
     ('gr-extend', 'src', GR, '  if (in->extend_start >= (uint32_t)GSHSCENE_EXTEND_COUNT || in->extend_end >= (uint32_t)GSHSCENE_EXTEND_COUNT ||', '  if (in->extend_start > (uint32_t)GSHSCENE_EXTEND_COUNT || in->extend_end >= (uint32_t)GSHSCENE_EXTEND_COUNT ||', GT),
+    ('gr-extend-end', 'src', GR, 'in->extend_end >= (uint32_t)GSHSCENE_EXTEND_COUNT', 'in->extend_end > (uint32_t)GSHSCENE_EXTEND_COUNT', GT),
+    ('gr-extend-both', 'src', GR, '  if (in->extend_start >= (uint32_t)GSHSCENE_EXTEND_COUNT || in->extend_end >= (uint32_t)GSHSCENE_EXTEND_COUNT ||', '  if ((in->extend_start >= (uint32_t)GSHSCENE_EXTEND_COUNT && in->extend_end >= (uint32_t)GSHSCENE_EXTEND_COUNT) ||', GT),
+    ('gr-extend-valid-neg', 'src', GR, '  if (in->extend_start >= (uint32_t)GSHSCENE_EXTEND_COUNT || in->extend_end >= (uint32_t)GSHSCENE_EXTEND_COUNT ||\n      in->premultiplied > 1u) {', '  if (!(in->extend_start >= (uint32_t)GSHSCENE_EXTEND_COUNT || in->extend_end >= (uint32_t)GSHSCENE_EXTEND_COUNT ||\n      in->premultiplied > 1u)) {', GT),
+    ('gr-repeats-start', 'src', GR, 'g->extend_start == GSHSCENE_EXTEND_REPEAT || g->extend_start == GSHSCENE_EXTEND_REFLECT ||', '0 ||', GT),
+    ('gr-repeats-end', 'src', GR, 'g->extend_end == GSHSCENE_EXTEND_REPEAT || g->extend_end == GSHSCENE_EXTEND_REFLECT;', '0;', GT),
     ('gr-premul', 'src', GR, '      in->premultiplied > 1u) {', '      in->premultiplied > 2u) {', GT),
     ('gr-3d-unsupported', 'src', GR, '  return map_3d ? GSHSCENE_ERR_UNSUPPORTED : GSHSCENE_OK;', '  return (void)map_3d, GSHSCENE_OK;', GT),
     ('gr-3d-flag', 'src', GR, '  const int map_3d = in->map.dim == 3;', '  const int map_3d = in->map.dim != 3;', GT),
@@ -2053,6 +2058,8 @@ PLANTS += [
     ('gp-diff-palette', 'src', 'src/resource/pattern.c', '      return paint->resource ? paint->resource->u.gradient.palette_need : 0; /* G3 */', '      return 0;', GT),
     # S17: the plan, the report and the test sink
     ('gs-disp-kind', 'src', SK, '    if (gk >= 32 || !(caps->gradient_kinds & (UINT32_C(1) << gk))) {', '    if (gk >= 32) {', GTD),
+    ('gs-disp-ends', 'src', SK, '    if (ends & ~caps->gradient_extends) {', '    if (0) {', GTD),
+    ('gs-disp-ends-differ', 'src', SK, '(start != end ? GSHSCENE_GRADIENT_EXTENDS_DIFFERENT : 0);', '0;', GTD),
     ('gs-disp-reason', 'src', SK, '      d.reason = GSHSCENE_REASON_GRADIENT;', '      d.reason = GSHSCENE_REASON_ITEM_KIND;', GTD),
     ('gs-disp-palette', 'src', SK, '    uint32_t need = gradient->u.gradient.palette_need;\n    if (need && (!palette || palette->kind != GSHSCENE_RESOURCE_PALETTE || need > palette->u.palette.count)) {', '    uint32_t need = gradient->u.gradient.palette_need;\n    if (need && (!palette || palette->kind != GSHSCENE_RESOURCE_PALETTE || need >= palette->u.palette.count)) {', GTD),
     ('gs-disp-no-palette', 'src', SK, '    uint32_t need = gradient->u.gradient.palette_need;\n    if (need && (!palette || palette->kind', '    uint32_t need = gradient->u.gradient.palette_need;\n    if (need && palette && (palette->kind', GTD),
@@ -2083,6 +2090,7 @@ PLANTS += [
     ('ds-caps-kinds', 'src', DS, '  for (uint32_t k = GSHSCENE_GRADIENT_LINEAR; k < GSHSCENE_GRADIENT_KIND_COUNT; k++) {', '  for (uint32_t k = GSHSCENE_GRADIENT_RADIAL; k < GSHSCENE_GRADIENT_KIND_COUNT; k++) {', GTD),
     ('ds-caps-spaces', 'src', DS, ' | GSHSCENE_CAP_GRADIENT_SPACES | GSHSCENE_CAP_PREPARE |', ' | GSHSCENE_CAP_PREPARE |', GTD),
     ('ds-caps-valid', 'src', DS, ' && !(caps->gradient_kinds & ~kinds) &&', ' && (kinds || 1) &&', GTD),
+    ('ds-caps-ends', 'src', DS, '!(caps->gradient_extends & ~GSHSCENE_GRADIENT_EXTENDS_ALL) &&', '1 &&', GTD),
     ('ds-caps-valid-bit0', 'src', DS, ' - 1u) & ~UINT32_C(1);', ' - 1u);', GTD),
     # the float-free gradient (fixed.h)
     ('gf-d', 'src', FX, '      g.d[0] = ((double)v[4] - (double)v[0]) / unit;', '      g.d[0] = (double)v[4] / unit;', GT),

@@ -59,6 +59,7 @@ GSHSCENE_Sink_Caps caps_with(uint32_t flags) {
   caps.composites = 0xFFFFFFFFu;
   caps.stroke_native = GSHSCENE_STROKE_NATIVE_ALL;
   caps.gradient_kinds = 0xe;
+  caps.gradient_extends = GSHSCENE_GRADIENT_EXTENDS_ALL;
   caps.image_filters = 0xf;
   caps.image_extends = 0xf;
   caps.image_formats = GSHSCENE_IMAGE_FORMAT_ALL;

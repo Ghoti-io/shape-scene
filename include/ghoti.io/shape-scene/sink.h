@@ -190,8 +190,9 @@
  *
  * **S17 Gradients (paint.h, G1 to G13).**  A gradient reaches a sink by handle,
  * as every resource does, and a sink reads it with `gshscene_resource_gradient`.
- * The caps' `gradient_kinds` name the kinds it draws; a fill of another kind is
- * refused by the planning pass (`GRADIENT`), so a sink that has none, such as
+ * The caps' `gradient_kinds` name the kinds it draws and `gradient_extends` the
+ * modes of its ends; a fill of another kind is refused by the planning pass
+ * (`GRADIENT`), and one with ends the sink cannot draw, `GRADIENT_EXTEND`, so a sink that has none, such as
  * one written before gradients, never draws one wrong: under strict the render
  * fails before the sink is called.  Without ::GSHSCENE_CAP_GRADIENT_SPACES a
  * stated interpolation space other than the target's is approximated
@@ -502,6 +503,20 @@ typedef struct GSHSCENE_Target {
 #define GSHSCENE_MASK_NATIVE_ALL ((UINT32_C(1) << 12) - 1)          ///< Every feature defined.
 /** @} */
 
+/**
+ * @name Gradient extends (S17)
+ *
+ * The bits of `gradient_extends`, which are `1 << mode` for each ::GSHSCENE_Extend and one more for ends that differ.  A gradient
+ * needs the bit of each of its two ends' modes, and ::GSHSCENE_GRADIENT_EXTENDS_DIFFERENT when the two are not the same.  A
+ * format with one spread method for both ends, none of them unextended, claims `PAD`, `REPEAT` and `REFLECT`; one with an on or
+ * off for each end claims `PAD`, `NONE` and `DIFFERENT`.  The values are pinned.
+ * @{
+ */
+#define GSHSCENE_GRADIENT_EXTENDS_DIFFERENT (UINT32_C(1) << 8) ///< The two ends may have different modes.
+/** Every bit defined. */
+#define GSHSCENE_GRADIENT_EXTENDS_ALL (((UINT32_C(1) << GSHSCENE_EXTEND_COUNT) - 1u) | GSHSCENE_GRADIENT_EXTENDS_DIFFERENT)
+/** @} */
+
 /** @brief Where a sink checks its cancel token (S7).  The values are pinned. */
 typedef enum GSHSCENE_Cancel_Unit {
   GSHSCENE_CANCEL_BETWEEN_UNITS = 1, ///< Before the first unit and after each unit's progress call.
@@ -520,6 +535,12 @@ typedef struct GSHSCENE_Sink_Caps {
   const char * work_measure;  ///< A static string naming the measure ("units", "cells+points+pixels"); not NULL.
   /** Bit `1 << kind` for each ::GSHSCENE_Gradient_Kind drawn (S17); 0, a sink that draws no gradient. */
   uint32_t gradient_kinds;
+  /**
+   * Bit `1 << extend` for each ::GSHSCENE_Extend drawn at an end of a gradient, and ::GSHSCENE_GRADIENT_EXTENDS_DIFFERENT
+   * when the two ends may have different modes (S17); 0, a sink that draws no gradient.  A gradient needing a bit that is
+   * not here is refused, `GRADIENT_EXTEND`, the missing bits in `second`.
+   */
+  uint32_t gradient_extends;
   /** The `GSHSCENE_STROKE_NATIVE_*` features a sink emits as a stroke (S20, stroke.h SK11); 0, none. */
   uint32_t stroke_native;
   /** Bit `1 << filter` for each ::GSHSCENE_Image_Filter drawn (S21, IP15); 0, none: a missing one is approximated, `IMAGE_FILTER`. */
@@ -870,7 +891,8 @@ typedef struct GSHSCENE_Disposition {
  * with reason `PLACEHOLDER` and `source << 16 | code` in `detail` (PH3, PH4).  Then, in this order: a kind the caps do
  * not draw is refused (`ITEM_KIND`); a fill, clip or stroke of a glyph run from a
  * font without `GLYPHS_FROM_FONT` is refused (`GLYPH_SOURCE`); a gradient fill or stroke of a kind not in
- * `gradient_kinds` is refused (`GRADIENT`); a fill or stroke whose palette paint, or a stop of whose gradient, names an
+ * `gradient_kinds` is refused (`GRADIENT`), then one whose ends need a bit `gradient_extends` lacks (`GRADIENT_EXTEND`, the
+ * missing bits in `detail`); a fill or stroke whose palette paint, or a stop of whose gradient, names an
  * entry @p palette does not have (::gshscene_paint_resolve, G3) is refused (`PALETTE_ENTRY`); a group whose operator
  * the caps do not composite is refused (`COMPOSITE`); a non-isolated group without `GROUP_NON_ISOLATED`, a knockout
  * group without `GROUP_KNOCKOUT` and a group with a soft mask without `GROUP_SOFT_MASK` are refused, in that order
