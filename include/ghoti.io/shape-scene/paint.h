@@ -350,6 +350,12 @@ typedef enum GSHSCENE_Paint_Kind {
    * kind is `ERR_INVALID`, as any kind this build does not define is.
    */
   GSHSCENE_PAINT_HATCH = 6,
+  /**
+   * A mesh resource of the list's store (mesh.h, ME1 to ME7): colored triangles or patches.  `resource` names it,
+   * `rgba[0..2]` zero, `rgba[3]` its alpha multiplier, the space zero, the entry zero.  Allowed on a fill and on a stroke;
+   * never a gradient stop, a mesh corner or a tint.
+   */
+  GSHSCENE_PAINT_MESH = 7,
   GSHSCENE_PAINT_KIND_COUNT    ///< Closes the enum.
 } GSHSCENE_Paint_Kind;
 
@@ -364,7 +370,7 @@ typedef struct GSHSCENE_Paint {
   /** Solid: the color space of the components (zero is the target's).  Foreground: zero. */
   GSHSCENE_Color_Space space;
   /**
-   * Gradient: the gradient resource.  Image: the image-paint resource.  Pattern: the pattern resource.  The list holds a reference.  NULL for a solid,
+   * Gradient: the gradient resource.  Mesh: the mesh resource.  Image: the image-paint resource.  Pattern: the pattern resource.  The list holds a reference.  NULL for a solid,
    * foreground or palette paint (and required to be).
    */
   const GSHSCENE_Resource * resource;

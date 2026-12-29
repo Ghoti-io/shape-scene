@@ -47,7 +47,7 @@ TEST(Report, EveryClassAndReasonHasItsOwnString) {
       "group-isolation", "group-knockout", "soft-mask", "stroke-style", "stroke-zero-width",
       "stroke-centerline", "placeholder", "image", "image-filter", "image-filter-space", "mask-feature", "pattern",
       "pattern-degenerate", "pattern-resampled", "hatch", "hatch-degenerate", "clip-union", "union-overlap", "antialias", "pattern-overflow", "union-inner", "filter", "filter-primitive", "filter-map", "filter-backdrop", "region", "projective",
-      "gradient-extend"};
+      "gradient-extend", "mesh"};
   ASSERT_EQ(sizeof names / sizeof names[0], (size_t)GSHSCENE_REASON_COUNT - 1);
   for (int r = GSHSCENE_REASON_ITEM_KIND; r < GSHSCENE_REASON_COUNT; r++) {
     EXPECT_STREQ(gshscene_reason_string((GSHSCENE_Reason)r), names[r - 1]) << r;
@@ -108,7 +108,7 @@ TEST(Report, ThePinnedValuesArePinned) {
   EXPECT_EQ((int)GSHSCENE_REASON_REGION, 50);
   EXPECT_EQ((int)GSHSCENE_REASON_PROJECTIVE, 51);
   EXPECT_EQ((int)GSHSCENE_REASON_GRADIENT_EXTEND, 52);
-  EXPECT_EQ((int)GSHSCENE_REASON_COUNT, 53);
+  EXPECT_EQ((int)GSHSCENE_REASON_COUNT, 54);
 }
 
 TEST(Report, ThePlaceholderRegistryIsPinnedAndNamed) {

@@ -209,6 +209,7 @@ typedef enum GSHSCENE_Resource_Kind {
   GSHSCENE_RESOURCE_FILTER = 16,   ///< A filter: a region and a graph of primitives that processes a group's result (filter.h, FL1).
   GSHSCENE_RESOURCE_LINETYPE = 17, ///< A linetype: a DXF dash pattern whose elements may carry text or a shape; a stroke style names one (stroke.h, LT1 to LT8).
   GSHSCENE_RESOURCE_RUN_TEXT = 18, ///< The characters a glyph run stands for, and which glyph stands for which (RT1 to RT6).
+  GSHSCENE_RESOURCE_MESH = 19,     ///< A mesh: colored triangles or patches, which a mesh paint names (mesh.h, ME1).
   GSHSCENE_RESOURCE_KIND_COUNT     ///< Closes the enum.
 } GSHSCENE_Resource_Kind;
 
@@ -217,7 +218,7 @@ typedef enum GSHSCENE_Resource_Kind {
  *
  * @param kind The kind, including a value outside the enum.
  * @return A static string, never NULL: "path", "glyph-run", "picture",
- *   "gradient", "image", "face", "palette", "stroke-style", "plane", "image-paint", "mask", "pattern", "hatch", "clip-union", "width-profile", "filter", "linetype", "run-text", or "unknown resource kind".
+ *   "gradient", "image", "face", "palette", "stroke-style", "plane", "image-paint", "mask", "pattern", "hatch", "clip-union", "width-profile", "filter", "linetype", "run-text", "mesh", or "unknown resource kind".
  */
 GSHSCENE_API const char * gshscene_resource_kind_string(GSHSCENE_Resource_Kind kind);
 

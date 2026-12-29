@@ -380,6 +380,14 @@ static GSHSCENE_Result copy_into(GSHSCENE_Store * dst, const GSHSCENE_Resource *
     }
     break;
   }
+  case GSHSCENE_RESOURCE_MESH: {
+    GSHSCENE_Mesh mesh;
+    r = gshscene_resource_mesh(from, &mesh);
+    if (r == GSHSCENE_OK) {
+      r = gshscene_store_intern_mesh(dst, &mesh, out);
+    }
+    break;
+  }
   case GSHSCENE_RESOURCE_PLANE:
     r = gshscene_store_intern_plane(dst, out);
     break;

@@ -212,7 +212,7 @@ Shape Scene has not had its first release, so its API can still change.
 Everything listed above works. Not implemented:
 
 - an output that uses the graphics card. The names for one are reserved.
-- mesh gradients, and color profiles in paints
+- color profiles in paints, and bicubic color in a mesh of patches
 - a file format for saving a scene. The dump functions are for debugging.
 
 | Platform | State |

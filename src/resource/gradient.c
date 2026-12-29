@@ -591,6 +591,8 @@ GSHSCENE_Reason gshscene_paint_notice(const GSHSCENE_Item * item, const GSHGEOM_
     paint_map = &g->map;
   } else if (item->paint.kind == GSHSCENE_PAINT_IMAGE && item->paint.resource->kind == GSHSCENE_RESOURCE_IMAGE_PAINT) {
     paint_map = &item->paint.resource->u.imagepaint.p.map;
+  } else if (item->paint.kind == GSHSCENE_PAINT_MESH && item->paint.resource->kind == GSHSCENE_RESOURCE_MESH) {
+    paint_map = &item->paint.resource->u.mesh.m.map;
   } else {
     return (GSHSCENE_Reason)0;
   }

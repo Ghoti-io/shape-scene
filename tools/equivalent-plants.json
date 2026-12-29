@@ -497,7 +497,7 @@
 "bl-512-del",
 "srcl",
 "src/list/list.c",
-"553:out->composite = GSHSCENE_COMPOSITE_SRC_OVER;",
+"566:out->composite = GSHSCENE_COMPOSITE_SRC_OVER;",
 ";",
 [
 "testBytes",
@@ -526,7 +526,7 @@
 "rp-250-gt",
 "srcl",
 "src/sink/report.c",
-"293:nt > re",
+"295:nt > re",
 "nt >= re",
 [
 "testDump_sink",
@@ -548,7 +548,7 @@
 "rp-298-lt",
 "srcl",
 "src/sink/report.c",
-"342:<",
+"344:<",
 "<=",
 [
 "testDump_sink",
@@ -570,7 +570,7 @@
 "ds-278-gt",
 "srcl",
 "src/sink/dump_sink.c",
-"293:>",
+"297:>",
 ">=",
 [
 "testDump_sink",
@@ -592,7 +592,7 @@
 "ds-280-gt",
 "srcl",
 "src/sink/dump_sink.c",
-"295:>",
+"299:>",
 ">=",
 [
 "testDump_sink",
@@ -614,7 +614,7 @@
 "ds-422-lt",
 "srcl",
 "src/sink/dump_sink.c",
-"437:<",
+"446:<",
 "<=",
 [
 "testDump_sink",
@@ -636,7 +636,7 @@
 "ds-629-gt",
 "srcl",
 "src/sink/dump_sink.c",
-"644:>",
+"653:>",
 ">=",
 [
 "testDump_sink",
@@ -658,7 +658,7 @@
 "ds-630-gt",
 "srcl",
 "src/sink/dump_sink.c",
-"645:>",
+"654:>",
 ">=",
 [
 "testDump_sink",
@@ -680,7 +680,7 @@
 "ds-631-lt",
 "srcl",
 "src/sink/dump_sink.c",
-"646:<",
+"655:<",
 "<=",
 [
 "testDump_sink",
@@ -702,7 +702,7 @@
 "ds-632-lt",
 "srcl",
 "src/sink/dump_sink.c",
-"647:<",
+"656:<",
 "<=",
 [
 "testDump_sink",
@@ -724,7 +724,7 @@
 "ds-642-lt",
 "srcl",
 "src/sink/dump_sink.c",
-"657:<",
+"666:<",
 "<=",
 [
 "testDump_sink",
@@ -746,7 +746,7 @@
 "ds-643-lt",
 "srcl",
 "src/sink/dump_sink.c",
-"658:<",
+"667:<",
 "<=",
 [
 "testDump_sink",
@@ -768,7 +768,7 @@
 "ds-644-gt",
 "srcl",
 "src/sink/dump_sink.c",
-"659:>",
+"668:>",
 ">=",
 [
 "testDump_sink",
@@ -790,7 +790,7 @@
 "ds-645-gt",
 "srcl",
 "src/sink/dump_sink.c",
-"660:>",
+"669:>",
 ">=",
 [
 "testDump_sink",

@@ -252,6 +252,8 @@ int gshscene_paint_reads_foreground(const GSHSCENE_Paint * paint) {
       return 1;
     case GSHSCENE_PAINT_GRADIENT:
       return paint->resource && paint->resource->u.gradient.foreground != 0;
+    case GSHSCENE_PAINT_MESH:
+      return paint->resource && paint->resource->u.mesh.foreground != 0;
     case GSHSCENE_PAINT_IMAGE:
       return paint->resource && paint->resource->u.imagepaint.foreground != 0; /* IP10: a foreground tint */
     case GSHSCENE_PAINT_PATTERN:
@@ -272,6 +274,8 @@ uint32_t gshscene_paint_palette_need(const GSHSCENE_Paint * paint) {
       return paint->entry + 1u;
     case GSHSCENE_PAINT_GRADIENT:
       return paint->resource ? paint->resource->u.gradient.palette_need : 0; /* G3 */
+    case GSHSCENE_PAINT_MESH:
+      return paint->resource ? paint->resource->u.mesh.palette_need : 0;
     case GSHSCENE_PAINT_IMAGE:
       return paint->resource ? paint->resource->u.imagepaint.palette_need : 0; /* IP10: a palette tint */
     case GSHSCENE_PAINT_PATTERN:

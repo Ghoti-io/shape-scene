@@ -116,6 +116,15 @@ struct GSHSCENE_Resource {
       int foreground;                 /* a stop is a foreground paint */
     } gradient;
     struct {
+      GSHSCENE_Mesh m;                /* canonical (mesh.h); the arrays point at the copies below */
+      double * points;
+      GSHSCENE_Paint * colors;        /* NULL with a color line */
+      double * params;                /* NULL without one */
+      GSHSCENE_Gradient_Stop * stops; /* sorted stably by offset */
+      uint32_t palette_need;          /* the largest palette entry a corner or stop names, plus one; 0 for none */
+      int foreground;                 /* a corner or stop is a foreground paint */
+    } mesh;
+    struct {
       GSHSCENE_Stroke_Style s; /* canonical (SK3); dashes points at the copy below */
       double * dashes;         /* dash_count of them, NULL for none */
     } stroke;
@@ -363,6 +372,17 @@ int gshscene_map_singular(const GSHGEOM_Map * map);
 
 /** G10: whether a gradient draws nothing wherever it is. */
 int gshscene_gradient_degenerate(const GSHSCENE_Gradient * g);
+
+/* --- mesh.c ------------------------------------------------------------------ */
+
+/** Whether a mesh resource has the canonical content @p source (a GSHSCENE_Mesh, stops sorted). */
+int gshscene_mesh_matches(const GSHSCENE_Resource * resource, const void * source);
+
+/** Free a mesh's arrays. */
+void gshscene_mesh_free(GSHSCENE_Resource * resource);
+
+/** The payload of a mesh's dump; negative on failure. */
+int gshscene_mesh_dump(const GSHSCENE_Resource * resource, FILE * out);
 
 /* --- stroke.c ---------------------------------------------------------------- */
 

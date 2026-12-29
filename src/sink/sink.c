@@ -303,6 +303,22 @@ GSHSCENE_Disposition gshscene_caps_disposition_unit(const GSHSCENE_Sink_Caps * c
       return d;
     }
   }
+  const GSHSCENE_Resource * mesh = painted && item->paint.kind == GSHSCENE_PAINT_MESH && item->paint.resource &&
+          item->paint.resource->kind == GSHSCENE_RESOURCE_MESH ? item->paint.resource : NULL;
+  if (mesh) {
+    /* ME6: a kind the sink does not draw is refused; the store refused any other value than the three. */
+    if (!(caps->mesh_kinds & (UINT32_C(1) << mesh->u.mesh.m.kind))) {
+      d.entry_class = GSHSCENE_ENTRY_REFUSED;
+      d.reason = GSHSCENE_REASON_MESH;
+      return d;
+    }
+    uint32_t need = mesh->u.mesh.palette_need;
+    if (need && (!palette || palette->kind != GSHSCENE_RESOURCE_PALETTE || need > palette->u.palette.count)) {
+      d.entry_class = GSHSCENE_ENTRY_REFUSED;
+      d.reason = GSHSCENE_REASON_PALETTE_ENTRY;
+      return d;
+    }
+  }
   const GSHSCENE_Resource * image_paint =
       painted && item->paint.kind == GSHSCENE_PAINT_IMAGE && item->paint.resource &&
           item->paint.resource->kind == GSHSCENE_RESOURCE_IMAGE_PAINT ? item->paint.resource : NULL;
@@ -482,6 +498,13 @@ GSHSCENE_Disposition gshscene_caps_disposition_unit(const GSHSCENE_Sink_Caps * c
       !(target_space && gshscene_space_equal(&gradient->u.gradient.g.space, target_space))) {
     d.entry_class = GSHSCENE_ENTRY_APPROXIMATED;
     d.reason = GSHSCENE_REASON_INTERPOLATION_SPACE;
+    return d;
+  }
+  if (mesh && !(caps->flags & GSHSCENE_CAP_GRADIENT_SPACES) && !gshscene_color_space_is_target(&mesh->u.mesh.m.space) &&
+      !(target_space && gshscene_space_equal(&mesh->u.mesh.m.space, target_space))) {
+    const GSHSCENE_Reason spaces = GSHSCENE_REASON_INTERPOLATION_SPACE;
+    d.entry_class = GSHSCENE_ENTRY_APPROXIMATED;
+    d.reason = spaces;
     return d;
   }
   if (item->kind == GSHSCENE_ITEM_PROJECTIVE &&

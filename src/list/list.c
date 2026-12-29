@@ -452,6 +452,19 @@ static GSHSCENE_Result check_rule(GSHGEOM_Fill_Rule rule) {
 }
 
 static GSHSCENE_Result canonical_paint(const GSHSCENE_Store * store, const GSHSCENE_Paint * paint, GSHSCENE_Paint * out) {
+  if (paint && paint->kind == GSHSCENE_PAINT_MESH) {
+    /* A mesh paint names a mesh of the list's store (mesh.h, ME6); the rest of it has a foreground paint's one spelling. */
+    if (!paint->resource || paint->resource->kind != GSHSCENE_RESOURCE_MESH || paint->resource->store != store) {
+      return GSHSCENE_ERR_INVALID;
+    }
+    GSHSCENE_Paint rest = *paint;
+    rest.kind = GSHSCENE_PAINT_FOREGROUND;
+    rest.resource = NULL;
+    const GSHSCENE_Result named = canonical_paint(store, &rest, out);
+    out->kind = named == GSHSCENE_OK ? GSHSCENE_PAINT_MESH : out->kind;
+    out->resource = named == GSHSCENE_OK ? paint->resource : NULL;
+    return named;
+  }
   memset(out, 0, sizeof *out);
   out->kind = GSHSCENE_PAINT_SOLID;
   out->rgba[3] = 1.0;

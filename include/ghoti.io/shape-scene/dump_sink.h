@@ -115,7 +115,8 @@
  * `P:T:<gamma hex>`) and one line `r <offset> <r> <g> <b> <a>` per stop as
  * `gshscene_gradient_resolve` gives it (each double's bits; the request's list's
  * foreground and palette, the target's resolved space): once per gradient per
- * render, by id, as a writer emits one; after a stroke's record, the first time the render meets its style, its record
+ * render, by id, as a writer emits one; for a mesh, likewise, `N <id> <hash> kind=N space=<space> elements=N stops=N`
+ * and one line `n <offset> <r> <g> <b> <a>` per stop of its color line, or with none `n <r> <g> <b> <a>` per corner; after a stroke's record, the first time the render meets its style, its record
  * `Q <id> <hash> width=<hex> space=N join=N miter=<hex> cap=N degenerate=N align=N rule=N scope=N offset=<hex>
  * dashes=N profile=<hash>` (the style's dump fields) and a line `d <hex>` per dash, once per style per render, as a
  * writer emits a style once, then the gradient's record as for a fill; after a group's record, when it names a mask the

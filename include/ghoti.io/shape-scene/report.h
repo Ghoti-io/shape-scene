@@ -194,6 +194,7 @@ typedef enum GSHSCENE_Reason {
   GSHSCENE_REASON_REGION = 50,        ///< Refused, per fill or stroke: the sink's format cannot state the region the item covers exactly (a fill rule its fills lack where it would change the region, a union of overlapping pieces under translucency).  Decided by the sink at the render, from the geometry; the planning pass cannot see it.  Never approximated: the item is skipped.
   GSHSCENE_REASON_PROJECTIVE = 51,    ///< Refused, per projective item: the sink does not claim ::GSHSCENE_CAP_PROJECTIVE (projective.h, PJ9).
   GSHSCENE_REASON_GRADIENT_EXTEND = 52, ///< Refused, per fill or stroke: the sink does not draw the gradient's ends (G13); `second` names the missing `gradient_extends` bits (sink.h).
+  GSHSCENE_REASON_MESH = 53,          ///< Refused, per fill or stroke: the sink does not draw this kind of mesh (mesh.h, ME6).
   GSHSCENE_REASON_COUNT               ///< Closes the enum.
 } GSHSCENE_Reason;
 

@@ -107,6 +107,8 @@ const char * gshscene_reason_string(GSHSCENE_Reason reason) {
       return "gradient";
     case GSHSCENE_REASON_GRADIENT_EXTEND:
       return "gradient-extend";
+    case GSHSCENE_REASON_MESH:
+      return "mesh";
     case GSHSCENE_REASON_INTERPOLATION_SPACE:
       return "interpolation-space";
     case GSHSCENE_REASON_MAP_NOT_INVERTIBLE:

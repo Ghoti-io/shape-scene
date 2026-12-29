@@ -196,6 +196,9 @@ static void caps_full(GSHSCENE_Sink_Caps * caps, int readback) {
     caps->gradient_kinds |= UINT32_C(1) << k;
   }
   caps->gradient_extends = GSHSCENE_GRADIENT_EXTENDS_ALL;
+  for (uint32_t k = GSHSCENE_MESH_TRIANGLES; k < GSHSCENE_MESH_KIND_COUNT; k++) {
+    caps->mesh_kinds |= UINT32_C(1) << k;
+  }
   /* Every image paint: it records each, by handle (S21). */
   caps->image_filters = (UINT32_C(1) << GSHSCENE_IMAGE_FILTER_COUNT) - 1u;
   caps->image_extends = (UINT32_C(1) << GSHSCENE_IMAGE_EXTEND_COUNT) - 1u;
@@ -239,6 +242,7 @@ static int caps_valid(const GSHSCENE_Sink_Caps * caps) {
   const uint32_t kinds = ((UINT32_C(1) << GSHSCENE_GRADIENT_KIND_COUNT) - 1u) & ~UINT32_C(1);
   return !(caps->flags & ~GSHSCENE_CAP_FLAGS_ALL) && !(caps->gradient_kinds & ~kinds) &&
       !(caps->gradient_extends & ~GSHSCENE_GRADIENT_EXTENDS_ALL) &&
+      !(caps->mesh_kinds & ~(((UINT32_C(1) << GSHSCENE_MESH_KIND_COUNT) - 1u) & ~UINT32_C(1))) &&
       !(caps->image_filters & ~((UINT32_C(1) << GSHSCENE_IMAGE_FILTER_COUNT) - 1u)) &&
       !(caps->image_extends & ~((UINT32_C(1) << GSHSCENE_IMAGE_EXTEND_COUNT) - 1u)) &&
       !(caps->image_formats & ~GSHSCENE_IMAGE_FORMAT_ALL) &&
@@ -319,6 +323,11 @@ static void gradient_need(const GSHSCENE_List * list, size_t * fills, size_t * s
       *fills = gshscene_sat_add(*fills, 1);
       size_t n = item->paint.resource->u.gradient.g.stop_count;
       *stops = n > *stops ? n : *stops;
+    } else if ((item->kind == GSHSCENE_ITEM_FILL || item->kind == GSHSCENE_ITEM_STROKE) &&
+               item->paint.kind == GSHSCENE_PAINT_MESH) {
+      *fills = gshscene_sat_add(*fills, 1); /* one record a mesh, and its line's stops resolved */
+      const size_t line = item->paint.resource->u.mesh.m.stop_count;
+      *stops = line > *stops ? line : *stops;
     } else if ((item->kind == GSHSCENE_ITEM_FILL || item->kind == GSHSCENE_ITEM_STROKE) &&
                item->paint.kind == GSHSCENE_PAINT_IMAGE) {
       *fills = gshscene_sat_add(*fills, 2); /* its image paint and its image: each recorded once per render, by id */
@@ -1105,6 +1114,56 @@ static GSHSCENE_Result gradient_record(Run * run, const GSHSCENE_Resource * grad
 }
 
 /**
+ * The mesh's record (dump_sink.h), the first time a render meets its id (S17a): its colors through the one conversion,
+ * an element's corners or the color line's stops.
+ */
+static GSHSCENE_Result mesh_record(Run * run, const GSHSCENE_Resource * mesh, GSHSCENE_Result * failed) {
+  uint64_t id = dump_id(mesh);
+  for (size_t i = 0; i < run->gradient_count; i++) {
+    if (run->gradients[i] == id) {
+      return GSHSCENE_OK;
+    }
+  }
+  const GSHSCENE_List * list = run->job->request.list;
+  const GSHSCENE_Resource * palette = gshscene_list_palette(list);
+  const GSHSCENE_Mesh * m = &mesh->u.mesh.m;
+  GSHSCENE_Color front;
+  GSHSCENE_Color_Space space;
+  gshscene_list_foreground(list, &front);
+  if (gshscene_mesh_resolve_stops(mesh, &front, palette, &run->job->target_space, &space, run->stops,
+          run->stop_capacity) != GSHSCENE_OK) {
+    return GSHSCENE_ERR_INTERNAL; /* the plan refused a missing entry; nothing else can fail */
+  }
+  run->gradients[run->gradient_count++] = id;
+  snprintf(run->line, LINE_BYTES,
+      "N %" PRIu64 " %016" PRIx64 " kind=%u space=%u:%u:%016" PRIx64 " elements=%" PRIu64 " stops=%" PRIu64 "\n", id,
+      gshscene_resource_hash(mesh), (unsigned)m->kind, (unsigned)space.primaries, (unsigned)space.transfer,
+      gshgeom_f64_bits(space.gamma), (uint64_t)m->element_count, (uint64_t)m->stop_count);
+  emit_text(run, run->line, failed);
+  for (size_t i = 0; i < m->stop_count; i++) {
+    const GSHSCENE_Resolved_Stop * stop = &run->stops[i];
+    snprintf(run->line, LINE_BYTES, "n %016" PRIx64 " %016" PRIx64 " %016" PRIx64 " %016" PRIx64 " %016" PRIx64 "\n",
+        gshgeom_f64_bits(stop->offset), gshgeom_f64_bits(stop->rgba[0]), gshgeom_f64_bits(stop->rgba[1]),
+        gshgeom_f64_bits(stop->rgba[2]), gshgeom_f64_bits(stop->rgba[3]));
+    emit_text(run, run->line, failed);
+  }
+  const size_t corners = gshscene_mesh_corners(m->kind);
+  for (size_t e = 0; !m->stop_count && e < m->element_count; e++) {
+    double rgba[GSHSCENE_MESH_CORNERS_MAX][4];
+    if (gshscene_mesh_corner_colors(mesh, e, &front, palette, &run->job->target_space, NULL, rgba) != GSHSCENE_OK) {
+      return GSHSCENE_ERR_INTERNAL;
+    }
+    for (size_t c = 0; c < corners; c++) {
+      snprintf(run->line, LINE_BYTES, "n %016" PRIx64 " %016" PRIx64 " %016" PRIx64 " %016" PRIx64 "\n",
+          gshgeom_f64_bits(rgba[c][0]), gshgeom_f64_bits(rgba[c][1]), gshgeom_f64_bits(rgba[c][2]),
+          gshgeom_f64_bits(rgba[c][3]));
+      emit_text(run, run->line, failed);
+    }
+  }
+  return GSHSCENE_OK;
+}
+
+/**
  * A mask's records (dump_sink.h, MK14), the first time a render meets its id: the mask's own dump with the id and the picture's
  * hash, never the picture's items, as a writer emits an `SMask` once and names it by handle.
  */
@@ -1620,6 +1679,10 @@ static GSHSCENE_Result stroke_unit(Run * run, const GSHSCENE_Item * item, const 
     Box sbox = {b.empty, b.min.x, b.min.y, b.max.x, b.max.y};
     copies_record(run, item, count, &sbox, &failed);
   }
+  if (item->paint.kind == GSHSCENE_PAINT_MESH) {
+    snprintf(run->line, LINE_BYTES, " mesh=%" PRIu64, dump_id(item->paint.resource));
+    emit_text(run, run->line, &failed);
+  }
   if (b.empty) {
     snprintf(run->line, LINE_BYTES, " box=- expand=%u outline=%s\n", (unsigned)expand, outline_text);
   } else {
@@ -1633,6 +1696,8 @@ static GSHSCENE_Result stroke_unit(Run * run, const GSHSCENE_Item * item, const 
   GSHSCENE_Result r = style_record(run, item->style, &failed);
   if (r == GSHSCENE_OK && item->paint.kind == GSHSCENE_PAINT_GRADIENT) {
     r = gradient_record(run, item->paint.resource, &failed);
+  } else if (r == GSHSCENE_OK && item->paint.kind == GSHSCENE_PAINT_MESH) {
+    r = mesh_record(run, item->paint.resource, &failed);
   } else if (r == GSHSCENE_OK && item->paint.kind == GSHSCENE_PAINT_IMAGE) {
     r = image_paint_record(run, item->paint.resource, &failed);
   } else if (r == GSHSCENE_OK && item->paint.kind == GSHSCENE_PAINT_PATTERN) {
@@ -1904,6 +1969,10 @@ static GSHSCENE_Result unit(Run * run, const GSHSCENE_Item * item, const size_t 
         }
         emit_text(run, run->line, &failed);
       }
+      if (item->kind == GSHSCENE_ITEM_FILL && item->paint.kind == GSHSCENE_PAINT_MESH) {
+        snprintf(run->line, LINE_BYTES, " mesh=%" PRIu64, dump_id(item->paint.resource));
+        emit_text(run, run->line, &failed);
+      }
       emit_text(run, " box=", &failed);
       if (plane) {
         emit_text(run, "*\n", &failed); /* PL6: unbounded, not empty */
@@ -1916,6 +1985,11 @@ static GSHSCENE_Result unit(Run * run, const GSHSCENE_Item * item, const size_t 
       }
       if (item->kind == GSHSCENE_ITEM_FILL && item->paint.kind == GSHSCENE_PAINT_GRADIENT) {
         GSHSCENE_Result r = gradient_record(run, item->paint.resource, &failed);
+        if (r != GSHSCENE_OK) {
+          return r;
+        }
+      } else if (item->kind == GSHSCENE_ITEM_FILL && item->paint.kind == GSHSCENE_PAINT_MESH) {
+        GSHSCENE_Result r = mesh_record(run, item->paint.resource, &failed);
         if (r != GSHSCENE_OK) {
           return r;
         }

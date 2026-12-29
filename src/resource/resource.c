@@ -57,6 +57,8 @@ const char * gshscene_resource_kind_string(GSHSCENE_Resource_Kind kind) {
       return "face";
     case GSHSCENE_RESOURCE_RUN_TEXT:
       return "run-text";
+    case GSHSCENE_RESOURCE_MESH:
+      return "mesh";
     case GSHSCENE_RESOURCE_PALETTE:
       return "palette";
     case GSHSCENE_RESOURCE_STROKE_STYLE:
@@ -265,6 +267,8 @@ int gshscene_resource_matches(const GSHSCENE_Resource * resource, const GSHSCENE
     }
     case GSHSCENE_RESOURCE_GRADIENT:
       return gshscene_gradient_matches(resource, probe->source);
+    case GSHSCENE_RESOURCE_MESH:
+      return gshscene_mesh_matches(resource, probe->source);
     case GSHSCENE_RESOURCE_STROKE_STYLE:
       return gshscene_stroke_matches(resource, probe->source);
     case GSHSCENE_RESOURCE_IMAGE:
@@ -325,6 +329,9 @@ void gshscene_resource_free_content(GSHSCENE_Resource * resource) {
       break;
     case GSHSCENE_RESOURCE_GRADIENT:
       gshscene_gradient_free(resource);
+      break;
+    case GSHSCENE_RESOURCE_MESH:
+      gshscene_mesh_free(resource);
       break;
     case GSHSCENE_RESOURCE_STROKE_STYLE:
       gshscene_stroke_free(resource);
@@ -1082,6 +1089,11 @@ GSHSCENE_Result gshscene_resource_dump(const GSHSCENE_Resource * resource, FILE 
     }
     case GSHSCENE_RESOURCE_GRADIENT:
       if (gshscene_gradient_dump(resource, out) < 0) {
+        return GSHSCENE_ERR_IO;
+      }
+      break;
+    case GSHSCENE_RESOURCE_MESH:
+      if (gshscene_mesh_dump(resource, out) < 0) {
         return GSHSCENE_ERR_IO;
       }
       break;

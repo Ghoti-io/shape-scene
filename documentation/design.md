@@ -1782,6 +1782,34 @@ font: integer geometry over `2^bits` (linear's rotation point becomes `d = p2 - 
 is `design_to_model(size / upem, g) . T` about the run's first glyph `g`, where a design point lands where the glyph's
 outline puts it. `gshscene_list_fill_gradient_fixed` fills a run with a gradient and a fixed alpha.
 
+## Meshes (normative; ME1 to ME7)
+
+The rules are in `mesh.h`. A mesh paint is what PDF's shading types 4 to 7 are (ISO 32000-1 8.7.4.5.5 to 8.7.4.5.8),
+and what a triangle mesh or a mesh of Coons patches is anywhere else. Decisions behind the rules:
+
+- **The elements are whole.** Edge flags, the lattice of type 5 and every bit depth are the front end's; a shared side
+  is shared by equal numbers. A writer can emit any mesh as free triangles or unflagged patches.
+- **The color is a paint, not a composite.** One point takes one element's color: the latest one, and in a folded
+  patch the largest `v`, then the largest `u` (8.7.4.5.7). The paint's result is then composited once, so a
+  translucent mesh does not show its own overlaps.
+- **The function stays a color line.** With PDF's `Function` entry the corners carry `t`, `t` is interpolated, and the
+  color is the line's: the order the standard requires. The front end samples the function into stops.
+- **Colors are interpolated in the mesh's space.** A CMYK, Lab or other source space the waist does not carry is
+  converted by the front end at the corners, which is approximate and its report's to say.
+- **Flattening is the library's, so that every sink leaves no seam.** `gshscene_mesh_tessellate` flattens a side from
+  that side's four points alone, by halving, which gives the same bits from either end. A vertex of a patch's grid on
+  a side takes the nearest point of that side's flattening, so the triangles' outline is the sides' chords whatever
+  the grid inside, and they cover all of it. A patch needs at most `2^8` cells a side at the tolerance asked, or it is
+  refused. A sink tests pixel centers with an exact orientation, boundary included, and paints the triangles in order.
+  A fold finer than a grid cell is resolved only to the cell's order.
+- **The mesh's outline is not antialiased**, as the unpainted part of a gradient is not.
+
+**SVG mesh gradients** (the drafts' `meshgradient`, not part of SVG 2 as published) use the same structure for
+`type="bilinear"`: Coons patches (a straight side is a cubic with its points at thirds), a color with opacity at each
+corner, later patches over earlier. `type="bicubic"` smooths the color across patches, which corner colors with
+bilinear weights cannot state. **It is not built**: it would need color derivatives at the corners beside the colors,
+or a front end that subdivides each patch into bilinear ones.
+
 ## The retained scene
 
 The retained scene is a builder above the waist (AD-1, AD-9): it emits lists over interned resources and

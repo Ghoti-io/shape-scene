@@ -206,6 +206,11 @@
  * resource id), and bakes what it needs from them itself; a writer emits a
  * gradient once per id and refers to it after.
  *
+ * **S17a Meshes (mesh.h, ME1 to ME7).**  A mesh paint reaches a sink by handle.  The caps' `mesh_kinds` name the kinds it
+ * draws; a fill or stroke of another kind is refused by the planning pass (`MESH`), and one with a corner or stop of a
+ * palette entry the palette in force lacks, `PALETTE_ENTRY`.  `GRADIENT_SPACES` covers a mesh's stated interpolation space
+ * as a gradient's.  A fill whose chain or mesh map is not invertible gets the `MAP_NOT_INVERTIBLE` notice and draws nothing.
+ *
  * **S18 Blend modes (list.h, B1 to B14; color-paint story P3).**  A blend mode is a
  * group's composite operator (13 to 27).  A sink claims each one it composites
  * in its caps' `composites` (bit `1 << op`); a group whose mode it lacks is
@@ -541,6 +546,8 @@ typedef struct GSHSCENE_Sink_Caps {
    * not here is refused, `GRADIENT_EXTEND`, the missing bits in `second`.
    */
   uint32_t gradient_extends;
+  /** Bit `1 << kind` for each ::GSHSCENE_Mesh_Kind drawn (mesh.h, ME6); 0, a sink that draws no mesh paint. */
+  uint32_t mesh_kinds;
   /** The `GSHSCENE_STROKE_NATIVE_*` features a sink emits as a stroke (S20, stroke.h SK11); 0, none. */
   uint32_t stroke_native;
   /** Bit `1 << filter` for each ::GSHSCENE_Image_Filter drawn (S21, IP15); 0, none: a missing one is approximated, `IMAGE_FILTER`. */
@@ -892,7 +899,7 @@ typedef struct GSHSCENE_Disposition {
  * not draw is refused (`ITEM_KIND`); a fill, clip or stroke of a glyph run from a
  * font without `GLYPHS_FROM_FONT` is refused (`GLYPH_SOURCE`); a gradient fill or stroke of a kind not in
  * `gradient_kinds` is refused (`GRADIENT`), then one whose ends need a bit `gradient_extends` lacks (`GRADIENT_EXTEND`, the
- * missing bits in `detail`); a fill or stroke whose palette paint, or a stop of whose gradient, names an
+ * missing bits in `detail`); a mesh fill or stroke of a kind not in `mesh_kinds` is refused (`MESH`); a fill or stroke whose palette paint, or a stop of whose gradient, names an
  * entry @p palette does not have (::gshscene_paint_resolve, G3) is refused (`PALETTE_ENTRY`); a group whose operator
  * the caps do not composite is refused (`COMPOSITE`); a non-isolated group without `GROUP_NON_ISOLATED`, a knockout
  * group without `GROUP_KNOCKOUT` and a group with a soft mask without `GROUP_SOFT_MASK` are refused, in that order
