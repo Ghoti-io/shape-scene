@@ -31,6 +31,7 @@
 #include "test_helpers.h"
 
 #include "../alloc_tracker.h"
+#include "../scene_fixtures.h"
 #include "../scene_helpers.h"
 
 #include <ghoti.io/shape-geometry/orient.h>
@@ -152,7 +153,7 @@ long holds(const std::vector<Tri> & tris, double x, double y) {
 }
 
 /* Two patches that share a curved side, the second running it the other way, with an edge level above its neighbors'. */
-const double SHARED[8] = {32, 0, 52, 20, 12, 44, 32, 64};
+const double SHARED[8] = {32.1, 0.3, 52.7, 20.9, 12.2, 44.6, 32.4, 64.7};
 
 std::vector<double> left_patch() {
   std::vector<double> p = straight(0, 0, 0, 64, 32, 64, 32, 0);
@@ -418,12 +419,16 @@ TEST(Mesh, ASharedSideHasTheSameVerticesWhateverTheGridsInside) {
   d.add(a).add(b);
   StoreHolder s;
   Ref mesh(intern_m(s.store, d));
-  GSHGEOM_Map map = identity();
   uint32_t ku[2], kv[2];
+  GSHGEOM_Map map = identity();
   for (size_t e = 0; e < 2; e++) {
     ASSERT_EQ(gshscene_mesh_element_levels(mesh.get(), e, &map, 0.25, &ku[e], &kv[e]), GSHSCENE_OK);
   }
   EXPECT_GT(kv[1], kv[0] + 1) << "the test needs grids that differ along the shared side";
+  /* also with the side across the origin, where the two ends of a midpoint differ most in magnitude */
+  for (const double shift : {0.0, -32.3, -21.7}) {
+  map.t[0] = shift;
+  map.t[1] = shift;
   std::set<std::pair<uint64_t, uint64_t>> side[2];
   for (size_t e = 0; e < 2; e++) {
     std::vector<Tri> tris;
@@ -444,7 +449,8 @@ TEST(Mesh, ASharedSideHasTheSameVerticesWhateverTheGridsInside) {
     }
   }
   EXPECT_GT(side[0].size(), 4u);
-  EXPECT_EQ(side[0], side[1]);
+  EXPECT_EQ(side[0], side[1]) << shift;
+  }
 }
 
 TEST(Mesh, ALaterElementCoversAnEarlierOneAndAFoldTakesTheLargerV) {
@@ -569,6 +575,495 @@ TEST(Mesh, ASinkThatDoesNotDrawTheKindRefusesItByNameAndTheTestSinkRecordsIt) {
   gimg_raster_destroy(raster);
 }
 
+
+namespace {
+
+GSHSCENE_Paint palette_paint(uint32_t entry) {
+  GSHSCENE_Paint p{};
+  p.kind = GSHSCENE_PAINT_PALETTE;
+  p.entry = entry;
+  p.rgba[3] = 1.0;
+  return p;
+}
+
+GSHSCENE_Paint foreground_paint() {
+  GSHSCENE_Paint p{};
+  p.kind = GSHSCENE_PAINT_FOREGROUND;
+  p.rgba[3] = 1.0;
+  return p;
+}
+
+/** A Coons patch and a lined triangle with every field stated. */
+Desc stated_patch() {
+  Desc d(GSHSCENE_MESH_COONS);
+  d.add(straight(0, 0, 0, 64, 64, 64, 64, 0));
+  d.colors[0] = palette_paint(1);
+  d.colors[3] = foreground_paint();
+  d.m.space = space_of(GCOL_PRIMARIES_SRGB, GCOL_TRANSFER_LINEAR);
+  d.colors[1].space = d.colors[2].space = space_of(GCOL_PRIMARIES_SRGB, GCOL_TRANSFER_SRGB);
+  d.m.premultiplied = 1;
+  d.m.map.t[0] = 3;
+  return d;
+}
+
+Desc lined() {
+  Desc d = triangle();
+  d.colors.clear();
+  d.params = {0.25, 1, 2};
+  d.stops = {{0.0, solid(0, 0, 0, 1)}, {1.0, solid(1, 1, 1, 1)}};
+  return d;
+}
+
+}  // namespace
+
+TEST(Mesh, ContentThatDiffersInOneThingIsAnotherMeshEvenWhenTheIndexCollides) {
+  std::vector<Desc> all;
+  all.push_back(stated_patch());
+  auto from = [&](Desc (*base)(), auto && change) {
+    Desc d = base();
+    change(d);
+    all.push_back(d);
+  };
+  from(stated_patch, [](Desc & d) { d.m.premultiplied = 0; });
+  from(stated_patch, [](Desc & d) { d.m.space = space_of(GCOL_PRIMARIES_DISPLAY_P3, GCOL_TRANSFER_LINEAR); });
+  from(stated_patch, [](Desc & d) { d.m.map.t[1] = 1; });
+  from(stated_patch, [](Desc & d) { d.points[5] += 1; });
+  from(stated_patch, [](Desc & d) { d.colors[0].entry = 2; });
+  from(stated_patch, [](Desc & d) { d.colors[1].rgba[2] = 0.5; });
+  from(stated_patch, [](Desc & d) {
+    d.add(straight(0, 0, 0, 1, 1, 1, 1, 0));
+    for (size_t i = 4; i < 8; i++) {
+      d.colors[i].space = space_of(GCOL_PRIMARIES_SRGB, GCOL_TRANSFER_SRGB);
+    }
+  });
+  /* the same boundary and colors as a tensor patch */
+  from(stated_patch, [](Desc & d) {
+    d.m.kind = GSHSCENE_MESH_TENSOR;
+    d.points.insert(d.points.end(), {20, 20, 20, 40, 40, 40, 40, 20});
+  });
+  all.push_back(lined());
+  from(lined, [](Desc & d) { d.params[1] = 0.5; });
+  from(lined, [](Desc & d) { d.stops[1].offset = 2.0; });
+  from(lined, [](Desc & d) { d.stops[1].color.rgba[0] = 0.5; });
+  from(lined, [](Desc & d) { d.stops.push_back({1.0, solid(1, 0, 0, 1)}); });
+
+  StoreHolder s(nullptr, nullptr, all_zero);
+  std::vector<Ref> held;
+  std::set<const GSHSCENE_Resource *> handles;
+  std::set<uint64_t> hashes;
+  for (size_t i = 0; i < all.size(); i++) {
+    SCOPED_TRACE(i);
+    held.emplace_back(intern_m(s.store, all[i]));
+    EXPECT_TRUE(handles.insert(held.back().get()).second) << i;
+    EXPECT_TRUE(hashes.insert(gshscene_resource_hash(held.back().get())).second) << i;
+    Ref again(intern_m(s.store, all[i]));
+    EXPECT_EQ(again.get(), held.back().get()) << i;
+  }
+}
+
+/* Every field that is hashed, in its place: a change to the spelling changes these. */
+TEST(Mesh, TheHashIsPinned) {
+  StoreHolder s;
+  Ref patch(intern_m(s.store, stated_patch()));
+  Ref line(intern_m(s.store, lined()));
+  EXPECT_EQ(gshscene_resource_hash(patch.get()), UINT64_C(5304980435362726309));
+  EXPECT_EQ(gshscene_resource_hash(line.get()), UINT64_C(4202267305304011979));
+}
+
+TEST(Mesh, MinusZeroIsZero) {
+  StoreHolder s;
+  Desc plain = lined();
+  plain.params = {0, 1, 2};
+  Desc minus = plain;
+  minus.points[0] = -0.0;
+  minus.params[0] = -0.0;
+  minus.stops[0].offset = -0.0;
+  Ref a(intern_m(s.store, plain));
+  Ref b(intern_m(s.store, minus));
+  EXPECT_EQ(a.get(), b.get());
+}
+
+TEST(Mesh, EveryInvalidOrOversizedFieldIsRefused) {
+  StoreHolder s;
+  Ref sq(intern_square(s.store));
+  auto with = [&](Desc (*base)(), auto && change) {
+    Desc d = base();
+    change(d);
+    return try_intern(s.store, d);
+  };
+  const double nan = std::nan("");
+  EXPECT_EQ(with(lined, [](Desc &) {}), GSHSCENE_OK);
+  EXPECT_EQ(with(lined, [&](Desc & d) { d.params[2] = nan; }), GSHSCENE_ERR_INVALID);
+  EXPECT_EQ(with(lined, [](Desc & d) { d.params[2] = 0x1p65; }), GSHSCENE_ERR_LIMIT);
+  EXPECT_EQ(with(lined, [&](Desc & d) { d.stops[1].offset = nan; }), GSHSCENE_ERR_INVALID);
+  EXPECT_EQ(with(lined, [](Desc & d) { d.stops[1].offset = 1e300; }), GSHSCENE_ERR_LIMIT);
+  EXPECT_EQ(with(lined, [](Desc & d) { d.stops[1].color.rgba[0] = 1e300; }), GSHSCENE_ERR_LIMIT);
+  EXPECT_EQ(with(triangle, [](Desc & d) { d.colors[1].rgba[0] = 1e300; }), GSHSCENE_ERR_LIMIT);
+  EXPECT_EQ(with(triangle, [](Desc & d) { d.m.map.t[0] = 0x1p70; }), GSHSCENE_ERR_LIMIT);
+  EXPECT_EQ(with(triangle, [](Desc & d) { d.m.premultiplied = 2; }), GSHSCENE_ERR_INVALID);
+  EXPECT_NE(with(triangle, [](Desc & d) {
+    d.m.space = space_of((GCOL_Primaries)99, GCOL_TRANSFER_SRGB);
+    d.colors[0] = d.colors[1] = d.colors[2] = foreground_paint(); /* no color of its own to be refused for */
+  }), GSHSCENE_OK);
+  /* in a stated space a solid color states its own */
+  EXPECT_EQ(with(triangle, [](Desc & d) { d.m.space = space_of(GCOL_PRIMARIES_SRGB, GCOL_TRANSFER_LINEAR); }),
+      GSHSCENE_ERR_INVALID);
+  /* a projective map is not drawn, and that is said before any size */
+  auto projective = [](Desc & d) {
+    d.m.map.dim = 3;
+    d.m.map.m[2][2] = 1.0;
+    d.points[2] = 0x1p65;
+  };
+  EXPECT_EQ(with(triangle, projective), GSHSCENE_ERR_UNSUPPORTED);
+  /* a paint that is not one of the three, though it would pass in a list */
+  GSHSCENE_Gradient g;
+  std::memset(&g, 0, sizeof g);
+  g.kind = GSHSCENE_GRADIENT_LINEAR;
+  g.extend_start = g.extend_end = GSHSCENE_EXTEND_PAD;
+  g.p1[0] = 1;
+  g.map = identity();
+  const GSHSCENE_Gradient_Stop stop = {0.0, solid(0, 0, 0, 1)};
+  g.stops = &stop;
+  g.stop_count = 1;
+  const GSHSCENE_Resource * gradient = nullptr;
+  ASSERT_EQ(gshscene_store_intern_gradient(s.store, &g, &gradient), GSHSCENE_OK);
+  Ref held(gradient);
+  EXPECT_EQ(with(triangle, [&](Desc & d) {
+    d.colors[0] = GSHSCENE_Paint{};
+    d.colors[0].kind = GSHSCENE_PAINT_GRADIENT;
+    d.colors[0].resource = gradient;
+    d.colors[0].rgba[3] = 1.0;
+  }), GSHSCENE_ERR_INVALID);
+  Desc stopless = lined();
+  GSHSCENE_Mesh * m = stopless.get();
+  m->stops = nullptr;
+  const GSHSCENE_Resource * r = nullptr;
+  EXPECT_EQ(gshscene_store_intern_mesh(s.store, m, &r), GSHSCENE_ERR_INVALID);
+  EXPECT_EQ(with(lined, [](Desc & d) { d.stops.assign(GSHSCENE_GRADIENT_STOPS_MAX + 1, {0.0, solid(0, 0, 0, 1)}); }),
+      GSHSCENE_ERR_LIMIT);
+}
+
+TEST(Mesh, ColorsAndStopsAreReadFromTheirPlacesInOrder) {
+  StoreHolder s;
+  Desc two = triangle();
+  two.add({0, 0, 1, 0, 0, 1});
+  two.colors[3] = solid(0.5, 0, 0, 1);
+  Ref mesh(intern_m(s.store, two));
+  const GSHSCENE_Color foreground{{0, 0, 0, 1}, {}};
+  const GSHSCENE_Color_Space target = space_of(GCOL_PRIMARIES_SRGB, GCOL_TRANSFER_SRGB);
+  double rgba[4][4];
+  ASSERT_EQ(gshscene_mesh_corner_colors(mesh.get(), 1, &foreground, nullptr, &target, nullptr, rgba), GSHSCENE_OK);
+  EXPECT_EQ(rgba[0][0], 0.5);
+  EXPECT_EQ(rgba[1][1], 1.0);
+
+  Desc d = lined();
+  d.stops = {{1.0, solid(0, 0, 0, 1)}, {0.5, solid(1, 0, 0, 1)}, {0.5, solid(0, 1, 0, 1)}, {0.0, solid(0, 0, 1, 1)}};
+  d.stops[0].color.space = space_of(GCOL_PRIMARIES_SRGB, GCOL_TRANSFER_LINEAR);
+  d.stops[0].color.rgba[0] = 0.5;
+  Ref line(intern_m(s.store, d));
+  GSHSCENE_Resolved_Stop out[4];
+  GSHSCENE_Color_Space into;
+  ASSERT_EQ(gshscene_mesh_resolve_stops(line.get(), &foreground, nullptr, &target, &into, out, 4), GSHSCENE_OK);
+  EXPECT_EQ(out[0].offset, 0.0);
+  EXPECT_EQ(out[1].offset, 0.5);
+  EXPECT_EQ(out[1].rgba[0], 1.0) << "equal offsets keep their order";
+  EXPECT_EQ(out[2].rgba[1], 1.0);
+  EXPECT_EQ(out[3].offset, 1.0);
+  EXPECT_NEAR(out[3].rgba[0], 0.7354, 1e-3) << "a stated linear stop in an sRGB target";
+  EXPECT_EQ(gshscene_mesh_resolve_stops(line.get(), &foreground, nullptr, &target, &into, out, 3), GSHSCENE_ERR_INVALID);
+
+  d.stops[0].color = palette_paint(0); /* the last once sorted: the others are converted before it is met */
+  Ref named(intern_m(s.store, d));
+  out[0].offset = 77;
+  EXPECT_EQ(gshscene_mesh_resolve_stops(named.get(), &foreground, nullptr, &target, &into, out, 4), GSHSCENE_ERR_REFUSED);
+  EXPECT_EQ(out[0].offset, 77) << "nothing is written for a palette that lacks an entry";
+}
+
+TEST(Mesh, HowFinelyAPatchIsCutFollowsItsBend) {
+  StoreHolder s;
+  const GSHGEOM_Map map = identity();
+  auto levels = [&](Desc d, uint32_t * ku, uint32_t * kv) {
+    Ref mesh(intern_m(s.store, d));
+    return gshscene_mesh_element_levels(mesh.get(), 0, &map, 0.25, ku, kv);
+  };
+  uint32_t ku = 0, kv = 0;
+  /* straight sides, but a twist: only the mixed difference asks for cells */
+  Desc twisted(GSHSCENE_MESH_COONS);
+  twisted.add(straight(0, 0, 0, 64, 160, 160, 64, 0));
+  ASSERT_EQ(levels(twisted, &ku, &kv), GSHSCENE_OK);
+  EXPECT_EQ(ku, 4u);
+  EXPECT_EQ(kv, 4u);
+  /* straight sides and inner points moved along u only, then along v only */
+  for (int axis = 0; axis < 2; axis++) {
+    std::vector<double> p = straight(0, 0, 0, 90, 90, 90, 90, 0);
+    p.insert(p.end(), {30, 30, 30, 60, 60, 60, 60, 30});
+    for (int i : {12, 13, 14, 15}) {
+      p[2 * i + (axis ? 1 : 0)] += 40;
+    }
+    Desc d(GSHSCENE_MESH_TENSOR);
+    d.add(p);
+    ASSERT_EQ(levels(d, &ku, &kv), GSHSCENE_OK);
+    EXPECT_GT(ku + kv, 4u) << axis;
+  }
+  /* inner points so far off that no level holds the surface, though every side is straight */
+  std::vector<double> p = straight(0, 0, 0, 90, 90, 90, 90, 0);
+  p.insert(p.end(), {-1e7, -1e7, 30, 60, 1e7, 1e7, 60, 30});
+  Desc wild(GSHSCENE_MESH_TENSOR);
+  wild.add(p);
+  EXPECT_EQ(levels(wild, &ku, &kv), GSHSCENE_ERR_LIMIT);
+}
+
+TEST(Mesh, ATessellationCoversItsPatchStopsWhenAskedAndRefusesWhatItCannot) {
+  StoreHolder s;
+  std::vector<double> p = straight(0, 0, 0, 90, 160, 160, 90, 0);
+  Desc d(GSHSCENE_MESH_COONS);
+  d.add(p);
+  Ref mesh(intern_m(s.store, d));
+  double area = 0.0, top = 0.0;
+  for (const Tri & t : tessellate(mesh.get())) {
+    area += std::fabs((t.v[1].x - t.v[0].x) * (t.v[2].y - t.v[0].y) - (t.v[2].x - t.v[0].x) * (t.v[1].y - t.v[0].y)) / 2;
+    for (const GSHSCENE_Mesh_Vertex & q : t.v) {
+      top = q.v > top ? q.v : top;
+    }
+  }
+  EXPECT_EQ(top, 1.0);
+  EXPECT_NEAR(area, 14400.0, 1e-6); /* the quadrilateral (0,0) (0,90) (160,160) (90,0) */
+
+  GSHGEOM_Map map = identity();
+  int calls = 0;
+  auto stop = [](void * ctx, const GSHSCENE_Mesh_Vertex *) { return ++*(int *)ctx, 1; };
+  ASSERT_EQ(gshscene_mesh_tessellate(mesh.get(), 0, &map, 0.25, stop, &calls), GSHSCENE_OK);
+  EXPECT_EQ(calls, 1);
+
+  Ref flat(intern_m(s.store, triangle()));
+  const std::vector<Tri> one = tessellate(flat.get());
+  ASSERT_EQ(one.size(), 1u);
+  EXPECT_EQ(one[0].v[1].u, 1.0);
+  EXPECT_EQ(one[0].v[1].v, 0.0);
+  EXPECT_EQ(one[0].v[2].u, 0.0);
+  EXPECT_EQ(one[0].v[2].v, 1.0);
+
+  double box[4];
+  calls = 0;
+  EXPECT_EQ(gshscene_mesh_tessellate(mesh.get(), 0, &map, 0.0, stop, &calls), GSHSCENE_ERR_INVALID);
+  EXPECT_EQ(gshscene_mesh_tessellate(mesh.get(), 0, &map, -1.0, stop, &calls), GSHSCENE_ERR_INVALID);
+  GSHGEOM_Map three = identity();
+  three.dim = 3;
+  EXPECT_EQ(gshscene_mesh_element_bounds(mesh.get(), 0, &three, box), GSHSCENE_ERR_INVALID);
+  GSHGEOM_Map huge = identity();
+  huge.m[0][0] = 1e308;
+  EXPECT_EQ(gshscene_mesh_element_bounds(mesh.get(), 0, &huge, box), GSHSCENE_ERR_LIMIT);
+  EXPECT_EQ(gshscene_mesh_element_bounds(flat.get(), 0, &huge, box), GSHSCENE_ERR_LIMIT);
+  EXPECT_EQ(gshscene_mesh_tessellate(flat.get(), 0, &huge, 0.25, stop, &calls), GSHSCENE_ERR_LIMIT);
+  EXPECT_EQ(calls, 0);
+}
+
+TEST(Mesh, ThePlanSaysWhatASinkLacksForTheMeshAndForATileThatHoldsOne) {
+  StoreHolder s;
+  Ref sq(intern_square(s.store));
+  Desc d = triangle();
+  d.colors[0] = palette_paint(1);
+  d.m.space = space_of(GCOL_PRIMARIES_SRGB, GCOL_TRANSFER_LINEAR);
+  d.colors[1].space = d.colors[2].space = space_of(GCOL_PRIMARIES_SRGB, GCOL_TRANSFER_SRGB);
+  Ref mesh(intern_m(s.store, d));
+  Desc e = lined();
+  e.stops[1].color = palette_paint(4);
+  Ref stopped(intern_m(s.store, e));
+  StoreHolder other;
+  Ref foreign(intern_m(other.store, triangle()));
+
+  GSHSCENE_Sink_Caps caps;
+  std::memset(&caps, 0, sizeof caps);
+  caps.item_kinds = ~0u;
+  caps.gradient_kinds = ~0u;
+  caps.mesh_kinds = 1u << GSHSCENE_MESH_TENSOR;
+  const GSHSCENE_Color_Space target = space_of(GCOL_PRIMARIES_SRGB, GCOL_TRANSFER_SRGB);
+  auto plan = [&](const GSHSCENE_Paint & paint) {
+    ListHolder l(s.store);
+    EXPECT_EQ(gshscene_list_fill(l.list, sq.get(), nullptr, GSHGEOM_FILL_NONZERO, &paint, 0, 0.0), GSHSCENE_OK);
+    EXPECT_EQ(gshscene_list_close(l.list), GSHSCENE_OK);
+    const GSHSCENE_Item * item = nullptr;
+    EXPECT_EQ(gshscene_list_item(l.list, 0, &item), GSHSCENE_OK);
+    return gshscene_caps_disposition(&caps, item, nullptr, 0, nullptr, &target, nullptr);
+  };
+  auto tiled = [&](const GSHSCENE_Resource * m) {
+    ListHolder l(s.store);
+    const GSHSCENE_Paint paint = mesh_paint(m);
+    EXPECT_EQ(gshscene_list_fill(l.list, sq.get(), nullptr, GSHGEOM_FILL_NONZERO, &paint, 0, 0.0), GSHSCENE_OK);
+    EXPECT_EQ(gshscene_list_close(l.list), GSHSCENE_OK);
+    const GSHSCENE_Resource * picture = nullptr;
+    EXPECT_EQ(gshscene_store_intern_picture(s.store, l.list, &picture), GSHSCENE_OK);
+    Ref held(picture);
+    GSHSCENE_Pattern pt;
+    gshscene_pattern_init(&pt);
+    pt.tile = picture;
+    pt.w = pt.h = pt.x_step = pt.y_step = 8;
+    const GSHSCENE_Resource * pattern = nullptr;
+    EXPECT_EQ(gshscene_store_intern_pattern(s.store, &pt, &pattern), GSHSCENE_OK);
+    return Ref(pattern);
+  };
+
+  EXPECT_EQ(plan(mesh_paint(mesh.get())).reason, GSHSCENE_REASON_MESH) << "another kind than the one drawn";
+  caps.mesh_kinds = 1u << GSHSCENE_MESH_TRIANGLES;
+  EXPECT_EQ(plan(mesh_paint(mesh.get())).reason, GSHSCENE_REASON_PALETTE_ENTRY);
+  EXPECT_EQ(plan(mesh_paint(stopped.get())).reason, GSHSCENE_REASON_PALETTE_ENTRY);
+  caps.flags |= GSHSCENE_CAP_PATTERN;
+  caps.flags = ~0u;
+  Ref pattern = tiled(mesh.get());
+  GSHSCENE_Paint pp{};
+  pp.kind = GSHSCENE_PAINT_PATTERN;
+  pp.resource = pattern.get();
+  pp.rgba[3] = 1.0;
+  EXPECT_EQ(plan(pp).reason, GSHSCENE_REASON_PATTERN) << "the tile's mesh lacks its entry";
+
+  caps.flags = 0;
+  /* without the palette need: the space is approximated by a sink that interpolates in the target's only */
+  Desc f = d;
+  f.colors[0] = f.colors[1];
+  Ref spaced(intern_m(s.store, f));
+  const GSHSCENE_Disposition said = plan(mesh_paint(spaced.get()));
+  EXPECT_EQ(said.entry_class, GSHSCENE_ENTRY_APPROXIMATED);
+  EXPECT_EQ(said.reason, GSHSCENE_REASON_INTERPOLATION_SPACE);
+
+  ListHolder l(s.store);
+  const GSHSCENE_Paint paint = mesh_paint(foreign.get());
+  EXPECT_EQ(gshscene_list_fill(l.list, sq.get(), nullptr, GSHGEOM_FILL_NONZERO, &paint, 0, 0.0), GSHSCENE_ERR_INVALID);
+}
+
+TEST(Mesh, ANewForegroundOrPaletteDamagesAShapeWhoseMeshReadsIt) {
+  for (int of_palette = 0; of_palette < 2; of_palette++) {
+    for (int reads = 0; reads < 2; reads++) {
+      SceneHolder s;
+      Ref sq(intern_square(s.store()));
+      Desc use = triangle();
+      if (reads) {
+        use.colors[0] = of_palette ? palette_paint(0) : foreground_paint();
+      }
+      Ref mesh(intern_m(s.store(), use));
+      VersionRef v1, v2;
+      {
+        EditHolder e(s);
+        GSHSCENE_Node n = shape_node(sq.get());
+        n.paint = mesh_paint(mesh.get());
+        ASSERT_NE(add(e.edit, GSHSCENE_ROOT_ID, n), 0u);
+        publish(s, e, &v1);
+      }
+      const GSHSCENE_Color red{{1, 0, 0, 1}, {}};
+      const GSHSCENE_Resource * palette = nullptr;
+      ASSERT_EQ(gshscene_store_intern_palette(s.store(), 1, &red, &palette), GSHSCENE_OK);
+      Ref held(palette);
+      {
+        EditHolder e(s);
+        ASSERT_EQ(of_palette ? gshscene_edit_set_palette(e.edit, palette) : gshscene_edit_set_foreground(e.edit, &red),
+            GSHSCENE_OK);
+        publish(s, e, &v2);
+      }
+      GSHSCENE_Diff * diff = nullptr;
+      ASSERT_EQ(gshscene_diff(v1.version, v2.version, nullptr, nullptr, &diff), GSHSCENE_OK);
+      GSHSCENE_Damage damage;
+      ASSERT_EQ(gshscene_diff_damage(diff, &damage), GSHSCENE_OK);
+      EXPECT_EQ(damage.empty, reads ? 0 : 1) << of_palette << " " << reads;
+      gshscene_diff_destroy(diff);
+    }
+  }
+}
+
+TEST(Mesh, TheTestSinkRecordsEachMeshOnceForFillsAndStrokes) {
+  StoreHolder s;
+  Ref sq(intern_square(s.store));
+  Ref corners(intern_m(s.store, triangle()));
+  Desc e = lined();
+  for (int i = 0; i < 300; i++) {
+    e.stops.push_back({1.0, solid(1, 0, 0, 1)});
+  }
+  Ref line(intern_m(s.store, e));
+  GSHSCENE_Stroke_Style st;
+  gshscene_stroke_style_init(&st);
+  const GSHSCENE_Resource * style_r = nullptr;
+  ASSERT_EQ(gshscene_store_intern_stroke_style(s.store, &st, &style_r), GSHSCENE_OK);
+  Ref style(style_r);
+  auto dump_of = [&](auto && record) {
+    ListHolder l(s.store);
+    record(l.list);
+    EXPECT_EQ(gshscene_list_close(l.list), GSHSCENE_OK);
+    std::string dump;
+    GSHSCENE_Writer log{};
+    log.write = [](void * ctx, const void * bytes, size_t count) {
+      ((std::string *)ctx)->append((const char *)bytes, count);
+      return GSHSCENE_OK;
+    };
+    log.ctx = &dump;
+    GSHSCENE_Dump_Sink_Config config;
+    gshscene_dump_sink_config_default(&config);
+    config.log = &log;
+    GSHSCENE_Sink * sink = nullptr;
+    EXPECT_EQ(gshscene_dump_sink_create(nullptr, nullptr, &config, &sink), GSHSCENE_OK);
+    GSHSCENE_Report * report = nullptr;
+    gshscene_report_create(nullptr, nullptr, &report);
+    GIMG_Raster * raster = nullptr;
+    GIMG_Pixel_Format format = GIMG_PIXEL_RGBA8;
+    EXPECT_EQ(gimg_raster_create(16, 16, &format, GIMG_RASTER_OWNED, nullptr, 0, &raster), GIMG_OK);
+    GSHSCENE_Target tg{};
+    tg.kind = GSHSCENE_TARGET_RASTER;
+    tg.surface = raster;
+    tg.map = identity();
+    GSHSCENE_Render_Request rq{};
+    rq.list = l.list;
+    rq.target = &tg;
+    rq.report = report;
+    EXPECT_EQ(gshscene_sink_render(sink, &rq), GSHSCENE_OK);
+    gshscene_sink_destroy(sink);
+    gshscene_report_destroy(report);
+    gimg_raster_destroy(raster);
+    return dump;
+  };
+  auto count = [](const std::string & text, const std::string & what) {
+    size_t n = 0;
+    for (size_t at = text.find(what); at != std::string::npos; at = text.find(what, at + what.size())) {
+      n++;
+    }
+    return n;
+  };
+  const GSHSCENE_Paint a = mesh_paint(corners.get()), b = mesh_paint(line.get());
+  const std::string both = dump_of([&](GSHSCENE_List * l) {
+    ASSERT_EQ(gshscene_list_fill(l, sq.get(), nullptr, GSHGEOM_FILL_NONZERO, &a, 0, 0.0), GSHSCENE_OK);
+    ASSERT_EQ(gshscene_list_fill(l, sq.get(), nullptr, GSHGEOM_FILL_NONZERO, &a, 0, 0.0), GSHSCENE_OK);
+    ASSERT_EQ(gshscene_list_stroke(l, sq.get(), style.get(), nullptr, &b, 0, 0.0), GSHSCENE_OK);
+  });
+  EXPECT_EQ(count(both, "\nN "), 2u) << both.substr(0, 2000);
+  EXPECT_EQ(count(both, " mesh="), 3u);
+  EXPECT_EQ(count(both, "\nn "), 3u + 302u);
+
+  /* the resource's own dump */
+  FILE * f = tmpfile();
+  ASSERT_EQ(gshscene_resource_dump(line.get(), f), GSHSCENE_OK);
+  rewind(f);
+  std::string text(1 << 16, '\0');
+  text.resize(fread(&text[0], 1, text.size(), f));
+  fclose(f);
+  EXPECT_EQ(count(text, "\ne "), 1u);
+  EXPECT_NE(text.find("\nt 3fd0000000000000\nt 3ff0000000000000\nt 4000000000000000\n"), std::string::npos) << text.substr(0, 600);
+  EXPECT_EQ(count(text, "\ns "), 302u);
+
+  GSHSCENE_Dump_Sink_Config config;
+  gshscene_dump_sink_config_default(&config);
+  config.raster_caps.mesh_kinds = 1u;
+  GSHSCENE_Sink * sink = nullptr;
+  EXPECT_EQ(gshscene_dump_sink_create(nullptr, nullptr, &config, &sink), GSHSCENE_ERR_INVALID);
+  gshscene_sink_destroy(sink);
+
+  GSHGEOM_Map flat = identity();
+  Desc squashed = triangle();
+  squashed.m.map.m[1][1] = 0.0;
+  Ref singular(intern_m(s.store, squashed));
+  ListHolder l(s.store);
+  const GSHSCENE_Paint paint = mesh_paint(singular.get());
+  ASSERT_EQ(gshscene_list_stroke(l.list, sq.get(), style.get(), nullptr, &paint, 0, 0.0), GSHSCENE_OK);
+  ASSERT_EQ(gshscene_list_close(l.list), GSHSCENE_OK);
+  const GSHSCENE_Item * item = nullptr;
+  ASSERT_EQ(gshscene_list_item(l.list, 0, &item), GSHSCENE_OK);
+  EXPECT_EQ(gshscene_stroke_notice(item, nullptr, 0, &flat), GSHSCENE_REASON_MAP_NOT_INVERTIBLE);
+}
 int main(int argc, char ** argv) {
   ::testing::InitGoogleTest(&argc, argv);
   return RUN_ALL_TESTS();
