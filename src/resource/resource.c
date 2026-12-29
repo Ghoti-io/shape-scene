@@ -28,10 +28,13 @@
 
 #include <ghoti.io/shape-scene/macros.h>
 
+#include <ghoti.io/cutil/utf.h>
+
 #include "../internal.h"
 
 #include <ghoti.io/shape-geometry/curve.h>
 
+#include <stdlib.h>
 #include <string.h>
 
 /** The format of a resource's hash and dump, per kind (resource.h); every kind's is 1 until the suite's first release. */
@@ -52,6 +55,8 @@ const char * gshscene_resource_kind_string(GSHSCENE_Resource_Kind kind) {
       return "image";
     case GSHSCENE_RESOURCE_FACE:
       return "face";
+    case GSHSCENE_RESOURCE_RUN_TEXT:
+      return "run-text";
     case GSHSCENE_RESOURCE_PALETTE:
       return "palette";
     case GSHSCENE_RESOURCE_STROKE_STYLE:
@@ -185,6 +190,27 @@ static int run_equal(const GSHSCENE_Glyph_Run * a, const GSHSCENE_Glyph * ga, co
   return 1;
 }
 
+/* A run text's content: its bytes and its clusters. */
+static uint64_t run_text_content_hash(const GSHSCENE_Run_Text * t) {
+  GSHGEOM_Hash h;
+  hash_begin(&h, GSHSCENE_RESOURCE_RUN_TEXT);
+  gshgeom_hash_u64(&h, (uint64_t)t->length);
+  for (size_t i = 0; i < t->length; i++) {
+    gshgeom_hash_u8(&h, (uint8_t)t->text[i]);
+  }
+  gshgeom_hash_u64(&h, (uint64_t)t->cluster_count);
+  for (size_t i = 0; i < t->cluster_count; i++) {
+    gshgeom_hash_u32(&h, t->clusters[i]);
+  }
+  return gshgeom_hash_value(&h);
+}
+
+static int run_text_equal(const GSHSCENE_Run_Text * a, const GSHSCENE_Run_Text * b) {
+  return a->length == b->length && a->cluster_count == b->cluster_count &&
+         (a->length == 0 || memcmp(a->text, b->text, a->length) == 0) &&
+         (a->cluster_count == 0 || memcmp(a->clusters, b->clusters, a->cluster_count * sizeof *a->clusters) == 0);
+}
+
 /* What a palette is built from. */
 typedef struct Palette_Source {
   size_t count;
@@ -204,8 +230,13 @@ int gshscene_resource_matches(const GSHSCENE_Resource * resource, const GSHSCENE
       const GSHSCENE_Glyph_Run * run = (const GSHSCENE_Glyph_Run *)probe->source;
       return run_equal(&resource->u.glyphs.run, resource->u.glyphs.glyphs, run, run->glyphs);
     }
-    case GSHSCENE_RESOURCE_PICTURE:
-      return gshscene_list_equal(resource->u.picture.list, (const GSHSCENE_List *)probe->source);
+    case GSHSCENE_RESOURCE_PICTURE: {
+      /* RT5: run texts are no part of a list's equality, and part of which picture it is. */
+      const GSHSCENE_List * list = (const GSHSCENE_List *)probe->source;
+      return gshscene_list_equal(resource->u.picture.list, list) && gshscene_list_same_text(resource->u.picture.list, list);
+    }
+    case GSHSCENE_RESOURCE_RUN_TEXT:
+      return run_text_equal(&resource->u.run_text.t, (const GSHSCENE_Run_Text *)probe->source);
     case GSHSCENE_RESOURCE_FACE: {
       const GSHSCENE_Face * want = (const GSHSCENE_Face *)probe->source;
       const GSHSCENE_Face * have = &resource->u.face.face;
@@ -285,6 +316,9 @@ void gshscene_resource_free_content(GSHSCENE_Resource * resource) {
       break;
     case GSHSCENE_RESOURCE_PICTURE:
       gshscene_list_destroy(resource->u.picture.list);
+      break;
+    case GSHSCENE_RESOURCE_RUN_TEXT:
+      gshscene_free(alloc, resource->u.run_text.block);
       break;
     case GSHSCENE_RESOURCE_PALETTE:
       gshscene_free(alloc, resource->u.palette.colors);
@@ -624,6 +658,166 @@ GSHSCENE_Result gshscene_face_binding(
   return GSHSCENE_OK;
 }
 
+/* --- run text (RT1 to RT6) -------------------------------------------------- */
+
+static GSHSCENE_Result build_run_text(GSHSCENE_Store * store, const void * source, GSHSCENE_Resource ** out) {
+  const GSHSCENE_Run_Text * src = (const GSHSCENE_Run_Text *)source;
+  GSHSCENE_Resource * resource = gshscene_store_new_resource(store, GSHSCENE_RESOURCE_RUN_TEXT);
+  if (!resource) {
+    return GSHSCENE_ERR_OOM;
+  }
+  /* One block: the clusters, the text and a NUL.  Both counts are within max_resource_elements (the caller's check). */
+  size_t clusters = gshscene_sat_mul(src->cluster_count, sizeof *src->clusters);
+  size_t size = gshscene_sat_add(clusters, gshscene_sat_add(src->length, 1));
+  uint8_t * block = size == SIZE_MAX ? NULL : gshscene_alloc(&store->alloc, size);
+  if (!block) {
+    gshscene_store_discard_resource(resource);
+    return GSHSCENE_ERR_OOM;
+  }
+  if (clusters) {
+    memcpy(block, src->clusters, clusters);
+  }
+  if (src->length) {
+    memcpy(block + clusters, src->text, src->length);
+  }
+  block[clusters + src->length] = 0;
+  resource->u.run_text.block = block;
+  resource->u.run_text.t.clusters = src->cluster_count ? (const uint32_t *)block : NULL;
+  resource->u.run_text.t.cluster_count = src->cluster_count;
+  resource->u.run_text.t.text = (const char *)(block + clusters);
+  resource->u.run_text.t.length = src->length;
+  *out = resource;
+  return GSHSCENE_OK;
+}
+
+/* RT1, RT2: UTF-8, and offsets on character boundaries that cover the text. */
+static GSHSCENE_Result run_text_check(const GSHSCENE_Run_Text * t) {
+  if (t->length > 0) {
+    size_t units = 0;
+    if (gcu_utf8_to_utf16_n(t->text, t->length, NULL, 0, GCU_UTF_REFUSE, &units, NULL) != GCU_UTF_OK) {
+      return GSHSCENE_ERR_INVALID;
+    }
+  }
+  int begins = 0;
+  for (size_t i = 0; i < t->cluster_count; i++) {
+    uint32_t at = t->clusters[i];
+    if (t->length == 0 ? at != 0 : (at >= t->length || ((uint8_t)t->text[at] & 0xC0u) == 0x80u)) {
+      return GSHSCENE_ERR_INVALID;
+    }
+    begins |= at == 0;
+  }
+  return t->length == 0 || begins ? GSHSCENE_OK : GSHSCENE_ERR_INVALID;
+}
+
+GSHSCENE_Result gshscene_store_intern_run_text(
+    GSHSCENE_Store * store, const GSHSCENE_Run_Text * desc, const GSHSCENE_Resource ** out) {
+  if (!store || !desc || !out || (desc->length > 0 && !desc->text) || (desc->cluster_count > 0 && !desc->clusters)) {
+    return GSHSCENE_ERR_INVALID;
+  }
+  if (desc->length > store->limits.max_resource_elements || desc->cluster_count > store->limits.max_resource_elements) {
+    return GSHSCENE_ERR_LIMIT;
+  }
+  GSHSCENE_Result result = run_text_check(desc);
+  if (result != GSHSCENE_OK) {
+    return result;
+  }
+  GSHSCENE_Probe probe = {GSHSCENE_RESOURCE_RUN_TEXT, run_text_content_hash(desc),
+      gshscene_sat_add(GSHSCENE_BYTES_BASE,
+          gshscene_sat_add(desc->length, gshscene_sat_mul(desc->cluster_count, sizeof *desc->clusters))),
+      desc, build_run_text};
+  return gshscene_store_intern(store, &probe, out);
+}
+
+static int compare_offsets(const void * a, const void * b) {
+  uint32_t x = *(const uint32_t *)a, y = *(const uint32_t *)b;
+  return x < y ? -1 : x > y;
+}
+
+/* The index of @p value among the ascending, distinct @p starts, which hold it. */
+static size_t start_index(const uint32_t * starts, size_t count, uint32_t value) {
+  size_t low = 0, high = count;
+  while (high - low > 1) {
+    size_t mid = low + (high - low) / 2;
+    if (starts[mid] <= value) {
+      low = mid;
+    } else {
+      high = mid;
+    }
+  }
+  return low;
+}
+
+GSHSCENE_Result gshscene_store_intern_run_text_subset(GSHSCENE_Store * store, const GSHSCENE_Resource * text,
+    const size_t * glyphs, size_t count, const GSHSCENE_Resource ** out) {
+  if (!store || !text || !out || text->store != store || text->kind != GSHSCENE_RESOURCE_RUN_TEXT || (count > 0 && !glyphs)) {
+    return GSHSCENE_ERR_INVALID;
+  }
+  const GSHSCENE_Run_Text * old = &text->u.run_text.t;
+  for (size_t i = 0; i < count; i++) {
+    if (glyphs[i] >= old->cluster_count) {
+      return GSHSCENE_ERR_INVALID;
+    }
+  }
+  if (count > store->limits.max_resource_elements) {
+    return GSHSCENE_ERR_LIMIT;
+  }
+  /* Scratch: the old cluster starts, ascending and distinct, the offset each has in the new text (NONE for one that no
+   * kept glyph has), the new clusters and the new text. */
+  size_t n = old->cluster_count;
+  uint32_t * starts = gshscene_alloc(&store->alloc, (n ? n : 1) * sizeof *starts);
+  uint32_t * moved = gshscene_alloc(&store->alloc, (n ? n : 1) * sizeof *moved);
+  uint32_t * clusters = gshscene_alloc(&store->alloc, (count ? count : 1) * sizeof *clusters);
+  char * bytes = gshscene_alloc(&store->alloc, old->length ? old->length : 1);
+  GSHSCENE_Result result = GSHSCENE_ERR_OOM;
+  if (starts && moved && clusters && bytes) {
+    size_t distinct = 0;
+    if (n) {
+      memcpy(starts, old->clusters, n * sizeof *starts);
+      qsort(starts, n, sizeof *starts, compare_offsets);
+      for (size_t i = 0; i < n; i++) {
+        if (distinct == 0 || starts[distinct - 1] != starts[i]) {
+          starts[distinct++] = starts[i];
+        }
+      }
+    }
+    for (size_t i = 0; i < distinct; i++) {
+      moved[i] = UINT32_MAX;
+    }
+    for (size_t i = 0; i < count; i++) {
+      moved[start_index(starts, distinct, old->clusters[glyphs[i]])] = 0;
+    }
+    size_t length = 0;
+    for (size_t i = 0; i < distinct; i++) {
+      if (moved[i] != UINT32_MAX) {
+        size_t end = i + 1 < distinct ? starts[i + 1] : old->length;
+        moved[i] = (uint32_t)length;
+        if (end > starts[i]) {
+          memcpy(bytes + length, old->text + starts[i], end - starts[i]);
+          length += end - starts[i];
+        }
+      }
+    }
+    for (size_t i = 0; i < count; i++) {
+      clusters[i] = moved[start_index(starts, distinct, old->clusters[glyphs[i]])];
+    }
+    GSHSCENE_Run_Text desc = {bytes, length, clusters, count};
+    result = gshscene_store_intern_run_text(store, &desc, out);
+  }
+  gshscene_free(&store->alloc, bytes);
+  gshscene_free(&store->alloc, clusters);
+  gshscene_free(&store->alloc, moved);
+  gshscene_free(&store->alloc, starts);
+  return result;
+}
+
+GSHSCENE_Result gshscene_resource_run_text(const GSHSCENE_Resource * resource, GSHSCENE_Run_Text * out) {
+  if (!resource || !out || resource->kind != GSHSCENE_RESOURCE_RUN_TEXT) {
+    return GSHSCENE_ERR_INVALID;
+  }
+  *out = resource->u.run_text.t;
+  return GSHSCENE_OK;
+}
+
 /* --- palette (N14) ---------------------------------------------------------- */
 
 static GSHSCENE_Result build_palette(GSHSCENE_Store * store, const void * source, GSHSCENE_Resource ** out) {
@@ -847,6 +1041,26 @@ GSHSCENE_Result gshscene_resource_dump(const GSHSCENE_Resource * resource, FILE 
       if (fprintf(out, "\nbound=%d upem=%u flags=%u\n", resource->u.face.bound, resource->u.face.info.upem,
               resource->u.face.info.flags) < 0) {
         return GSHSCENE_ERR_IO;
+      }
+      break;
+    }
+    case GSHSCENE_RESOURCE_RUN_TEXT: {
+      const GSHSCENE_Run_Text * t = &resource->u.run_text.t;
+      if (fprintf(out, "text bytes=%llu clusters=%llu utf8=", HEX(t->length), HEX(t->cluster_count)) < 0) {
+        return GSHSCENE_ERR_IO;
+      }
+      for (size_t i = 0; i < t->length; i++) {
+        if (fprintf(out, "%02x", (unsigned)(uint8_t)t->text[i]) < 0) {
+          return GSHSCENE_ERR_IO;
+        }
+      }
+      if (fputc('\n', out) == EOF) {
+        return GSHSCENE_ERR_IO;
+      }
+      for (size_t i = 0; i < t->cluster_count; i++) {
+        if (fprintf(out, "c %u\n", (unsigned)t->clusters[i]) < 0) {
+          return GSHSCENE_ERR_IO;
+        }
       }
       break;
     }

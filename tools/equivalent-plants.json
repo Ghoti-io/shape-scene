@@ -497,7 +497,7 @@
 "bl-512-del",
 "srcl",
 "src/list/list.c",
-"515:out->composite = GSHSCENE_COMPOSITE_SRC_OVER;",
+"553:out->composite = GSHSCENE_COMPOSITE_SRC_OVER;",
 ";",
 [
 "testBytes",

@@ -73,6 +73,25 @@ doubled, a field that does not apply takes its default, `-0` is `+0`), so one dr
 An image (rules IM1 to IM14, `image.h`) is a resource too: a raster's samples as they were imported, with the
 descriptor that says what they are, interned by content. See "Images" below.
 
+## The text of a run (normative; RT1 to RT6)
+
+A glyph run holds glyph ids and positions. A writer that keeps text as text needs the characters, and they are a layout's
+to know, so a **run text** carries them beside the run: a resource of the store (`resource.h` states the rules) holding
+UTF-8 text in logical order and, for each glyph in the run's order, the byte offset at which its cluster starts.
+
+- A cluster's characters run to the next larger offset any glyph has, so a ligature, a base with its marks and
+  right-to-left text are all the same spelling. The clusters divide the text: no character is left out.
+- An empty text says the glyphs stand for no characters (a shadow, a stroke over the fill that carries them). No run
+  text says nothing, and a writer may recover characters from the font.
+- It is named by a list item (`gshscene_list_set_text`: a fill, stroke or clip push of a glyph run) or a scene node, and
+  is **not content**: no hash, equality, dump or pixel depends on it, and a sink may ignore it.
+- Interning a list as a picture keeps it: lists equal but for it are two pictures with one content hash.
+- A front end that drops glyphs from a run takes the text of those left with
+  `gshscene_store_intern_run_text_subset`.
+
+It is a resource rather than a field of the run because equal runs are one handle: the same glyphs can stand for
+different characters (a space and a no-break space may be one glyph).
+
 ## Lists
 
 A list is an arena (chunks from the maker's allocator) with the items in segments of 16, 32, 64, ...

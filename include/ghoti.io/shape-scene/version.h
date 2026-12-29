@@ -247,6 +247,11 @@ typedef struct GSHSCENE_Node {
   const GSHSCENE_Resource * style;
   /** Placeholder: its source, code, approximated flag and box (list.h, PH1; the placement is @p map).  Else zero. */
   GSHSCENE_Placeholder placeholder;
+  /** Shape, stroke: the run text (resource.h, RT1 to RT6) of @p resource; group with a clip: that of @p clip.  NULL, or
+   *  a run text of the scene's store, which the node holds, for a glyph run of as many glyphs as it has clusters; else
+   *  ::GSHSCENE_ERR_INVALID.  Emitted on the item.  It is in no hash or dump; a node that differs in it alone is a
+   *  changed node, and a diff may damage what it draws. */
+  const GSHSCENE_Resource * text;
 } GSHSCENE_Node;
 
 /**

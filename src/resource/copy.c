@@ -186,6 +186,12 @@ static GSHSCENE_Result copy_picture(GSHSCENE_Store * dst, const GSHSCENE_Resourc
       r = GSHSCENE_ERR_INTERNAL;
       break;
     }
+    if (r == GSHSCENE_OK && it->text) {
+      const GSHSCENE_Resource * text = copy_held(dst, it->text, &held, &r);
+      if (r == GSHSCENE_OK) {
+        r = gshscene_list_set_text(copy, gshscene_list_count(copy) - 1, text);
+      }
+    }
   }
   if (r == GSHSCENE_OK) {
     r = gshscene_list_close(copy);
@@ -377,6 +383,14 @@ static GSHSCENE_Result copy_into(GSHSCENE_Store * dst, const GSHSCENE_Resource *
   case GSHSCENE_RESOURCE_PLANE:
     r = gshscene_store_intern_plane(dst, out);
     break;
+  case GSHSCENE_RESOURCE_RUN_TEXT: {
+    GSHSCENE_Run_Text t;
+    r = gshscene_resource_run_text(from, &t);
+    if (r == GSHSCENE_OK) {
+      r = gshscene_store_intern_run_text(dst, &t, out);
+    }
+    break;
+  }
   case GSHSCENE_RESOURCE_LINETYPE: {
     GSHSCENE_Linetype lt;
     r = gshscene_resource_linetype(from, &lt);

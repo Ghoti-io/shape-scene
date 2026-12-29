@@ -268,6 +268,7 @@ static void item_release(const GSHSCENE_Item * item) {
   gshscene_resource_release(item->group.soft_mask);
   gshscene_resource_release(item->group.filter);
   gshscene_resource_release(item->style);
+  gshscene_resource_release(item->text);
 }
 
 static void items_release(GSHSCENE_List * list) {
@@ -356,6 +357,7 @@ static GSHSCENE_Result list_append(GSHSCENE_List * list, const GSHSCENE_Item * i
   gshscene_resource_retain(item->group.soft_mask);
   gshscene_resource_retain(item->group.filter);
   gshscene_resource_retain(item->style);
+  gshscene_resource_retain(item->text);
   note_item(list, item);
   list->count++;
   list->expansion = total;
@@ -363,6 +365,42 @@ static GSHSCENE_Result list_append(GSHSCENE_List * list, const GSHSCENE_Item * i
     list->picture_depth = item_picture_depth(item);
   }
   return GSHSCENE_OK;
+}
+
+/* --- run text (resource.h, RT1 to RT6) --------------------------------------- */
+
+int gshscene_text_fits_run(const GSHSCENE_Store * store, const GSHSCENE_Resource * text, const GSHSCENE_Resource * run) {
+  return text && text->store == store && text->kind == GSHSCENE_RESOURCE_RUN_TEXT && run &&
+         run->kind == GSHSCENE_RESOURCE_GLYPH_RUN && text->u.run_text.t.cluster_count == run->u.glyphs.run.glyph_count;
+}
+
+GSHSCENE_Result gshscene_list_set_text(GSHSCENE_List * list, size_t index, const GSHSCENE_Resource * text) {
+  if (!list || list->closed || index >= list->count) {
+    return GSHSCENE_ERR_INVALID;
+  }
+  GSHSCENE_Item * item = item_at(list, index);
+  if (item->kind != GSHSCENE_ITEM_FILL && item->kind != GSHSCENE_ITEM_STROKE && item->kind != GSHSCENE_ITEM_CLIP_PUSH) {
+    return GSHSCENE_ERR_INVALID;
+  }
+  if (text && !gshscene_text_fits_run(list->store, text, item->resource)) {
+    return GSHSCENE_ERR_INVALID;
+  }
+  gshscene_resource_retain(text);
+  gshscene_resource_release(item->text);
+  item->text = text;
+  return GSHSCENE_OK;
+}
+
+int gshscene_list_same_text(const GSHSCENE_List * a, const GSHSCENE_List * b) {
+  if (a->count != b->count) {
+    return 0;
+  }
+  for (size_t i = 0; i < a->count; i++) {
+    if (item_at(a, i)->text != item_at(b, i)->text) {
+      return 0;
+    }
+  }
+  return 1;
 }
 
 /* --- validating the arguments of a record call ---------------------------------- */

@@ -208,6 +208,8 @@
  * A **space** is `u8` primaries, `u8` transfer, `f64` gamma.  Handles, ids, the
  * allocator and the ties are not part of it.
  *
+ * A run text (resource.h, RT4) is not part of it either, nor of the list's equality or dump.
+ *
  * ### The dump
  *
  * `gshscene.list 1 items=N ties=T fg=<r> <g> <b> <a> <space> palette=<hash> hash=<16 hex digits>`
@@ -455,6 +457,9 @@ typedef struct GSHSCENE_Item {
   GSHSCENE_Placeholder placeholder;
   /** Projective: its content (PJ1), with the picture in @p resource and the identity in @p map; else zero. */
   GSHSCENE_Projective projective;
+  /** Fill, stroke, clip push of a glyph run: the run text (resource.h, RT1 to RT6) ::gshscene_list_set_text gave it, held
+   *  by the list; else NULL.  Not content: no hash, equality, dump or pixel depends on it. */
+  const GSHSCENE_Resource * text;
 } GSHSCENE_Item;
 
 /** @brief What resolved a tie.  The values are pinned (they are dumped). */
@@ -533,6 +538,23 @@ GSHSCENE_API GSHSCENE_Result gshscene_list_fill(GSHSCENE_List * list, const GSHS
 GSHSCENE_API GSHSCENE_Result gshscene_list_fill_antialias(GSHSCENE_List * list, const GSHSCENE_Resource * resource,
     const GSHGEOM_Map * map, GSHGEOM_Fill_Rule rule, const GSHSCENE_Paint * paint, GSHSCENE_Antialias antialias, int32_t layer,
     double depth);
+
+/**
+ * @brief Say which characters an item's glyph run stands for (resource.h, RT1 to RT6).
+ *
+ * The annotation of an item already recorded: `gshscene_list_count(list) - 1` is the last one.  It moves with the item
+ * when the list is closed, copied or interned as a picture.  A second call replaces the first; the list holds a
+ * reference.  A failing call changes nothing.
+ *
+ * @param list An open list.
+ * @param index A fill, stroke or clip push whose resource is a glyph run.
+ * @param text A run text of the list's store with one cluster for each of the run's glyphs, or NULL to take the
+ *   annotation away.
+ * @return ::GSHSCENE_OK; ::GSHSCENE_ERR_INVALID (NULL or closed list, no such item, an item of another kind, a
+ *   resource that is not a glyph run, a text that is not a run text of the store or whose cluster count is not the run's
+ *   glyph count).
+ */
+GSHSCENE_API GSHSCENE_Result gshscene_list_set_text(GSHSCENE_List * list, size_t index, const GSHSCENE_Resource * text);
 
 /**
  * @brief Record a stroke (stroke.h, SK4): the region @p centerline covers under @p style, placed by @p map, painted

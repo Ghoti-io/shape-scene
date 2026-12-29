@@ -106,6 +106,10 @@ struct GSHSCENE_Resource {
       size_t count;
     } palette;
     struct {
+      GSHSCENE_Run_Text t; /* clusters points at `block`, text just past them */
+      void * block;
+    } run_text;
+    struct {
       GSHSCENE_Gradient g;            /* canonical; stops points at the copy below */
       GSHSCENE_Gradient_Stop * stops; /* sorted stably by offset, stop_count of them */
       uint32_t palette_need;          /* the largest palette entry a stop names, plus one; 0 for none */
@@ -200,6 +204,12 @@ struct GSHSCENE_Store {
   uint64_t collisions;
   GSHSCENE_Listeners * listeners;
 };
+
+/** Whether @p text is a run text of @p store that goes with the glyph run @p run. */
+int gshscene_text_fits_run(const GSHSCENE_Store * store, const GSHSCENE_Resource * text, const GSHSCENE_Resource * run);
+
+/** Whether two lists, equal otherwise, name the same run texts item for item (RT5). */
+int gshscene_list_same_text(const GSHSCENE_List * a, const GSHSCENE_List * b);
 
 struct GSHSCENE_List {
   GSHSCENE_Allocator alloc;

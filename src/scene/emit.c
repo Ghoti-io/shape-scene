@@ -126,6 +126,9 @@ static GSHSCENE_Result emit_group_enter(
       return GSHSCENE_ERR_LIMIT;
     }
     result = gshscene_list_clip_push(s->list, p->clip, &clip_map, p->clip_rule, p->layer, p->depth);
+    if (result == GSHSCENE_OK && p->text) {
+      result = gshscene_list_set_text(s->list, gshscene_list_count(s->list) - 1, p->text);
+    }
     if (result == GSHSCENE_OK) {
       result = sink_origin(s, group->id);
     }
@@ -189,6 +192,9 @@ static GSHSCENE_Result emit_shape(
             (GSHSCENE_Antialias)shape->p.antialias, shape->p.layer, shape->p.depth) /* SK13: one stroke item, its placement composed */
       : gshscene_list_fill_antialias(s->list, shape->p.resource, map, shape->p.fill_rule, &shape->p.paint,
             (GSHSCENE_Antialias)shape->p.antialias, shape->p.layer, shape->p.depth);
+  if (result == GSHSCENE_OK && shape->p.text) {
+    result = gshscene_list_set_text(s->list, gshscene_list_count(s->list) - 1, shape->p.text);
+  }
   if (result == GSHSCENE_OK) {
     result = sink_origin(s, shape->id);
   }

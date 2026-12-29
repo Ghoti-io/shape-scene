@@ -258,6 +258,10 @@ GSHSCENE_Result gshscene_node_canonical(const GSHSCENE_Store * store, const GSHS
         node.clip = in->clip;
         /* CU11: a union's members carry their rules, so the node's is stored as nonzero (one spelling). */
         node.clip_rule = in->clip->kind == GSHSCENE_RESOURCE_CLIP_UNION ? GSHGEOM_FILL_NONZERO : in->clip_rule;
+        if (in->text && !gshscene_text_fits_run(store, in->text, in->clip)) {
+          return GSHSCENE_ERR_INVALID;
+        }
+        node.text = in->text;
       }
       break;
     }
@@ -279,7 +283,11 @@ GSHSCENE_Result gshscene_node_canonical(const GSHSCENE_Store * store, const GSHS
       if (result != GSHSCENE_OK) {
         return result;
       }
+      if (in->text && !gshscene_text_fits_run(store, in->text, in->resource)) {
+        return GSHSCENE_ERR_INVALID;
+      }
       node.resource = in->resource;
+      node.text = in->text;
       node.fill_rule = in->fill_rule;
       node.antialias = in->antialias;
       break;
@@ -304,7 +312,11 @@ GSHSCENE_Result gshscene_node_canonical(const GSHSCENE_Store * store, const GSHS
       if (result != GSHSCENE_OK) {
         return result;
       }
+      if (in->text && !gshscene_text_fits_run(store, in->text, in->resource)) {
+        return GSHSCENE_ERR_INVALID;
+      }
       node.resource = in->resource;
+      node.text = in->text;
       node.style = in->style;
       node.antialias = in->antialias;
       break;
@@ -351,7 +363,7 @@ static int map_equal(const GSHGEOM_Map * a, const GSHGEOM_Map * b) {
 }
 
 int gshscene_props_equal(const GSHSCENE_Node * a, const GSHSCENE_Node * b) {
-  if (a->kind != b->kind || a->flags != b->flags || a->layer != b->layer || !map_equal(&a->map, &b->map) ||
+  if (a->kind != b->kind || a->flags != b->flags || a->layer != b->layer || a->text != b->text || !map_equal(&a->map, &b->map) ||
       gshgeom_f64_bits(a->depth) != gshgeom_f64_bits(b->depth)) {
     return 0;
   }
@@ -417,6 +429,7 @@ static void props_retain(const GSHSCENE_Node * p) {
   gshscene_resource_retain(p->soft_mask);
   gshscene_resource_retain(p->filter);
   gshscene_resource_retain(p->style);
+  gshscene_resource_retain(p->text);
 }
 
 static void props_release(const GSHSCENE_Node * p) {
@@ -426,6 +439,7 @@ static void props_release(const GSHSCENE_Node * p) {
   gshscene_resource_release(p->soft_mask);
   gshscene_resource_release(p->filter);
   gshscene_resource_release(p->style);
+  gshscene_resource_release(p->text);
 }
 
 GSHSCENE_Node_Rec * gshscene_node_new(

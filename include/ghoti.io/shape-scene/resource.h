@@ -114,7 +114,8 @@
  * glyph; a picture is `gshscene_list_dump`'s text; a face is a line `face
  * font=<hex> index=N coords=N` followed, on the same line, by ` C` for each
  * coordinate in signed decimal, and a line `bound=B upem=N flags=N` (B 0 for an
- * unbound face, whose upem and flags are 0); a palette is a line `palette
+ * unbound face, whose upem and flags are 0); a run text is a line `text bytes=N clusters=N utf8=<two hex digits a byte>`
+ * and a line `c <offset>` per glyph; a palette is a line `palette
  * entries=N` and a line `p <r> <g> <b> <a> <space>` per entry, a space spelled
  * `P:T:<gamma hex>` as in list.h; a gradient is a line `gradient kind=K
  * extend=E space=<space> premul=N map=<hash> stops=N` (E is the mode, or `start,end` where the two differ), a line of its geometry
@@ -125,6 +126,34 @@
  * rule=N scope=N offset=<hex> dashes=N profile=<hash>` and a line `d <hex>` per
  * dash; a plane is the line and no other; an image is a line `image w=N h=N layout=L type=T bits=B alpha=A alphaonly=N
  * space=<space> tile=N tiles=XxY` and a line `t <row> <hash> ...` per tile row, never the samples (image.h, IM12); a mask is the lines mask.h spells, never its picture's items.
+ *
+ * ### The text of a run (RT1 to RT6)
+ *
+ * A glyph run holds glyph ids and positions, not characters.  A writer that keeps text as text (PDF's `ToUnicode` and
+ * `ActualText`, SVG's `<text>`) needs the characters too, and a run text carries them **beside** the run.
+ *
+ * **RT1**  A run text is UTF-8 text in logical order and one **cluster** per glyph of the run it goes with, in the run's
+ * glyph order: the byte offset in the text at which the cluster that glyph belongs to starts.  A cluster's characters
+ * run from its offset to the next larger offset any glyph has, or to the end of the text.
+ *
+ * **RT2**  So the clusters divide the text: a ligature is one glyph whose cluster holds several characters, a base and
+ * its combining marks are several glyphs with one offset, and right-to-left text is glyphs (in the order the run has
+ * them, usually visual) whose offsets fall.  Every offset is on a character boundary and, when the text is not empty,
+ * less than its length and some glyph has offset 0, so no character belongs to no glyph.
+ *
+ * **RT3**  An **empty** text (every offset 0) says the glyphs stand for no characters of their own: a shadow's copy of a
+ * run, a stroke over the fill that already carries the characters.  A writer must not recover characters for them.  An
+ * item with **no** run text says nothing: a writer may recover characters from the font where that is unambiguous.
+ *
+ * **RT4**  A run text is **not content**.  A list item names one (::gshscene_list_set_text) as does a scene node
+ * (version.h), and no hash, list equality, dump or pixel of a list, item, node, version or picture depends on it; any
+ * sink may ignore it.
+ *
+ * **RT5**  It is kept when a list is interned as a picture: two lists equal but for their run texts have one content
+ * hash and are **two** pictures, so that one never takes the other's characters.
+ *
+ * **RT6**  Bounds: the text's bytes and the glyph count are each at most ::GSHSCENE_Limits.max_resource_elements, and
+ * the resource's accounted bytes count against ::GSHSCENE_Limits.max_bytes.
  *
  * ### The plane (color-paint story P4, C2; PL1 to PL10)
  *
@@ -179,6 +208,7 @@ typedef enum GSHSCENE_Resource_Kind {
   GSHSCENE_RESOURCE_WIDTH_PROFILE = 15, ///< A width profile: a stroke style's width as a function of the position along each subpath (stroke.h, SW1 to SW9).
   GSHSCENE_RESOURCE_FILTER = 16,   ///< A filter: a region and a graph of primitives that processes a group's result (filter.h, FL1).
   GSHSCENE_RESOURCE_LINETYPE = 17, ///< A linetype: a DXF dash pattern whose elements may carry text or a shape; a stroke style names one (stroke.h, LT1 to LT8).
+  GSHSCENE_RESOURCE_RUN_TEXT = 18, ///< The characters a glyph run stands for, and which glyph stands for which (RT1 to RT6).
   GSHSCENE_RESOURCE_KIND_COUNT     ///< Closes the enum.
 } GSHSCENE_Resource_Kind;
 
@@ -187,7 +217,7 @@ typedef enum GSHSCENE_Resource_Kind {
  *
  * @param kind The kind, including a value outside the enum.
  * @return A static string, never NULL: "path", "glyph-run", "picture",
- *   "gradient", "image", "face", "palette", "stroke-style", "plane", "image-paint", "mask", "pattern", "hatch", "clip-union", "width-profile", or "unknown resource kind".
+ *   "gradient", "image", "face", "palette", "stroke-style", "plane", "image-paint", "mask", "pattern", "hatch", "clip-union", "width-profile", "filter", "linetype", "run-text", or "unknown resource kind".
  */
 GSHSCENE_API const char * gshscene_resource_kind_string(GSHSCENE_Resource_Kind kind);
 
@@ -546,6 +576,50 @@ GSHSCENE_API const GSHGEOM_Path * gshscene_resource_path(const GSHSCENE_Resource
  */
 GSHSCENE_API GSHSCENE_Result gshscene_resource_glyph_run(
     const GSHSCENE_Resource * resource, GSHSCENE_Glyph_Run * out);
+
+/** @brief The characters of a glyph run and their clusters (RT1 to RT3). */
+typedef struct GSHSCENE_Run_Text {
+  const char * text;         ///< UTF-8, @p length bytes (a U+0000 is a character like any other); may be NULL only when @p length is 0.
+  size_t length;             ///< The bytes of @p text.
+  const uint32_t * clusters; ///< One per glyph: the offset in @p text its cluster starts at; may be NULL only when @p cluster_count is 0.
+  size_t cluster_count;      ///< The glyphs.
+} GSHSCENE_Run_Text;
+
+/**
+ * @brief Intern a run text (RT1 to RT6).  Equal text and clusters are one handle.
+ *
+ * @param out The handle, with a reference for the caller; written only on success.
+ * @return ::GSHSCENE_OK; ::GSHSCENE_ERR_INVALID (NULL, text that is not UTF-8, an offset that is not on a character
+ *   boundary or not below the length, a nonzero offset with an empty text, a text no glyph's offset 0 begins);
+ *   ::GSHSCENE_ERR_LIMIT (RT6); ::GSHSCENE_ERR_OOM.
+ */
+GSHSCENE_API GSHSCENE_Result gshscene_store_intern_run_text(
+    GSHSCENE_Store * store, const GSHSCENE_Run_Text * desc, const GSHSCENE_Resource ** out);
+
+/**
+ * @brief The run text of the glyphs that are left when a run loses some: the characters of the clusters @p glyphs
+ *   touch, in the text's order, with their offsets taken anew.
+ *
+ * A cluster keeps all its characters while any of its glyphs is kept, and a cluster with none kept takes its
+ * characters with it.
+ *
+ * @param text A run text of @p store.
+ * @param glyphs The kept glyphs' indices in the old run, in the new run's order; may be NULL only when @p count is 0.
+ * @param out The handle, with a reference for the caller; written only on success.
+ * @return ::GSHSCENE_OK; ::GSHSCENE_ERR_INVALID (NULL, not a run text of the store, an index past its glyphs);
+ *   ::GSHSCENE_ERR_LIMIT (RT6); ::GSHSCENE_ERR_OOM.
+ */
+GSHSCENE_API GSHSCENE_Result gshscene_store_intern_run_text_subset(GSHSCENE_Store * store, const GSHSCENE_Resource * text,
+    const size_t * glyphs, size_t count, const GSHSCENE_Resource ** out);
+
+/**
+ * @brief Read a run text back.
+ *
+ * @param out Written only on success; it points into the resource, valid while a handle is held.  `text` is never NULL
+ *   and has a NUL after its @p length bytes.
+ * @return ::GSHSCENE_OK or ::GSHSCENE_ERR_INVALID (NULL, not a run text).
+ */
+GSHSCENE_API GSHSCENE_Result gshscene_resource_run_text(const GSHSCENE_Resource * resource, GSHSCENE_Run_Text * out);
 
 /** @brief The closed list of a picture resource; NULL if @p resource is NULL or not a picture. */
 GSHSCENE_API const GSHSCENE_List * gshscene_resource_picture(const GSHSCENE_Resource * resource);

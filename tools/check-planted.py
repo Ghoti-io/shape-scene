@@ -832,7 +832,7 @@ PLANTS = [
     ('rs-run-eq-glyph-outline', 'src', RS, 'gshgeom_f64_bits(ga[i].y) != gshgeom_f64_bits(gb[i].y) || ga[i].outline != gb[i].outline) {', 'gshgeom_f64_bits(ga[i].y) != gshgeom_f64_bits(gb[i].y) || 0) {', R),
     ('rs-match-path-always', 'src', RS, '      return gshgeom_path_equal(resource->u.path, want->path) && gshscene_primitive_equal(&resource->primitive, want->prim);', '      (void)want;\n      return 1;', R + S),
     ('rs-match-run-always', 'src', RS, '      return run_equal(&resource->u.glyphs.run, resource->u.glyphs.glyphs, run, run->glyphs);', '      (void)run;\n      return 1;', R),
-    ('rs-match-picture-always', 'src', RS, '      return gshscene_list_equal(resource->u.picture.list, (const GSHSCENE_List *)probe->source);', '      return 1;', R),
+    ('rs-match-picture-always', 'src', RS, '      return gshscene_list_equal(resource->u.picture.list, list) && gshscene_list_same_text(resource->u.picture.list, list);', '      return 1;', R),
     ('rs-free-path', 'src', RS, '    case GSHSCENE_RESOURCE_PATH:\n      gshgeom_path_destroy(resource->u.path);\n      break;', '    case GSHSCENE_RESOURCE_PATH:\n      break;', S + R),
     ('rs-free-run-outlines', 'src', RS, '        gshscene_resource_release(resource->u.glyphs.glyphs[i].outline);\n', '', R),
     ('rs-free-run-array', 'src', RS, '      gshscene_free(alloc, resource->u.glyphs.glyphs);\n', '      (void)alloc;\n', R),

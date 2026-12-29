@@ -145,7 +145,7 @@ TEST(ResourceKind, EveryKindHasItsPinnedValueAndName) {
   EXPECT_EQ((int)GSHSCENE_RESOURCE_MASK, 11);
   EXPECT_EQ((int)GSHSCENE_RESOURCE_PATTERN, 12);
   EXPECT_EQ((int)GSHSCENE_RESOURCE_HATCH, 13);
-  EXPECT_EQ((int)GSHSCENE_RESOURCE_KIND_COUNT, 18);
+  EXPECT_EQ((int)GSHSCENE_RESOURCE_KIND_COUNT, 19);
   EXPECT_STREQ(gshscene_resource_kind_string(GSHSCENE_RESOURCE_PATTERN), "pattern");
   EXPECT_STREQ(gshscene_resource_kind_string(GSHSCENE_RESOURCE_HATCH), "hatch");
   EXPECT_STREQ(gshscene_resource_kind_string(GSHSCENE_RESOURCE_MASK), "mask");
@@ -159,6 +159,8 @@ TEST(ResourceKind, EveryKindHasItsPinnedValueAndName) {
   EXPECT_STREQ(gshscene_resource_kind_string(GSHSCENE_RESOURCE_PICTURE), "picture");
   EXPECT_STREQ(gshscene_resource_kind_string(GSHSCENE_RESOURCE_GRADIENT), "gradient");
   EXPECT_STREQ(gshscene_resource_kind_string(GSHSCENE_RESOURCE_IMAGE), "image");
+  EXPECT_EQ((int)GSHSCENE_RESOURCE_RUN_TEXT, 18);
+  EXPECT_STREQ(gshscene_resource_kind_string(GSHSCENE_RESOURCE_RUN_TEXT), "run-text");
   EXPECT_STREQ(gshscene_resource_kind_string(GSHSCENE_RESOURCE_KIND_COUNT), "unknown resource kind");
   EXPECT_STREQ(gshscene_resource_kind_string((GSHSCENE_Resource_Kind)0), "unknown resource kind");
 }
