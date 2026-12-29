@@ -115,13 +115,28 @@ TEST(Report, ThePlaceholderRegistryIsPinnedAndNamed) {
   EXPECT_EQ(GSHSCENE_PLACEHOLDER_COLR_UNBOUNDED, 1u);
   EXPECT_EQ(GSHSCENE_PLACEHOLDER_COLR_NO_RECORD, 2u);
   EXPECT_EQ(GSHSCENE_PLACEHOLDER_COLR_WALK_LIMIT, 3u);
+  EXPECT_EQ(GSHSCENE_PLACEHOLDER_SOURCE_PDF, 2u);
+  EXPECT_EQ(GSHSCENE_PLACEHOLDER_PDF_TEXT, 1u);
+  EXPECT_EQ(GSHSCENE_PLACEHOLDER_PDF_XOBJECT, 2u);
+  EXPECT_EQ(GSHSCENE_PLACEHOLDER_PDF_IMAGE, 3u);
+  EXPECT_EQ(GSHSCENE_PLACEHOLDER_PDF_SHADING, 4u);
+  EXPECT_EQ(GSHSCENE_PLACEHOLDER_PDF_COLOR, 5u);
+  EXPECT_EQ(GSHSCENE_PLACEHOLDER_PDF_DAMAGE, 6u);
+  EXPECT_STREQ(gshscene_placeholder_string(2, 1), "pdf:text");
+  EXPECT_STREQ(gshscene_placeholder_string(2, 2), "pdf:xobject");
+  EXPECT_STREQ(gshscene_placeholder_string(2, 3), "pdf:image");
+  EXPECT_STREQ(gshscene_placeholder_string(2, 4), "pdf:shading");
+  EXPECT_STREQ(gshscene_placeholder_string(2, 5), "pdf:color");
+  EXPECT_STREQ(gshscene_placeholder_string(2, 6), "pdf:damage");
   EXPECT_STREQ(gshscene_placeholder_string(1, 1), "colr:unbounded");
   EXPECT_STREQ(gshscene_placeholder_string(1, 2), "colr:no-record");
   EXPECT_STREQ(gshscene_placeholder_string(1, 3), "colr:walk-limit");
   EXPECT_STREQ(gshscene_placeholder_string(1, 0), "unknown");
   EXPECT_STREQ(gshscene_placeholder_string(1, 4), "unknown");
   EXPECT_STREQ(gshscene_placeholder_string(0, 1), "unknown");
-  EXPECT_STREQ(gshscene_placeholder_string(2, 1), "unknown");
+  EXPECT_STREQ(gshscene_placeholder_string(2, 0), "unknown");
+  EXPECT_STREQ(gshscene_placeholder_string(2, 7), "unknown");
+  EXPECT_STREQ(gshscene_placeholder_string(3, 1), "unknown");
   EXPECT_STREQ(gshscene_placeholder_string(0xffffu, 0xffffu), "unknown");
 }
 

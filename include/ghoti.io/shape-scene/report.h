@@ -210,11 +210,18 @@ typedef enum GSHSCENE_Reason {
 #define GSHSCENE_PLACEHOLDER_COLR_UNBOUNDED 1u     ///< `COLR`: the graph has no finite extent a bounding box could be drawn for (an unbounded paint under a format-2 or format-6 composite).
 #define GSHSCENE_PLACEHOLDER_COLR_NO_RECORD 2u     ///< `COLR`: the glyph has no base glyph or paint record the lowering can use.
 #define GSHSCENE_PLACEHOLDER_COLR_WALK_LIMIT 3u    ///< `COLR`: the graph is deeper or larger than the lowering's walk bound allows (a cycle among them).
+#define GSHSCENE_PLACEHOLDER_SOURCE_PDF 2u         ///< A PDF page (ISO 32000) lowered by a PDF front end.
+#define GSHSCENE_PLACEHOLDER_PDF_TEXT 1u           ///< PDF: text that was not drawn.
+#define GSHSCENE_PLACEHOLDER_PDF_XOBJECT 2u        ///< PDF: a form or other XObject that was not drawn.
+#define GSHSCENE_PLACEHOLDER_PDF_IMAGE 3u          ///< PDF: an image that was not drawn.
+#define GSHSCENE_PLACEHOLDER_PDF_SHADING 4u        ///< PDF: a shading that was not painted.
+#define GSHSCENE_PLACEHOLDER_PDF_COLOR 5u          ///< PDF: a color or color space the front end cannot express.
+#define GSHSCENE_PLACEHOLDER_PDF_DAMAGE 6u         ///< PDF: a path or clip that could not be carried out.
 /** @} */
 
 /**
- * @brief Name a placeholder's source and code: "colr:unbounded", "colr:no-record", "colr:walk-limit", or "unknown" for
- *   a pair that is not registered.
+ * @brief Name a placeholder's source and code: "colr:unbounded", "colr:no-record", "colr:walk-limit", "pdf:text",
+ *   "pdf:xobject", "pdf:image", "pdf:shading", "pdf:color", "pdf:damage", or "unknown" for a pair that is not registered.
  */
 GSHSCENE_API const char * gshscene_placeholder_string(unsigned source, unsigned code);
 

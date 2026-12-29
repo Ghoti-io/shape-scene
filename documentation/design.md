@@ -238,7 +238,8 @@ it is. No `item_kinds` bit is needed or consulted and no sink claims the kind, s
 claims none say the same. A placeholder inside a block the pass refuses (a refused group, an instance) is skipped with the
 block, as every item is, and the block's entry stands. **PH4 The entry** is the item's chain, `second` =
 `source << 16 | code`, `depth` 0. `gshscene_placeholder_string(source, code)` names the pair (`"colr:unbounded"`,
-`"colr:no-record"`, `"colr:walk-limit"`, otherwise `"unknown"`) so a reader of a report can print it without the front end.
+`"colr:no-record"`, `"colr:walk-limit"`; source 2, a PDF front end: `"pdf:text"`, `"pdf:xobject"`, `"pdf:image"`,
+`"pdf:shading"`, `"pdf:color"`, `"pdf:damage"`; otherwise `"unknown"`) so a reader of a report can print it without the front end.
 
 **PH5 Strict and best effort.** A `REFUSED` placeholder under strict is `ERR_REFUSED` before the sink is called, the target
 untouched; best effort returns `OK` and draws everything else; an `APPROXIMATED` one never fails a render. The entry cap and

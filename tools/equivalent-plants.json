@@ -526,7 +526,7 @@
 "rp-250-gt",
 "srcl",
 "src/sink/report.c",
-"273:nt > re",
+"291:nt > re",
 "nt >= re",
 [
 "testDump_sink",
@@ -548,7 +548,7 @@
 "rp-298-lt",
 "srcl",
 "src/sink/report.c",
-"322:<",
+"340:<",
 "<=",
 [
 "testDump_sink",

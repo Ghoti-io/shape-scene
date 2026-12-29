@@ -184,6 +184,24 @@ const char * gshscene_placeholder_string(unsigned source, unsigned code) {
         break;
     }
   }
+  if (source == GSHSCENE_PLACEHOLDER_SOURCE_PDF) {
+    switch (code) {
+      case GSHSCENE_PLACEHOLDER_PDF_TEXT:
+        return "pdf:text";
+      case GSHSCENE_PLACEHOLDER_PDF_XOBJECT:
+        return "pdf:xobject";
+      case GSHSCENE_PLACEHOLDER_PDF_IMAGE:
+        return "pdf:image";
+      case GSHSCENE_PLACEHOLDER_PDF_SHADING:
+        return "pdf:shading";
+      case GSHSCENE_PLACEHOLDER_PDF_COLOR:
+        return "pdf:color";
+      case GSHSCENE_PLACEHOLDER_PDF_DAMAGE:
+        return "pdf:damage";
+      default:
+        break;
+    }
+  }
   return "unknown";
 }
 
