@@ -2129,7 +2129,7 @@ PLANTS += [
     ('gtst-normal', 'tst', RC, '      nx = -geom[5];', '      nx = geom[5];', GT),
     ('gtst-root', 'tst', RC, '        if (hi < lo) {\n          std::swap(hi, lo);', '        if (hi > lo) {\n          std::swap(hi, lo);', GT),
     ('gtst-radius', 'tst', RC, '      if (painted && r0 + w[i] * dr > 0.0) {', '      if (painted && r0 + w[i] * dr >= -1.0) {', GT),
-    ('gtst-unextended', 'tst', RC, '      if (painted && r0 + w[i] * dr > 0.0) {', '      if (r0 + w[i] * dr > 0.0) {', GT),
+    ('gtst-unextended', 'tst', RC, '      if (painted && r0 + w[i] * dr > 0.0) {', '      if ((painted || w[i] == w[i]) && r0 + w[i] * dr > 0.0) {', GT),
     ('gtst-sweep-unit', 'tst', RC, '    double per_turn = unit == GSHGEOM_ANGLE_DEGREES ? 360.0 : unit == GSHGEOM_ANGLE_GRADIANS ? 400.0', '    double per_turn = unit == GSHGEOM_ANGLE_DEGREES ? 360.0 : unit == GSHGEOM_ANGLE_GRADIANS ? 360.0', GT),
     ('gtst-sweep-wrap', 'tst', RC, '      if (rad < 0) {\n        rad += two_pi;', '      if (rad < 0) {\n        rad += two_pi / 2;', GT),
     ('gtst-unmap', 'tst', RC, '  x = (d * u - b * v) / det / s;', '  x = (d * u - c * v) / det / s;', GT),
