@@ -391,12 +391,24 @@ GSHSCENE_Result gshscene_list_set_text(GSHSCENE_List * list, size_t index, const
   return GSHSCENE_OK;
 }
 
-int gshscene_list_same_text(const GSHSCENE_List * a, const GSHSCENE_List * b) {
+GSHSCENE_Result gshscene_list_set_tag(GSHSCENE_List * list, size_t index, uint32_t tag) {
+  if (!list || list->closed || index >= list->count) {
+    return GSHSCENE_ERR_INVALID;
+  }
+  GSHSCENE_Item * item = item_at(list, index);
+  if (item->kind == GSHSCENE_ITEM_CLIP_POP || item->kind == GSHSCENE_ITEM_GROUP_POP) {
+    return GSHSCENE_ERR_INVALID;
+  }
+  item->tag = tag;
+  return GSHSCENE_OK;
+}
+
+int gshscene_list_same_beside(const GSHSCENE_List * a, const GSHSCENE_List * b) {
   if (a->count != b->count) {
     return 0;
   }
   for (size_t i = 0; i < a->count; i++) {
-    if (item_at(a, i)->text != item_at(b, i)->text) {
+    if (item_at(a, i)->text != item_at(b, i)->text || item_at(a, i)->tag != item_at(b, i)->tag) {
       return 0;
     }
   }

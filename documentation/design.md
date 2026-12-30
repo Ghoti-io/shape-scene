@@ -73,6 +73,12 @@ doubled, a field that does not apply takes its default, `-0` is `+0`), so one dr
 An image (rules IM1 to IM14, `image.h`) is a resource too: a raster's samples as they were imported, with the
 descriptor that says what they are, interned by content. See "Images" below.
 
+## Tags (normative; TG1 to TG4)
+
+A writer of tagged documents has to know which part of the caller's structure each item belongs to. An item carries an opaque
+`uint32` tag, 0 for none (`list.h` states the rules; a scene node carries one too). It is beside the content, as a run text
+is: no hash, equality, dump or pixel depends on it, and a picture differing only in tags is a picture of its own.
+
 ## The text of a run (normative; RT1 to RT6)
 
 A glyph run holds glyph ids and positions. A writer that keeps text as text needs the characters, and they are a layout's

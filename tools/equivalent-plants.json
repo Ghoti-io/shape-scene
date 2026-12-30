@@ -497,7 +497,7 @@
 "bl-512-del",
 "srcl",
 "src/list/list.c",
-"566:out->composite = GSHSCENE_COMPOSITE_SRC_OVER;",
+"578:out->composite = GSHSCENE_COMPOSITE_SRC_OVER;",
 ";",
 [
 "testBytes",
@@ -526,7 +526,7 @@
 "rp-250-gt",
 "srcl",
 "src/sink/report.c",
-"295:nt > re",
+"297:nt > re",
 "nt >= re",
 [
 "testDump_sink",
@@ -548,7 +548,7 @@
 "rp-298-lt",
 "srcl",
 "src/sink/report.c",
-"344:<",
+"346:<",
 "<=",
 [
 "testDump_sink",

@@ -147,6 +147,17 @@
  * the mode as a `u8` right after it; its dump line ends with ` aa=N`.
  *
  *
+ * ### Tags (TG1 to TG4)
+ *
+ * **TG1.**  An item carries a `tag`, an opaque `uint32` of the caller's, 0 for untagged: which piece of the caller's own
+ * structure it belongs to (a tagged document's structure element, say).  ::gshscene_list_set_tag gives it to any item but a pop,
+ * and a scene node carries one (GSHSCENE_Node.tag) that its emitted items take.  The list gives a tag no meaning and no sink
+ * draws differently for it.  **TG2.**  A tag is **not content**, as a run text is not (RT4): no hash, equality, dump or pixel
+ * depends on it.  **TG3.**  It moves with its item through ::gshscene_list_close, a copy into another store
+ * (::gshscene_store_copy_resource), a picture, and the member items of a clip union (which are the clip item's).  **TG4.**  A
+ * picture keeps the tags of its items, and two lists that differ only in tags are two pictures: interning never merges them.
+ * A scene's versions differ where a node's tag does.
+ *
  * ### Order and ties (N11, N12)
  *
  * A **sequence** is the items directly inside the root, a group or a clip
@@ -460,6 +471,8 @@ typedef struct GSHSCENE_Item {
   /** Fill, stroke, clip push of a glyph run: the run text (resource.h, RT1 to RT6) ::gshscene_list_set_text gave it, held
    *  by the list; else NULL.  Not content: no hash, equality, dump or pixel depends on it. */
   const GSHSCENE_Resource * text;
+  /** Every item but a pop: the caller's tag ::gshscene_list_set_tag gave it (TG1 to TG4); else 0, untagged. */
+  uint32_t tag;
 } GSHSCENE_Item;
 
 /** @brief What resolved a tie.  The values are pinned (they are dumped). */
@@ -555,6 +568,13 @@ GSHSCENE_API GSHSCENE_Result gshscene_list_fill_antialias(GSHSCENE_List * list, 
  *   glyph count).
  */
 GSHSCENE_API GSHSCENE_Result gshscene_list_set_text(GSHSCENE_List * list, size_t index, const GSHSCENE_Resource * text);
+
+/**
+ * @brief Give item @p index of an open list the tag @p tag (TG1); 0 takes it away.
+ *
+ * @return ::GSHSCENE_OK; ::GSHSCENE_ERR_INVALID (NULL, a closed list, no such item, a clip or group pop).
+ */
+GSHSCENE_API GSHSCENE_Result gshscene_list_set_tag(GSHSCENE_List * list, size_t index, uint32_t tag);
 
 /**
  * @brief Record a stroke (stroke.h, SK4): the region @p centerline covers under @p style, placed by @p map, painted

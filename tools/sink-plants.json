@@ -3261,7 +3261,7 @@
 "rp-109-str",
 "srcl",
 "src/sink/report.c",
-"113:n \"inte",
+"115:n \"inte",
 "n \"Znte",
 [
 "testDump_sink",
@@ -3278,7 +3278,7 @@
 "rp-111-str",
 "srcl",
 "src/sink/report.c",
-"115:m",
+"117:m",
 "Z",
 [
 "testDump_sink",
@@ -3293,24 +3293,6 @@
 ],
 [
 "rp-115-str",
-"srcl",
-"src/sink/report.c",
-"119:g",
-"Z",
-[
-"testDump_sink",
-"testSink",
-"testReport",
-"testGlyph",
-"testPalette",
-"testGradient",
-"testGroup_fields",
-"fuzz-render",
-"probe"
-]
-],
-[
-"rp-117-str",
 "srcl",
 "src/sink/report.c",
 "121:g",
@@ -3328,10 +3310,28 @@
 ]
 ],
 [
+"rp-117-str",
+"srcl",
+"src/sink/report.c",
+"123:g",
+"Z",
+[
+"testDump_sink",
+"testSink",
+"testReport",
+"testGlyph",
+"testPalette",
+"testGradient",
+"testGroup_fields",
+"fuzz-render",
+"probe"
+]
+],
+[
 "rp-121-str",
 "srcl",
 "src/sink/report.c",
-"125:n \"stro",
+"127:n \"stro",
 "n \"Ztro",
 [
 "testDump_sink",
@@ -3392,7 +3392,7 @@
 "rp-123-str",
 "srcl",
 "src/sink/report.c",
-"127:s",
+"129:s",
 "Z",
 [
 "testDump_sink",
@@ -3413,7 +3413,7 @@
 "rp-125-str",
 "srcl",
 "src/sink/report.c",
-"129:s",
+"131:s",
 "Z",
 [
 "testDump_sink",
@@ -3434,7 +3434,7 @@
 "rp-300-ne",
 "srcl",
 "src/sink/report.c",
-"346:!=",
+"348:!=",
 "==",
 [
 "testDump_sink",
@@ -4830,7 +4830,7 @@
 "rp-129-str",
 "srcl",
 "src/sink/report.c",
-"135:i",
+"137:i",
 "Z",
 [
 "testDump_sink",
@@ -4851,7 +4851,7 @@
 "rp-131-str",
 "srcl",
 "src/sink/report.c",
-"137:n \"imag",
+"139:n \"imag",
 "n \"Zmag",
 [
 "testDump_sink",
@@ -4872,7 +4872,7 @@
 "rp-133-str",
 "srcl",
 "src/sink/report.c",
-"139:n \"imag",
+"141:n \"imag",
 "n \"Zmag",
 [
 "testDump_sink",
@@ -4893,7 +4893,7 @@
 "rp-360-ret",
 "srcl",
 "src/sink/report.c",
-"409:GSHSCENE_ERR_INVALID",
+"411:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -4914,7 +4914,7 @@
 "rp-373-or",
 "srcl",
 "src/sink/report.c",
-"423:||",
+"425:||",
 "&&",
 [
 "testDump_sink",
@@ -4935,7 +4935,7 @@
 "rp-374-ret",
 "srcl",
 "src/sink/report.c",
-"424:GSHSCENE_ERR_INVALID",
+"426:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -4956,7 +4956,7 @@
 "rp-423-hwu64",
 "srcl",
 "src/sink/report.c",
-"473:gshgeom_hash_u64(",
+"475:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testDump_sink",
@@ -4977,7 +4977,7 @@
 "rp-426-hwu8",
 "srcl",
 "src/sink/report.c",
-"476:gshgeom_hash_u8(",
+"478:gshgeom_hash_u8(",
 "gshgeom_hash_u32(",
 [
 "testDump_sink",
@@ -4998,7 +4998,7 @@
 "rp-428-hwu64",
 "srcl",
 "src/sink/report.c",
-"478:gshgeom_hash_u64(",
+"480:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testDump_sink",
@@ -5019,7 +5019,7 @@
 "rp-430-hwu64",
 "srcl",
 "src/sink/report.c",
-"480:gshgeom_hash_u64(",
+"482:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testDump_sink",
@@ -5040,7 +5040,7 @@
 "rp-470-wd",
 "srcl",
 "src/sink/report.c",
-"525:%016",
+"527:%016",
 "%",
 [
 "testDump_sink",
@@ -5167,7 +5167,7 @@
 "rp-135-str",
 "srcl",
 "src/sink/report.c",
-"141:m",
+"143:m",
 "Z",
 [
 "testDump_sink",
@@ -17179,7 +17179,7 @@
 "rp-137-str",
 "srcl",
 "src/sink/report.c",
-"143:p",
+"145:p",
 "Z",
 [
 "testDump_sink",
@@ -17201,7 +17201,7 @@
 "rp-139-str",
 "srcl",
 "src/sink/report.c",
-"145:p",
+"147:p",
 "Z",
 [
 "testDump_sink",
@@ -17223,7 +17223,7 @@
 "rp-141-str",
 "srcl",
 "src/sink/report.c",
-"147:n \"patt",
+"149:n \"patt",
 "n \"Zatt",
 [
 "testDump_sink",
@@ -17245,7 +17245,7 @@
 "rp-143-str",
 "srcl",
 "src/sink/report.c",
-"149:n \"hatc",
+"151:n \"hatc",
 "n \"Zatc",
 [
 "testDump_sink",
@@ -17267,7 +17267,7 @@
 "rp-145-str",
 "srcl",
 "src/sink/report.c",
-"151:n \"hatc",
+"153:n \"hatc",
 "n \"Zatc",
 [
 "testDump_sink",
@@ -17289,7 +17289,7 @@
 "rp-147-str",
 "srcl",
 "src/sink/report.c",
-"153:c",
+"155:c",
 "Z",
 [
 "testDump_sink",
@@ -17311,7 +17311,7 @@
 "rp-149-str",
 "srcl",
 "src/sink/report.c",
-"155:n \"unio",
+"157:n \"unio",
 "n \"Znio",
 [
 "testDump_sink",
@@ -17333,7 +17333,7 @@
 "rp-153-str",
 "srcl",
 "src/sink/report.c",
-"175:n \"unkn",
+"177:n \"unkn",
 "n \"Znkn",
 [
 "testDump_sink",
@@ -17355,7 +17355,7 @@
 "rp-157-eq",
 "srcl",
 "src/sink/report.c",
-"179:==",
+"181:==",
 "!=",
 [
 "testDump_sink",
@@ -17377,7 +17377,7 @@
 "rp-157-neg",
 "srcl",
 "src/sink/report.c",
-"179:(source == GSHSCENE_PLACEHOLDER_SOURCE_COLR)",
+"181:(source == GSHSCENE_PLACEHOLDER_SOURCE_COLR)",
 "(!(source == GSHSCENE_PLACEHOLDER_SOURCE_COLR))",
 [
 "testDump_sink",
@@ -17399,7 +17399,7 @@
 "rp-162-str",
 "srcl",
 "src/sink/report.c",
-"184:n \"colr",
+"186:n \"colr",
 "n \"Zolr",
 [
 "testDump_sink",
@@ -17421,7 +17421,7 @@
 "rp-169-str",
 "srcl",
 "src/sink/report.c",
-"209:n \"unkn",
+"211:n \"unkn",
 "n \"Znkn",
 [
 "testDump_sink",
@@ -17443,7 +17443,7 @@
 "rp-174-neg",
 "srcl",
 "src/sink/report.c",
-"214:(!out)",
+"216:(!out)",
 "(!(!out))",
 [
 "testDump_sink",
@@ -17465,7 +17465,7 @@
 "rp-175-ret",
 "srcl",
 "src/sink/report.c",
-"215:GSHSCENE_ERR_INVALID",
+"217:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -17487,7 +17487,7 @@
 "rp-177-neg",
 "srcl",
 "src/sink/report.c",
-"217:(!alloc)",
+"219:(!alloc)",
 "(!(!alloc))",
 [
 "testDump_sink",
@@ -17509,7 +17509,7 @@
 "rp-178-del",
 "srcl",
 "src/sink/report.c",
-"218:alloc = gshscene_allocator_default();",
+"220:alloc = gshscene_allocator_default();",
 ";",
 [
 "testDump_sink",
@@ -17531,7 +17531,7 @@
 "rp-181-neg",
 "srcl",
 "src/sink/report.c",
-"221:(!report)",
+"223:(!report)",
 "(!(!report))",
 [
 "testDump_sink",
@@ -17553,7 +17553,7 @@
 "rp-184-del",
 "srcl",
 "src/sink/report.c",
-"224:report->alloc = *alloc;",
+"226:report->alloc = *alloc;",
 ";",
 [
 "testDump_sink",
@@ -17575,7 +17575,7 @@
 "rp-185-and",
 "srcl",
 "src/sink/report.c",
-"225:&&",
+"227:&&",
 "||",
 [
 "testDump_sink",
@@ -17597,7 +17597,7 @@
 "rp-187-del",
 "srcl",
 "src/sink/report.c",
-"227:gshscene_report_clear(report);",
+"229:gshscene_report_clear(report);",
 ";",
 [
 "testDump_sink",
@@ -17619,7 +17619,7 @@
 "rp-193-neg",
 "srcl",
 "src/sink/report.c",
-"233:(!report)",
+"235:(!report)",
 "(!(!report))",
 [
 "testDump_sink",
@@ -17641,7 +17641,7 @@
 "rp-197-del",
 "srcl",
 "src/sink/report.c",
-"237:gshscene_free(&alloc, report->items);",
+"239:gshscene_free(&alloc, report->items);",
 ";",
 [
 "testDump_sink",
@@ -17663,7 +17663,7 @@
 "rp-198-del",
 "srcl",
 "src/sink/report.c",
-"238:gshscene_free(&alloc, report->pool);",
+"240:gshscene_free(&alloc, report->pool);",
 ";",
 [
 "testDump_sink",
@@ -17685,7 +17685,7 @@
 "rp-199-del",
 "srcl",
 "src/sink/report.c",
-"239:gshscene_free(&alloc, report->scratch);",
+"241:gshscene_free(&alloc, report->scratch);",
 ";",
 [
 "testDump_sink",
@@ -17707,7 +17707,7 @@
 "rp-200-del",
 "srcl",
 "src/sink/report.c",
-"240:gshscene_free(&alloc, report);",
+"242:gshscene_free(&alloc, report);",
 ";",
 [
 "testDump_sink",
@@ -17729,7 +17729,7 @@
 "rp-204-del",
 "srcl",
 "src/sink/report.c",
-"244:report->count = 0;",
+"246:report->count = 0;",
 ";",
 [
 "testDump_sink",
@@ -17751,7 +17751,7 @@
 "rp-205-del",
 "srcl",
 "src/sink/report.c",
-"245:report->pool_used = 0;",
+"247:report->pool_used = 0;",
 ";",
 [
 "testDump_sink",
@@ -17773,7 +17773,7 @@
 "rp-207-del",
 "srcl",
 "src/sink/report.c",
-"247:report->summary.failure.reason = \"\";",
+"249:report->summary.failure.reason = \"\";",
 ";",
 [
 "testDump_sink",
@@ -17795,7 +17795,7 @@
 "rp-211-or",
 "srcl",
 "src/sink/report.c",
-"251:||",
+"253:||",
 "&&",
 [
 "testDump_sink",
@@ -17817,7 +17817,7 @@
 "rp-211-neg",
 "srcl",
 "src/sink/report.c",
-"251:(!report || gcu_atomic_int_load(&report->busy))",
+"253:(!report || gcu_atomic_int_load(&report->busy))",
 "(!(!report || gcu_atomic_int_load(&report->busy)))",
 [
 "testDump_sink",
@@ -17839,7 +17839,7 @@
 "rp-212-ret",
 "srcl",
 "src/sink/report.c",
-"252:GSHSCENE_ERR_INVALID",
+"254:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -17861,7 +17861,7 @@
 "rp-214-del",
 "srcl",
 "src/sink/report.c",
-"254:gshscene_report_clear(report);",
+"256:gshscene_report_clear(report);",
 ";",
 [
 "testDump_sink",
@@ -17883,7 +17883,7 @@
 "rp-220-neg",
 "srcl",
 "src/sink/report.c",
-"260:(more <= report->pool_capacity - report->pool_used)",
+"262:(more <= report->pool_capacity - report->pool_used)",
 "(!(more <= report->pool_capacity - report->pool_used))",
 [
 "testDump_sink",
@@ -17905,7 +17905,7 @@
 "rp-224-neg",
 "srcl",
 "src/sink/report.c",
-"264:(want - report->pool_used < more)",
+"266:(want - report->pool_used < more)",
 "(!(want - report->pool_used < more))",
 [
 "testDump_sink",
@@ -17927,7 +17927,7 @@
 "rp-225-neg",
 "srcl",
 "src/sink/report.c",
-"265:(want > SIZE_MAX / 2 / sizeof(size_t))",
+"267:(want > SIZE_MAX / 2 / sizeof(size_t))",
 "(!(want > SIZE_MAX / 2 / sizeof(size_t)))",
 [
 "testDump_sink",
@@ -17949,7 +17949,7 @@
 "rp-228-del",
 "srcl",
 "src/sink/report.c",
-"268:want *= 2;",
+"270:want *= 2;",
 ";",
 [
 "testDump_sink",
@@ -17971,7 +17971,7 @@
 "rp-231-neg",
 "srcl",
 "src/sink/report.c",
-"271:(!pool)",
+"273:(!pool)",
 "(!(!pool))",
 [
 "testDump_sink",
@@ -17993,7 +17993,7 @@
 "rp-234-del",
 "srcl",
 "src/sink/report.c",
-"274:report->pool = pool;",
+"276:report->pool = pool;",
 ";",
 [
 "testDump_sink",
@@ -18015,7 +18015,7 @@
 "rp-235-del",
 "srcl",
 "src/sink/report.c",
-"275:report->pool_capacity = want;",
+"277:report->pool_capacity = want;",
 ";",
 [
 "testDump_sink",
@@ -18037,7 +18037,7 @@
 "rp-242-ge",
 "srcl",
 "src/sink/report.c",
-"287:>=",
+"289:>=",
 ">",
 [
 "testDump_sink",
@@ -18059,7 +18059,7 @@
 "rp-242-neg",
 "srcl",
 "src/sink/report.c",
-"287:(report->count >= report->max_entries)",
+"289:(report->count >= report->max_entries)",
 "(!(report->count >= report->max_entries))",
 [
 "testDump_sink",
@@ -18081,7 +18081,7 @@
 "rp-243-del",
 "srcl",
 "src/sink/report.c",
-"288:s->counted++;",
+"290:s->counted++;",
 ";",
 [
 "testDump_sink",
@@ -18103,7 +18103,7 @@
 "rp-244-del",
 "srcl",
 "src/sink/report.c",
-"289:s->by_class[entry_class]++;",
+"291:s->by_class[entry_class]++;",
 ";",
 [
 "testDump_sink",
@@ -18125,7 +18125,7 @@
 "rp-245-del",
 "srcl",
 "src/sink/report.c",
-"290:s->overflowed = 1;",
+"292:s->overflowed = 1;",
 ";",
 [
 "testDump_sink",
@@ -18147,7 +18147,7 @@
 "rp-248-eq",
 "srcl",
 "src/sink/report.c",
-"293:==",
+"295:==",
 "!=",
 [
 "testDump_sink",
@@ -18169,7 +18169,7 @@
 "rp-248-neg",
 "srcl",
 "src/sink/report.c",
-"293:(report->count == report->capacity)",
+"295:(report->count == report->capacity)",
 "(!(report->count == report->capacity))",
 [
 "testDump_sink",
@@ -18191,7 +18191,7 @@
 "rp-250-neg",
 "srcl",
 "src/sink/report.c",
-"295:(want > report->max_entries)",
+"297:(want > report->max_entries)",
 "(!(want > report->max_entries))",
 [
 "testDump_sink",
@@ -18213,7 +18213,7 @@
 "rp-255-neg",
 "srcl",
 "src/sink/report.c",
-"300:(!items)",
+"302:(!items)",
 "(!(!items))",
 [
 "testDump_sink",
@@ -18235,7 +18235,7 @@
 "rp-258-del",
 "srcl",
 "src/sink/report.c",
-"303:report->items = items;",
+"305:report->items = items;",
 ";",
 [
 "testDump_sink",
@@ -18257,7 +18257,7 @@
 "rp-259-del",
 "srcl",
 "src/sink/report.c",
-"304:report->capacity = want;",
+"306:report->capacity = want;",
 ";",
 [
 "testDump_sink",
@@ -18279,7 +18279,7 @@
 "rp-262-ne",
 "srcl",
 "src/sink/report.c",
-"307:!=",
+"309:!=",
 "==",
 [
 "testDump_sink",
@@ -18301,7 +18301,7 @@
 "rp-262-neg",
 "srcl",
 "src/sink/report.c",
-"307:(result != GSHSCENE_OK)",
+"309:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testDump_sink",
@@ -18323,7 +18323,7 @@
 "rp-266-del",
 "srcl",
 "src/sink/report.c",
-"311:item->entry_class = (uint32_t)entry_class;",
+"313:item->entry_class = (uint32_t)entry_class;",
 ";",
 [
 "testDump_sink",
@@ -18345,7 +18345,7 @@
 "rp-268-del",
 "srcl",
 "src/sink/report.c",
-"313:item->chain = report->pool_used;",
+"315:item->chain = report->pool_used;",
 ";",
 [
 "testDump_sink",
@@ -18367,7 +18367,7 @@
 "rp-269-del",
 "srcl",
 "src/sink/report.c",
-"314:item->chain_count = chain_count;",
+"316:item->chain_count = chain_count;",
 ";",
 [
 "testDump_sink",
@@ -18389,7 +18389,7 @@
 "rp-273-neg",
 "srcl",
 "src/sink/report.c",
-"319:(chain_count)",
+"321:(chain_count)",
 "(!(chain_count))",
 [
 "testDump_sink",
@@ -18411,7 +18411,7 @@
 "rp-276-del",
 "srcl",
 "src/sink/report.c",
-"322:report->pool_used += chain_count;",
+"324:report->pool_used += chain_count;",
 ";",
 [
 "testDump_sink",
@@ -18433,7 +18433,7 @@
 "rp-277-del",
 "srcl",
 "src/sink/report.c",
-"323:report->count++;",
+"325:report->count++;",
 ";",
 [
 "testDump_sink",
@@ -18455,7 +18455,7 @@
 "rp-278-del",
 "srcl",
 "src/sink/report.c",
-"324:s->counted++;",
+"326:s->counted++;",
 ";",
 [
 "testDump_sink",
@@ -18477,7 +18477,7 @@
 "rp-279-del",
 "srcl",
 "src/sink/report.c",
-"325:s->by_class[entry_class]++;",
+"327:s->by_class[entry_class]++;",
 ";",
 [
 "testDump_sink",
@@ -18499,7 +18499,7 @@
 "rp-284-le",
 "srcl",
 "src/sink/report.c",
-"330:<=",
+"332:<=",
 "<",
 [
 "testDump_sink",
@@ -18521,7 +18521,7 @@
 "rp-284-neg",
 "srcl",
 "src/sink/report.c",
-"330:(bytes <= report->scratch_bytes && report->scratch)",
+"332:(bytes <= report->scratch_bytes && report->scratch)",
 "(!(bytes <= report->scratch_bytes && report->scratch))",
 [
 "testDump_sink",
@@ -18543,7 +18543,7 @@
 "rp-288-neg",
 "srcl",
 "src/sink/report.c",
-"334:(!grown)",
+"336:(!grown)",
 "(!(!grown))",
 [
 "testDump_sink",
@@ -18565,7 +18565,7 @@
 "rp-291-del",
 "srcl",
 "src/sink/report.c",
-"337:report->scratch = grown;",
+"339:report->scratch = grown;",
 ";",
 [
 "testDump_sink",
@@ -18587,7 +18587,7 @@
 "rp-292-del",
 "srcl",
 "src/sink/report.c",
-"338:report->scratch_bytes = bytes;",
+"340:report->scratch_bytes = bytes;",
 ";",
 [
 "testDump_sink",
@@ -18609,7 +18609,7 @@
 "rp-299-lt",
 "srcl",
 "src/sink/report.c",
-"345:<",
+"347:<",
 "<=",
 [
 "testDump_sink",
@@ -18631,7 +18631,7 @@
 "rp-300-neg",
 "srcl",
 "src/sink/report.c",
-"346:(a[i] != b[i])",
+"348:(a[i] != b[i])",
 "(!(a[i] != b[i]))",
 [
 "testDump_sink",
@@ -18653,7 +18653,7 @@
 "rp-304-ne",
 "srcl",
 "src/sink/report.c",
-"350:!=",
+"352:!=",
 "==",
 [
 "testDump_sink",
@@ -18675,7 +18675,7 @@
 "rp-304-neg",
 "srcl",
 "src/sink/report.c",
-"350:(na != nb)",
+"352:(na != nb)",
 "(!(na != nb))",
 [
 "testDump_sink",
@@ -18697,7 +18697,7 @@
 "rp-314-ne",
 "srcl",
 "src/sink/report.c",
-"360:!=",
+"362:!=",
 "==",
 [
 "testDump_sink",
@@ -18719,7 +18719,7 @@
 "rp-314-neg",
 "srcl",
 "src/sink/report.c",
-"360:(c != 0)",
+"362:(c != 0)",
 "(!(c != 0))",
 [
 "testDump_sink",
@@ -18741,7 +18741,7 @@
 "rp-317-ne",
 "srcl",
 "src/sink/report.c",
-"363:!=",
+"365:!=",
 "==",
 [
 "testDump_sink",
@@ -18763,7 +18763,7 @@
 "rp-317-neg",
 "srcl",
 "src/sink/report.c",
-"363:(a->entry_class != b->entry_class)",
+"365:(a->entry_class != b->entry_class)",
 "(!(a->entry_class != b->entry_class))",
 [
 "testDump_sink",
@@ -18785,7 +18785,7 @@
 "rp-320-ne",
 "srcl",
 "src/sink/report.c",
-"346:!=",
+"348:!=",
 "==",
 [
 "testDump_sink",
@@ -18807,7 +18807,7 @@
 "rp-320-neg",
 "srcl",
 "src/sink/report.c",
-"366:(a->reason != b->reason)",
+"368:(a->reason != b->reason)",
 "(!(a->reason != b->reason))",
 [
 "testDump_sink",
@@ -18829,7 +18829,7 @@
 "rp-331-lt",
 "srcl",
 "src/sink/report.c",
-"380:<",
+"382:<",
 "<=",
 [
 "testDump_sink",
@@ -18851,7 +18851,7 @@
 "rp-332-del",
 "srcl",
 "src/sink/report.c",
-"381:report->items[i].key = report->items[i].chain_count ? report->pool + report->items[i].chain : NULL;",
+"383:report->items[i].key = report->items[i].chain_count ? report->pool + report->items[i].chain : NULL;",
 ";",
 [
 "testDump_sink",
@@ -18873,7 +18873,7 @@
 "rp-334-neg",
 "srcl",
 "src/sink/report.c",
-"383:(report->count > 1)",
+"385:(report->count > 1)",
 "(!(report->count > 1))",
 [
 "testDump_sink",
@@ -18895,7 +18895,7 @@
 "rp-335-del",
 "srcl",
 "src/sink/report.c",
-"384:qsort(report->items, report->count, sizeof *report->items, item_compare);",
+"386:qsort(report->items, report->count, sizeof *report->items, item_compare);",
 ";",
 [
 "testDump_sink",
@@ -18917,7 +18917,7 @@
 "rp-337-eq",
 "srcl",
 "src/sink/report.c",
-"386:==",
+"388:==",
 "!=",
 [
 "testDump_sink",
@@ -18939,7 +18939,7 @@
 "rp-337-and",
 "srcl",
 "src/sink/report.c",
-"386:&&",
+"388:&&",
 "||",
 [
 "testDump_sink",
@@ -18961,7 +18961,7 @@
 "rp-337-neg",
 "srcl",
 "src/sink/report.c",
-"386:(result == GSHSCENE_OK && report->summary.overflowed)",
+"388:(result == GSHSCENE_OK && report->summary.overflowed)",
 "(!(result == GSHSCENE_OK && report->summary.overflowed))",
 [
 "testDump_sink",
@@ -18983,7 +18983,7 @@
 "rp-338-del",
 "srcl",
 "src/sink/report.c",
-"387:result = GSHSCENE_ERR_LIMIT;",
+"389:result = GSHSCENE_ERR_LIMIT;",
 ";",
 [
 "testDump_sink",
@@ -19005,7 +19005,7 @@
 "rp-339-neg",
 "srcl",
 "src/sink/report.c",
-"388:(!reason)",
+"390:(!reason)",
 "(!(!reason))",
 [
 "testDump_sink",
@@ -19027,7 +19027,7 @@
 "rp-340-del",
 "srcl",
 "src/sink/report.c",
-"389:reason = \"the report's entry cap was passed\";",
+"391:reason = \"the report's entry cap was passed\";",
 ";",
 [
 "testDump_sink",
@@ -19049,7 +19049,7 @@
 "rp-340-str",
 "srcl",
 "src/sink/report.c",
-"389:= \"the ",
+"391:= \"the ",
 "= \"Zhe ",
 [
 "testDump_sink",
@@ -19071,7 +19071,7 @@
 "rp-343-del",
 "srcl",
 "src/sink/report.c",
-"392:report->summary.result = result;",
+"394:report->summary.result = result;",
 ";",
 [
 "testDump_sink",
@@ -19093,7 +19093,7 @@
 "rp-344-del",
 "srcl",
 "src/sink/report.c",
-"393:report->summary.failure.result = result;",
+"395:report->summary.failure.result = result;",
 ";",
 [
 "testDump_sink",
@@ -19115,7 +19115,7 @@
 "rp-346-ne",
 "srcl",
 "src/sink/report.c",
-"372:!=",
+"374:!=",
 "==",
 [
 "testDump_sink",
@@ -19137,7 +19137,7 @@
 "rp-346-eq",
 "srcl",
 "src/sink/report.c",
-"395:==",
+"397:==",
 "!=",
 [
 "testDump_sink",
@@ -19159,7 +19159,7 @@
 "rp-346-neg",
 "srcl",
 "src/sink/report.c",
-"395:(result != GSHSCENE_OK && chain_count && pool_reserve(report, chain_count) == GSHSCENE_OK)",
+"397:(result != GSHSCENE_OK && chain_count && pool_reserve(report, chain_count) == GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK && chain_count && pool_reserve(report, chain_count) == GSHSCENE_OK))",
 [
 "testDump_sink",
@@ -19181,7 +19181,7 @@
 "rp-347-del",
 "srcl",
 "src/sink/report.c",
-"396:report->failure_chain = report->pool_used;",
+"398:report->failure_chain = report->pool_used;",
 ";",
 [
 "testDump_sink",
@@ -19203,7 +19203,7 @@
 "rp-350-del",
 "srcl",
 "src/sink/report.c",
-"399:report->summary.failure.chain_count = chain_count;",
+"401:report->summary.failure.chain_count = chain_count;",
 ";",
 [
 "testDump_sink",
@@ -19225,7 +19225,7 @@
 "rp-359-ge",
 "srcl",
 "src/sink/report.c",
-"408:>=",
+"410:>=",
 ">",
 [
 "testDump_sink",
@@ -19247,7 +19247,7 @@
 "rp-359-neg",
 "srcl",
 "src/sink/report.c",
-"408:(!report || !out || index >= report->count)",
+"410:(!report || !out || index >= report->count)",
 "(!(!report || !out || index >= report->count))",
 [
 "testDump_sink",
@@ -19269,7 +19269,7 @@
 "rp-363-del",
 "srcl",
 "src/sink/report.c",
-"412:out->entry_class = (GSHSCENE_Entry_Class)item->entry_class;",
+"414:out->entry_class = (GSHSCENE_Entry_Class)item->entry_class;",
 ";",
 [
 "testDump_sink",
@@ -19291,7 +19291,7 @@
 "rp-364-del",
 "srcl",
 "src/sink/report.c",
-"413:out->reason = (GSHSCENE_Reason)item->reason;",
+"415:out->reason = (GSHSCENE_Reason)item->reason;",
 ";",
 [
 "testDump_sink",
@@ -19313,7 +19313,7 @@
 "rp-365-del",
 "srcl",
 "src/sink/report.c",
-"414:out->chain = item->chain_count ? report->pool + item->chain : NULL;",
+"416:out->chain = item->chain_count ? report->pool + item->chain : NULL;",
 ";",
 [
 "testDump_sink",
@@ -19335,7 +19335,7 @@
 "rp-366-del",
 "srcl",
 "src/sink/report.c",
-"415:out->chain_count = item->chain_count;",
+"417:out->chain_count = item->chain_count;",
 ";",
 [
 "testDump_sink",
@@ -19357,7 +19357,7 @@
 "rp-373-neg",
 "srcl",
 "src/sink/report.c",
-"423:(!report || !out)",
+"425:(!report || !out)",
 "(!(!report || !out))",
 [
 "testDump_sink",
@@ -19379,7 +19379,7 @@
 "rp-377-del",
 "srcl",
 "src/sink/report.c",
-"427:out->failure.chain = out->failure.chain_count ? report->pool + report->failure_chain : NULL;",
+"429:out->failure.chain = out->failure.chain_count ? report->pool + report->failure_chain : NULL;",
 ";",
 [
 "testDump_sink",
@@ -19401,7 +19401,7 @@
 "rp-383-neg",
 "srcl",
 "src/sink/report.c",
-"433:(!report || !version || !out_node || !out_path || !out_count || index >= report->count)",
+"435:(!report || !version || !out_node || !out_path || !out_count || index >= report->count)",
 "(!(!report || !version || !out_node || !out_path || !out_count || index >= report->count))",
 [
 "testDump_sink",
@@ -19423,7 +19423,7 @@
 "rp-384-ret",
 "srcl",
 "src/sink/report.c",
-"434:GSHSCENE_ERR_INVALID",
+"436:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -19445,7 +19445,7 @@
 "rp-387-eq",
 "srcl",
 "src/sink/report.c",
-"437:==",
+"439:==",
 "!=",
 [
 "testDump_sink",
@@ -19467,7 +19467,7 @@
 "rp-387-or",
 "srcl",
 "src/sink/report.c",
-"437:||",
+"439:||",
 "&&",
 [
 "testDump_sink",
@@ -19489,7 +19489,7 @@
 "rp-387-lt",
 "srcl",
 "src/sink/report.c",
-"437:<",
+"439:<",
 "<=",
 [
 "testDump_sink",
@@ -19511,7 +19511,7 @@
 "rp-387-neg",
 "srcl",
 "src/sink/report.c",
-"437:(item->chain_count == 0 || capacity < item->chain_count)",
+"439:(item->chain_count == 0 || capacity < item->chain_count)",
 "(!(item->chain_count == 0 || capacity < item->chain_count))",
 [
 "testDump_sink",
@@ -19533,7 +19533,7 @@
 "rp-388-ret",
 "srcl",
 "src/sink/report.c",
-"438:GSHSCENE_ERR_INVALID",
+"440:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -19555,7 +19555,7 @@
 "rp-395-ne",
 "srcl",
 "src/sink/report.c",
-"445:!=",
+"447:!=",
 "==",
 [
 "testDump_sink",
@@ -19577,7 +19577,7 @@
 "rp-395-neg",
 "srcl",
 "src/sink/report.c",
-"445:(result != GSHSCENE_OK)",
+"447:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testDump_sink",
@@ -19599,7 +19599,7 @@
 "rp-398-lt",
 "srcl",
 "src/sink/report.c",
-"448:<",
+"450:<",
 "<=",
 [
 "testDump_sink",
@@ -19621,7 +19621,7 @@
 "rp-398-neg",
 "srcl",
 "src/sink/report.c",
-"448:(i + 1 < item->chain_count)",
+"450:(i + 1 < item->chain_count)",
 "(!(i + 1 < item->chain_count))",
 [
 "testDump_sink",
@@ -19643,7 +19643,7 @@
 "rp-400-ne",
 "srcl",
 "src/sink/report.c",
-"450:o) != GS",
+"452:o) != GS",
 "o) == GS",
 [
 "testDump_sink",
@@ -19665,7 +19665,7 @@
 "rp-400-or",
 "srcl",
 "src/sink/report.c",
-"450:||",
+"452:||",
 "&&",
 [
 "testDump_sink",
@@ -19687,7 +19687,7 @@
 "rp-400-ne2",
 "srcl",
 "src/sink/report.c",
-"450:nd != GS",
+"452:nd != GS",
 "nd == GS",
 [
 "testDump_sink",
@@ -19709,7 +19709,7 @@
 "rp-400-neg",
 "srcl",
 "src/sink/report.c",
-"450:(gshscene_version_node(version, node, &info) != GSHSCENE_OK || info.node.kind != GSHSCENE_NODE_INSTANCE)",
+"452:(gshscene_version_node(version, node, &info) != GSHSCENE_OK || info.node.kind != GSHSCENE_NODE_INSTANCE)",
 "(!(gshscene_version_node(version, node, &info) != GSHSCENE_OK || info.node.kind != GSHSCENE_NODE_INSTANCE))",
 [
 "testDump_sink",
@@ -19731,7 +19731,7 @@
 "rp-403-del",
 "srcl",
 "src/sink/report.c",
-"453:table = info.node.target;",
+"455:table = info.node.target;",
 ";",
 [
 "testDump_sink",
@@ -19753,7 +19753,7 @@
 "rp-405-del",
 "srcl",
 "src/sink/report.c",
-"455:out_path[i] = node;",
+"457:out_path[i] = node;",
 ";",
 [
 "testDump_sink",
@@ -19775,7 +19775,7 @@
 "rp-415-neg",
 "srcl",
 "src/sink/report.c",
-"465:(!report)",
+"467:(!report)",
 "(!(!report))",
 [
 "testDump_sink",
@@ -19797,7 +19797,7 @@
 "rp-419-del",
 "srcl",
 "src/sink/report.c",
-"469:gshgeom_hash_u32(&h, REPORT_FORMAT);",
+"471:gshgeom_hash_u32(&h, REPORT_FORMAT);",
 ";",
 [
 "testDump_sink",
@@ -19819,7 +19819,7 @@
 "rp-419-hwu32",
 "srcl",
 "src/sink/report.c",
-"469:gshgeom_hash_u32(",
+"471:gshgeom_hash_u32(",
 "gshgeom_hash_u64(",
 [
 "testDump_sink",
@@ -19841,7 +19841,7 @@
 "rp-420-del",
 "srcl",
 "src/sink/report.c",
-"470:gshgeom_hash_u32(&h, REPORT_TAG);",
+"472:gshgeom_hash_u32(&h, REPORT_TAG);",
 ";",
 [
 "testDump_sink",
@@ -19863,7 +19863,7 @@
 "rp-420-hwu32",
 "srcl",
 "src/sink/report.c",
-"470:gshgeom_hash_u32(",
+"472:gshgeom_hash_u32(",
 "gshgeom_hash_u64(",
 [
 "testDump_sink",
@@ -19885,7 +19885,7 @@
 "rp-421-del",
 "srcl",
 "src/sink/report.c",
-"471:gshgeom_hash_u32(&h, (uint32_t)s->result);",
+"473:gshgeom_hash_u32(&h, (uint32_t)s->result);",
 ";",
 [
 "testDump_sink",
@@ -19907,7 +19907,7 @@
 "rp-421-hwu32",
 "srcl",
 "src/sink/report.c",
-"471:gshgeom_hash_u32(",
+"473:gshgeom_hash_u32(",
 "gshgeom_hash_u64(",
 [
 "testDump_sink",
@@ -19929,7 +19929,7 @@
 "rp-422-del",
 "srcl",
 "src/sink/report.c",
-"472:gshgeom_hash_u64(&h, (uint64_t)s->units_total);",
+"474:gshgeom_hash_u64(&h, (uint64_t)s->units_total);",
 ";",
 [
 "testDump_sink",
@@ -19951,7 +19951,7 @@
 "rp-422-hwu64",
 "srcl",
 "src/sink/report.c",
-"472:gshgeom_hash_u64(",
+"474:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testDump_sink",
@@ -19973,7 +19973,7 @@
 "rp-423-del",
 "srcl",
 "src/sink/report.c",
-"473:gshgeom_hash_u64(&h, (uint64_t)s->units_processed);",
+"475:gshgeom_hash_u64(&h, (uint64_t)s->units_processed);",
 ";",
 [
 "testDump_sink",
@@ -19995,7 +19995,7 @@
 "rp-424-del",
 "srcl",
 "src/sink/report.c",
-"474:gshgeom_hash_u64(&h, (uint64_t)s->units_done);",
+"476:gshgeom_hash_u64(&h, (uint64_t)s->units_done);",
 ";",
 [
 "testDump_sink",
@@ -20017,7 +20017,7 @@
 "rp-424-hwu64",
 "srcl",
 "src/sink/report.c",
-"474:gshgeom_hash_u64(",
+"476:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testDump_sink",
@@ -20039,7 +20039,7 @@
 "rp-425-del",
 "srcl",
 "src/sink/report.c",
-"475:gshgeom_hash_u64(&h, (uint64_t)s->counted);",
+"477:gshgeom_hash_u64(&h, (uint64_t)s->counted);",
 ";",
 [
 "testDump_sink",
@@ -20061,7 +20061,7 @@
 "rp-425-hwu64",
 "srcl",
 "src/sink/report.c",
-"475:gshgeom_hash_u64(",
+"477:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testDump_sink",
@@ -20083,7 +20083,7 @@
 "rp-426-ne",
 "srcl",
 "src/sink/report.c",
-"476:!=",
+"478:!=",
 "==",
 [
 "testDump_sink",
@@ -20105,7 +20105,7 @@
 "rp-426-del",
 "srcl",
 "src/sink/report.c",
-"476:gshgeom_hash_u8(&h, (uint8_t)(s->overflowed != 0));",
+"478:gshgeom_hash_u8(&h, (uint8_t)(s->overflowed != 0));",
 ";",
 [
 "testDump_sink",
@@ -20127,7 +20127,7 @@
 "rp-428-del",
 "srcl",
 "src/sink/report.c",
-"478:gshgeom_hash_u64(&h, (uint64_t)s->by_class[c]);",
+"480:gshgeom_hash_u64(&h, (uint64_t)s->by_class[c]);",
 ";",
 [
 "testDump_sink",
@@ -20149,7 +20149,7 @@
 "rp-430-del",
 "srcl",
 "src/sink/report.c",
-"480:gshgeom_hash_u64(&h, s->static_bytes);",
+"482:gshgeom_hash_u64(&h, s->static_bytes);",
 ";",
 [
 "testDump_sink",
@@ -20171,7 +20171,7 @@
 "rp-431-del",
 "srcl",
 "src/sink/report.c",
-"481:gshgeom_hash_u64(&h, s->work_max);",
+"483:gshgeom_hash_u64(&h, s->work_max);",
 ";",
 [
 "testDump_sink",
@@ -20193,7 +20193,7 @@
 "rp-431-hwu64",
 "srcl",
 "src/sink/report.c",
-"481:gshgeom_hash_u64(",
+"483:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testDump_sink",
@@ -20215,7 +20215,7 @@
 "rp-432-del",
 "srcl",
 "src/sink/report.c",
-"482:gshgeom_hash_u32(&h, (uint32_t)s->failure.result);",
+"484:gshgeom_hash_u32(&h, (uint32_t)s->failure.result);",
 ";",
 [
 "testDump_sink",
@@ -20237,7 +20237,7 @@
 "rp-432-hwu32",
 "srcl",
 "src/sink/report.c",
-"482:gshgeom_hash_u32(",
+"484:gshgeom_hash_u32(",
 "gshgeom_hash_u64(",
 [
 "testDump_sink",
@@ -20259,7 +20259,7 @@
 "rp-433-del",
 "srcl",
 "src/sink/report.c",
-"483:gshgeom_hash_u64(&h, (uint64_t)s->failure.chain_count);",
+"485:gshgeom_hash_u64(&h, (uint64_t)s->failure.chain_count);",
 ";",
 [
 "testDump_sink",
@@ -20281,7 +20281,7 @@
 "rp-433-hwu64",
 "srcl",
 "src/sink/report.c",
-"483:gshgeom_hash_u64(",
+"485:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testDump_sink",
@@ -20303,7 +20303,7 @@
 "rp-434-lt",
 "srcl",
 "src/sink/report.c",
-"484:<",
+"486:<",
 "<=",
 [
 "testDump_sink",
@@ -20325,7 +20325,7 @@
 "rp-435-del",
 "srcl",
 "src/sink/report.c",
-"485:gshgeom_hash_u64(&h, (uint64_t)report->pool[report->failure_chain + i]);",
+"487:gshgeom_hash_u64(&h, (uint64_t)report->pool[report->failure_chain + i]);",
 ";",
 [
 "testDump_sink",
@@ -20347,7 +20347,7 @@
 "rp-435-hwu64",
 "srcl",
 "src/sink/report.c",
-"485:gshgeom_hash_u64(",
+"487:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testDump_sink",
@@ -20369,7 +20369,7 @@
 "rp-437-del",
 "srcl",
 "src/sink/report.c",
-"487:gshgeom_hash_u64(&h, (uint64_t)report->count);",
+"489:gshgeom_hash_u64(&h, (uint64_t)report->count);",
 ";",
 [
 "testDump_sink",
@@ -20391,7 +20391,7 @@
 "rp-437-hwu64",
 "srcl",
 "src/sink/report.c",
-"487:gshgeom_hash_u64(",
+"489:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testDump_sink",
@@ -20413,7 +20413,7 @@
 "rp-438-lt",
 "srcl",
 "src/sink/report.c",
-"488:<",
+"490:<",
 "<=",
 [
 "testDump_sink",
@@ -20435,7 +20435,7 @@
 "rp-442-del",
 "srcl",
 "src/sink/report.c",
-"494:gshgeom_hash_u64(&h, (uint64_t)item->chain_count);",
+"496:gshgeom_hash_u64(&h, (uint64_t)item->chain_count);",
 ";",
 [
 "testDump_sink",
@@ -20457,7 +20457,7 @@
 "rp-442-hwu64",
 "srcl",
 "src/sink/report.c",
-"494:gshgeom_hash_u64(",
+"496:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testDump_sink",
@@ -20479,7 +20479,7 @@
 "rp-443-lt",
 "srcl",
 "src/sink/report.c",
-"495:<",
+"497:<",
 "<=",
 [
 "testDump_sink",
@@ -20501,7 +20501,7 @@
 "rp-444-del",
 "srcl",
 "src/sink/report.c",
-"496:gshgeom_hash_u64(&h, (uint64_t)report->pool[item->chain + k]);",
+"498:gshgeom_hash_u64(&h, (uint64_t)report->pool[item->chain + k]);",
 ";",
 [
 "testDump_sink",
@@ -20523,7 +20523,7 @@
 "rp-444-hwu64",
 "srcl",
 "src/sink/report.c",
-"496:gshgeom_hash_u64(",
+"498:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testDump_sink",
@@ -20545,7 +20545,7 @@
 "rp-446-del",
 "srcl",
 "src/sink/report.c",
-"498:gshgeom_hash_u64(&h, (uint64_t)item->second);",
+"500:gshgeom_hash_u64(&h, (uint64_t)item->second);",
 ";",
 [
 "testDump_sink",
@@ -20567,7 +20567,7 @@
 "rp-446-hwu64",
 "srcl",
 "src/sink/report.c",
-"472:gshgeom_hash_u64(",
+"474:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testDump_sink",
@@ -20589,7 +20589,7 @@
 "rp-454-eq",
 "srcl",
 "src/sink/report.c",
-"509:==",
+"511:==",
 "!=",
 [
 "testDump_sink",
@@ -20611,7 +20611,7 @@
 "rp-454-neg",
 "srcl",
 "src/sink/report.c",
-"509:(count == 0)",
+"511:(count == 0)",
 "(!(count == 0))",
 [
 "testDump_sink",
@@ -20633,7 +20633,7 @@
 "rp-455-del",
 "srcl",
 "src/sink/report.c",
-"510:fputc('-', out);",
+"512:fputc('-', out);",
 ";",
 [
 "testDump_sink",
@@ -20655,7 +20655,7 @@
 "rp-458-lt",
 "srcl",
 "src/sink/report.c",
-"484:<",
+"486:<",
 "<=",
 [
 "testDump_sink",
@@ -20677,7 +20677,7 @@
 "rp-464-or",
 "srcl",
 "src/sink/report.c",
-"519:||",
+"521:||",
 "&&",
 [
 "testDump_sink",
@@ -20699,7 +20699,7 @@
 "rp-464-neg",
 "srcl",
 "src/sink/report.c",
-"519:(!report || !out)",
+"521:(!report || !out)",
 "(!(!report || !out))",
 [
 "testDump_sink",
@@ -20721,7 +20721,7 @@
 "rp-465-ret",
 "srcl",
 "src/sink/report.c",
-"520:GSHSCENE_ERR_INVALID",
+"522:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testDump_sink",
@@ -20743,7 +20743,7 @@
 "rp-469-str",
 "srcl",
 "src/sink/report.c",
-"524:g",
+"526:g",
 "Z",
 [
 "testDump_sink",
@@ -20765,7 +20765,7 @@
 "rp-475-ne",
 "srcl",
 "src/sink/report.c",
-"530:!=",
+"532:!=",
 "==",
 [
 "testDump_sink",
@@ -20787,7 +20787,7 @@
 "rp-475-neg",
 "srcl",
 "src/sink/report.c",
-"530:(s->result != GSHSCENE_OK)",
+"532:(s->result != GSHSCENE_OK)",
 "(!(s->result != GSHSCENE_OK))",
 [
 "testDump_sink",
@@ -20809,7 +20809,7 @@
 "rp-476-del",
 "srcl",
 "src/sink/report.c",
-"531:fprintf(out, \"failure result=%d chain=\", (int)s->failure.result);",
+"533:fprintf(out, \"failure result=%d chain=\", (int)s->failure.result);",
 ";",
 [
 "testDump_sink",
@@ -20831,7 +20831,7 @@
 "rp-476-str",
 "srcl",
 "src/sink/report.c",
-"531:, \"fail",
+"533:, \"fail",
 ", \"Zail",
 [
 "testDump_sink",
@@ -20853,7 +20853,7 @@
 "rp-477-del",
 "srcl",
 "src/sink/report.c",
-"532:chain_dump(out, report->pool + report->failure_chain, s->failure.chain_count);",
+"534:chain_dump(out, report->pool + report->failure_chain, s->failure.chain_count);",
 ";",
 [
 "testDump_sink",
@@ -20875,7 +20875,7 @@
 "rp-478-del",
 "srcl",
 "src/sink/report.c",
-"533:fprintf(out, \" reason=%s\\n\", s->failure.reason);",
+"535:fprintf(out, \" reason=%s\\n\", s->failure.reason);",
 ";",
 [
 "testDump_sink",
@@ -20897,7 +20897,7 @@
 "rp-480-lt",
 "srcl",
 "src/sink/report.c",
-"535:<",
+"537:<",
 "<=",
 [
 "testDump_sink",
@@ -20919,7 +20919,7 @@
 "rp-482-del",
 "srcl",
 "src/sink/report.c",
-"537:fprintf(out, \"E class=%u reason=%u chain=\", (unsigned)item->entry_class, (unsigned)item->reason);",
+"539:fprintf(out, \"E class=%u reason=%u chain=\", (unsigned)item->entry_class, (unsigned)item->reason);",
 ";",
 [
 "testDump_sink",
@@ -20941,7 +20941,7 @@
 "rp-486-eq",
 "srcl",
 "src/sink/report.c",
-"545:==",
+"547:==",
 "!=",
 [
 "testDump_sink",
@@ -20963,7 +20963,7 @@
 "rp-486-and",
 "srcl",
 "src/sink/report.c",
-"545:&&",
+"547:&&",
 "||",
 [
 "testDump_sink",
@@ -45405,7 +45405,7 @@
 "rp-129-str.2",
 "srcl",
 "src/sink/report.c",
-"133:p",
+"135:p",
 "Z",
 [
 "testDump_sink",
@@ -45427,7 +45427,7 @@
 "rp-153-str.2",
 "srcl",
 "src/sink/report.c",
-"157:n \"unio",
+"159:n \"unio",
 "n \"Znio",
 [
 "testDump_sink",
@@ -45449,7 +45449,7 @@
 "rp-155-str",
 "srcl",
 "src/sink/report.c",
-"159:f",
+"161:f",
 "Z",
 [
 "testDump_sink",
@@ -45471,7 +45471,7 @@
 "rp-157-str",
 "srcl",
 "src/sink/report.c",
-"161:f",
+"163:f",
 "Z",
 [
 "testDump_sink",
@@ -45493,7 +45493,7 @@
 "rp-159-str",
 "srcl",
 "src/sink/report.c",
-"163:f",
+"165:f",
 "Z",
 [
 "testDump_sink",
@@ -45515,7 +45515,7 @@
 "rp-161-str",
 "srcl",
 "src/sink/report.c",
-"165:f",
+"167:f",
 "Z",
 [
 "testDump_sink",
@@ -45537,7 +45537,7 @@
 "rp-163-str",
 "srcl",
 "src/sink/report.c",
-"167:n \"anti",
+"169:n \"anti",
 "n \"Znti",
 [
 "testDump_sink",
@@ -45559,7 +45559,7 @@
 "rp-165-str",
 "srcl",
 "src/sink/report.c",
-"169:p",
+"171:p",
 "Z",
 [
 "testDump_sink",
@@ -45581,7 +45581,7 @@
 "rp-167-str",
 "srcl",
 "src/sink/report.c",
-"171:n \"regi",
+"173:n \"regi",
 "n \"Zegi",
 [
 "testDump_sink",
@@ -45603,7 +45603,7 @@
 "rp-394-del",
 "srcl",
 "src/sink/report.c",
-"416:out->second = item->second;",
+"418:out->second = item->second;",
 ";",
 [
 "testDump_sink",
@@ -45625,7 +45625,7 @@
 "rp-395-del",
 "srcl",
 "src/sink/report.c",
-"417:out->member = item->member;",
+"419:out->member = item->member;",
 ";",
 [
 "testDump_sink",
@@ -45647,7 +45647,7 @@
 "rp-396-del",
 "srcl",
 "src/sink/report.c",
-"418:out->depth = item->depth;",
+"420:out->depth = item->depth;",
 ";",
 [
 "testDump_sink",
@@ -45669,7 +45669,7 @@
 "rp-470-del",
 "srcl",
 "src/sink/report.c",
-"492:gshgeom_hash_u8(&h, (uint8_t)(item->entry_class | (item->member ? 0x80u : 0u)));",
+"494:gshgeom_hash_u8(&h, (uint8_t)(item->entry_class | (item->member ? 0x80u : 0u)));",
 ";",
 [
 "testDump_sink",
@@ -45691,7 +45691,7 @@
 "rp-470-hwu8",
 "srcl",
 "src/sink/report.c",
-"492:gshgeom_hash_u8(",
+"494:gshgeom_hash_u8(",
 "gshgeom_hash_u32(",
 [
 "testDump_sink",
@@ -45713,7 +45713,7 @@
 "rp-471-del",
 "srcl",
 "src/sink/report.c",
-"493:gshgeom_hash_u32(&h, item->reason);",
+"495:gshgeom_hash_u32(&h, item->reason);",
 ";",
 [
 "testDump_sink",
@@ -45735,7 +45735,7 @@
 "rp-471-hwu32",
 "srcl",
 "src/sink/report.c",
-"493:gshgeom_hash_u32(",
+"495:gshgeom_hash_u32(",
 "gshgeom_hash_u64(",
 [
 "testDump_sink",
@@ -45757,7 +45757,7 @@
 "rp-477-del.2",
 "srcl",
 "src/sink/report.c",
-"499:gshgeom_hash_f64(&h, item->depth);",
+"501:gshgeom_hash_f64(&h, item->depth);",
 ";",
 [
 "testDump_sink",
@@ -45779,7 +45779,7 @@
 "rp-478-neg",
 "srcl",
 "src/sink/report.c",
-"500:(item->member)",
+"502:(item->member)",
 "(!(item->member))",
 [
 "testDump_sink",
@@ -45801,7 +45801,7 @@
 "rp-479-del",
 "srcl",
 "src/sink/report.c",
-"501:gshgeom_hash_u64(&h, (uint64_t)item->member);",
+"503:gshgeom_hash_u64(&h, (uint64_t)item->member);",
 ";",
 [
 "testDump_sink",
@@ -45823,7 +45823,7 @@
 "rp-479-hwu64",
 "srcl",
 "src/sink/report.c",
-"501:gshgeom_hash_u64(",
+"503:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testDump_sink",
@@ -45845,7 +45845,7 @@
 "rp-516-del",
 "srcl",
 "src/sink/report.c",
-"538:chain_dump(out, report->pool + item->chain, item->chain_count);",
+"540:chain_dump(out, report->pool + item->chain, item->chain_count);",
 ";",
 [
 "testDump_sink",
@@ -45867,7 +45867,7 @@
 "rp-517-del",
 "srcl",
 "src/sink/report.c",
-"539:fprintf(out, \" second=%\" PRIu64 \" depth=%016\" PRIx64, (uint64_t)item->second, gshgeom_f64_bits(item->depth));",
+"541:fprintf(out, \" second=%\" PRIu64 \" depth=%016\" PRIx64, (uint64_t)item->second, gshgeom_f64_bits(item->depth));",
 ";",
 [
 "testDump_sink",
@@ -45889,7 +45889,7 @@
 "rp-517-wd",
 "srcl",
 "src/sink/report.c",
-"539:%016",
+"541:%016",
 "%",
 [
 "testDump_sink",
@@ -45911,7 +45911,7 @@
 "rp-518-neg",
 "srcl",
 "src/sink/report.c",
-"540:(item->member)",
+"542:(item->member)",
 "(!(item->member))",
 [
 "testDump_sink",
@@ -45933,7 +45933,7 @@
 "rp-519-del",
 "srcl",
 "src/sink/report.c",
-"541:fprintf(out, \" member=%\" PRIu64, (uint64_t)item->member);",
+"543:fprintf(out, \" member=%\" PRIu64, (uint64_t)item->member);",
 ";",
 [
 "testDump_sink",
@@ -45955,7 +45955,7 @@
 "rp-521-del",
 "srcl",
 "src/sink/report.c",
-"543:fputc('\\n', out);",
+"545:fputc('\\n', out);",
 ";",
 [
 "testDump_sink",
@@ -48177,7 +48177,7 @@
 "rp-178-str",
 "srcl",
 "src/sink/report.c",
-"182:c",
+"184:c",
 "Z",
 [
 "testDump_sink",
@@ -48199,7 +48199,7 @@
 "rp-182-str",
 "srcl",
 "src/sink/report.c",
-"186:c",
+"188:c",
 "Z",
 [
 "testDump_sink",

@@ -113,6 +113,11 @@ static GSHSCENE_Result sink_origin(Sink * s, uint64_t node) {
   return GSHSCENE_OK;
 }
 
+/* TG1: the item just recorded takes its node's tag. */
+static GSHSCENE_Result tag_last(Sink * s, uint32_t tag) {
+  return tag ? gshscene_list_set_tag(s->list, gshscene_list_count(s->list) - 1, tag) : GSHSCENE_OK;
+}
+
 static GSHSCENE_Result ensure_picture(Sink * parent, const GSHSCENE_Walk * walk, uint64_t target, size_t * table);
 
 static GSHSCENE_Result emit_group_enter(
@@ -128,6 +133,9 @@ static GSHSCENE_Result emit_group_enter(
     result = gshscene_list_clip_push(s->list, p->clip, &clip_map, p->clip_rule, p->layer, p->depth);
     if (result == GSHSCENE_OK && p->text) {
       result = gshscene_list_set_text(s->list, gshscene_list_count(s->list) - 1, p->text);
+    }
+    if (result == GSHSCENE_OK) {
+      result = tag_last(s, p->tag);
     }
     if (result == GSHSCENE_OK) {
       result = sink_origin(s, group->id);
@@ -146,6 +154,9 @@ static GSHSCENE_Result emit_group_enter(
       }
     }
     result = gshscene_list_group_push(s->list, &g, p->layer, p->depth);
+    if (result == GSHSCENE_OK) {
+      result = tag_last(s, p->tag);
+    }
     if (result == GSHSCENE_OK) {
       result = sink_origin(s, group->id);
     }
@@ -185,6 +196,9 @@ static GSHSCENE_Result emit_shape(
     const GSHSCENE_Placeholder * ph = &shape->p.placeholder;
     GSHSCENE_Result placed = gshscene_list_placeholder(s->list, ph->source, ph->code, ph->approximated,
         ph->has_box ? ph->box : NULL, map, shape->p.layer, shape->p.depth);
+    if (placed == GSHSCENE_OK) {
+      placed = tag_last(s, shape->p.tag);
+    }
     return placed == GSHSCENE_OK ? sink_origin(s, shape->id) : placed;
   }
   GSHSCENE_Result result = shape->p.kind == GSHSCENE_NODE_STROKE
@@ -194,6 +208,9 @@ static GSHSCENE_Result emit_shape(
             (GSHSCENE_Antialias)shape->p.antialias, shape->p.layer, shape->p.depth);
   if (result == GSHSCENE_OK && shape->p.text) {
     result = gshscene_list_set_text(s->list, gshscene_list_count(s->list) - 1, shape->p.text);
+  }
+  if (result == GSHSCENE_OK) {
+    result = tag_last(s, shape->p.tag);
   }
   if (result == GSHSCENE_OK) {
     result = sink_origin(s, shape->id);
@@ -212,6 +229,9 @@ static GSHSCENE_Result emit_instance(void * ctx, const GSHSCENE_Walk * walk, con
   }
   result = gshscene_list_instance(
       s->list, s->em->tables[table].picture, map, instance->p.layer, instance->p.depth);
+  if (result == GSHSCENE_OK) {
+    result = tag_last(s, instance->p.tag);
+  }
   if (result == GSHSCENE_OK) {
     result = sink_origin(s, instance->id);
   }

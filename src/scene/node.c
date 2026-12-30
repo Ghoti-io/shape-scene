@@ -213,6 +213,7 @@ GSHSCENE_Result gshscene_node_canonical(const GSHSCENE_Store * store, const GSHS
   GSHSCENE_Node node;
   gshscene_node_init(in->kind, &node);
   node.flags = in->flags;
+  node.tag = in->tag;
   GSHSCENE_Result result = node_map(&in->map, &node.map);
   if (result != GSHSCENE_OK) {
     return result;
@@ -363,7 +364,8 @@ static int map_equal(const GSHGEOM_Map * a, const GSHGEOM_Map * b) {
 }
 
 int gshscene_props_equal(const GSHSCENE_Node * a, const GSHSCENE_Node * b) {
-  if (a->kind != b->kind || a->flags != b->flags || a->layer != b->layer || a->text != b->text || !map_equal(&a->map, &b->map) ||
+  if (a->kind != b->kind || a->flags != b->flags || a->layer != b->layer || a->text != b->text || a->tag != b->tag ||
+      !map_equal(&a->map, &b->map) ||
       gshgeom_f64_bits(a->depth) != gshgeom_f64_bits(b->depth)) {
     return 0;
   }

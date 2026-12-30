@@ -186,6 +186,9 @@ static GSHSCENE_Result copy_picture(GSHSCENE_Store * dst, const GSHSCENE_Resourc
       r = GSHSCENE_ERR_INTERNAL;
       break;
     }
+    if (r == GSHSCENE_OK && it->tag) {
+      r = gshscene_list_set_tag(copy, gshscene_list_count(copy) - 1, it->tag);
+    }
     if (r == GSHSCENE_OK && it->text) {
       const GSHSCENE_Resource * text = copy_held(dst, it->text, &held, &r);
       if (r == GSHSCENE_OK) {

@@ -12238,7 +12238,7 @@
 "em-123-neg",
 "srcl",
 "src/scene/emit.c",
-"123:(p->clip)",
+"128:(p->clip)",
 "(!(p->clip))",
 [
 "testEmit",
@@ -12254,7 +12254,7 @@
 "em-125-ne",
 "srcl",
 "src/scene/emit.c",
-"125:!=",
+"130:!=",
 "==",
 [
 "testEmit",
@@ -12270,7 +12270,7 @@
 "em-125-neg",
 "srcl",
 "src/scene/emit.c",
-"125:(gshgeom_map_compose(base, &p->clip_map, &clip_map) != GSHGEOM_OK)",
+"130:(gshgeom_map_compose(base, &p->clip_map, &clip_map) != GSHGEOM_OK)",
 "(!(gshgeom_map_compose(base, &p->clip_map, &clip_map) != GSHGEOM_OK))",
 [
 "testEmit",
@@ -12286,7 +12286,7 @@
 "em-126-ret",
 "srcl",
 "src/scene/emit.c",
-"126:GSHSCENE_ERR_LIMIT",
+"131:GSHSCENE_ERR_LIMIT",
 "GSHSCENE_ERR_INVALID",
 [
 "testEmit",
@@ -12302,7 +12302,7 @@
 "em-129-eq",
 "srcl",
 "src/scene/emit.c",
-"129:==",
+"134:==",
 "!=",
 [
 "testEmit",
@@ -12318,7 +12318,7 @@
 "em-129-neg",
 "srcl",
 "src/scene/emit.c",
-"132:(result == GSHSCENE_OK)",
+"140:(result == GSHSCENE_OK)",
 "(!(result == GSHSCENE_OK))",
 [
 "testEmit",
@@ -12334,7 +12334,7 @@
 "em-130-del",
 "srcl",
 "src/scene/emit.c",
-"133:result = sink_origin(s, group->id);",
+"141:result = sink_origin(s, group->id);",
 ";",
 [
 "testEmit",
@@ -12350,7 +12350,7 @@
 "em-132-ne",
 "srcl",
 "src/scene/emit.c",
-"135:!=",
+"143:!=",
 "==",
 [
 "testEmit",
@@ -12366,7 +12366,7 @@
 "em-132-neg",
 "srcl",
 "src/scene/emit.c",
-"135:(result != GSHSCENE_OK)",
+"143:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testEmit",
@@ -12382,7 +12382,7 @@
 "em-146-eq",
 "srcl",
 "src/scene/emit.c",
-"149:==",
+"157:==",
 "!=",
 [
 "testEmit",
@@ -12398,7 +12398,7 @@
 "em-146-neg",
 "srcl",
 "src/scene/emit.c",
-"149:(result == GSHSCENE_OK)",
+"157:(result == GSHSCENE_OK)",
 "(!(result == GSHSCENE_OK))",
 [
 "testEmit",
@@ -12414,7 +12414,7 @@
 "em-147-del",
 "srcl",
 "src/scene/emit.c",
-"150:result = sink_origin(s, group->id);",
+"161:result = sink_origin(s, group->id);",
 ";",
 [
 "testEmit",
@@ -12430,7 +12430,7 @@
 "em-159-neg",
 "srcl",
 "src/scene/emit.c",
-"162:(gshscene_group_pushes(&group->p, walk->context))",
+"173:(gshscene_group_pushes(&group->p, walk->context))",
 "(!(gshscene_group_pushes(&group->p, walk->context)))",
 [
 "testEmit",
@@ -12446,7 +12446,7 @@
 "em-160-del",
 "srcl",
 "src/scene/emit.c",
-"163:result = gshscene_list_group_pop(s->list);",
+"174:result = gshscene_list_group_pop(s->list);",
 ";",
 [
 "testEmit",
@@ -12462,7 +12462,7 @@
 "em-161-eq",
 "srcl",
 "src/scene/emit.c",
-"164:==",
+"175:==",
 "!=",
 [
 "testEmit",
@@ -12478,7 +12478,7 @@
 "em-161-neg",
 "srcl",
 "src/scene/emit.c",
-"164:(result == GSHSCENE_OK)",
+"175:(result == GSHSCENE_OK)",
 "(!(result == GSHSCENE_OK))",
 [
 "testEmit",
@@ -12494,7 +12494,7 @@
 "em-162-del",
 "srcl",
 "src/scene/emit.c",
-"165:result = sink_origin(s, group->id);",
+"176:result = sink_origin(s, group->id);",
 ";",
 [
 "testEmit",
@@ -12510,7 +12510,7 @@
 "em-164-ne",
 "srcl",
 "src/scene/emit.c",
-"167:!=",
+"178:!=",
 "==",
 [
 "testEmit",
@@ -12526,7 +12526,7 @@
 "em-164-neg",
 "srcl",
 "src/scene/emit.c",
-"167:(result != GSHSCENE_OK)",
+"178:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testEmit",
@@ -12542,7 +12542,7 @@
 "em-168-neg",
 "srcl",
 "src/scene/emit.c",
-"171:(group->p.clip)",
+"182:(group->p.clip)",
 "(!(group->p.clip))",
 [
 "testEmit",
@@ -12558,7 +12558,7 @@
 "em-169-del",
 "srcl",
 "src/scene/emit.c",
-"172:result = gshscene_list_clip_pop(s->list);",
+"183:result = gshscene_list_clip_pop(s->list);",
 ";",
 [
 "testEmit",
@@ -12574,7 +12574,7 @@
 "em-170-eq",
 "srcl",
 "src/scene/emit.c",
-"173:==",
+"184:==",
 "!=",
 [
 "testEmit",
@@ -12590,7 +12590,7 @@
 "em-170-neg",
 "srcl",
 "src/scene/emit.c",
-"173:(result == GSHSCENE_OK)",
+"184:(result == GSHSCENE_OK)",
 "(!(result == GSHSCENE_OK))",
 [
 "testEmit",
@@ -12606,7 +12606,7 @@
 "em-171-del",
 "srcl",
 "src/scene/emit.c",
-"174:result = sink_origin(s, group->id);",
+"185:result = sink_origin(s, group->id);",
 ";",
 [
 "testEmit",
@@ -17601,7 +17601,7 @@
 "em-181-eq",
 "srcl",
 "src/scene/emit.c",
-"184:==",
+"195:==",
 "!=",
 [
 "testEmit",
@@ -17860,7 +17860,7 @@
 "nd-247-eq",
 "srcl",
 "src/scene/node.c",
-"252:==",
+"253:==",
 "!=",
 [
 "testNode",
@@ -17883,7 +17883,7 @@
 "nd-247-neg",
 "srcl",
 "src/scene/node.c",
-"252:(result == GSHSCENE_OK)",
+"253:(result == GSHSCENE_OK)",
 "(!(result == GSHSCENE_OK))",
 [
 "testNode",
@@ -17906,7 +17906,7 @@
 "nd-462-del",
 "srcl",
 "src/scene/node.c",
-"490:props_release(&node->p);",
+"492:props_release(&node->p);",
 ";",
 [
 "testNode",
@@ -17929,7 +17929,7 @@
 "nd-528-hwu64",
 "srcl",
 "src/scene/node.c",
-"562:gshgeom_hash_u64(",
+"564:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testNode",
@@ -17952,7 +17952,7 @@
 "nd-560-del",
 "srcl",
 "src/scene/node.c",
-"594:gshgeom_hash_u64(h, gshgeom_map_hash(&p->map));",
+"596:gshgeom_hash_u64(h, gshgeom_map_hash(&p->map));",
 ";",
 [
 "testNode",
@@ -17975,7 +17975,7 @@
 "nd-560-hwu64",
 "srcl",
 "src/scene/node.c",
-"594:gshgeom_hash_u64(",
+"596:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testNode",
@@ -19626,7 +19626,7 @@
 "em-181-neg",
 "srcl",
 "src/scene/emit.c",
-"184:(shape->p.kind == GSHSCENE_NODE_PLACEHOLDER)",
+"195:(shape->p.kind == GSHSCENE_NODE_PLACEHOLDER)",
 "(!(shape->p.kind == GSHSCENE_NODE_PLACEHOLDER))",
 [
 "testEmit",
@@ -19646,7 +19646,7 @@
 "em-193-del",
 "srcl",
 "src/scene/emit.c",
-"199:result = sink_origin(s, shape->id);",
+"216:result = sink_origin(s, shape->id);",
 ";",
 [
 "testEmit",
@@ -19666,7 +19666,7 @@
 "em-204-ne",
 "srcl",
 "src/scene/emit.c",
-"210:!=",
+"227:!=",
 "==",
 [
 "testEmit",
@@ -19686,7 +19686,7 @@
 "em-204-neg",
 "srcl",
 "src/scene/emit.c",
-"210:(result != GSHSCENE_OK)",
+"227:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testEmit",
@@ -19746,7 +19746,7 @@
 "em-210-del",
 "srcl",
 "src/scene/emit.c",
-"216:result = sink_origin(s, instance->id);",
+"236:result = sink_origin(s, instance->id);",
 ";",
 [
 "testEmit",
@@ -19766,7 +19766,7 @@
 "em-230-del",
 "srcl",
 "src/scene/emit.c",
-"236:memset(s, 0, sizeof *s);",
+"256:memset(s, 0, sizeof *s);",
 ";",
 [
 "testEmit",
@@ -19786,7 +19786,7 @@
 "em-232-del",
 "srcl",
 "src/scene/emit.c",
-"238:s->core = core;",
+"258:s->core = core;",
 ";",
 [
 "testEmit",
@@ -19806,7 +19806,7 @@
 "em-237-del",
 "srcl",
 "src/scene/emit.c",
-"243:gshscene_list_destroy(s->list);",
+"263:gshscene_list_destroy(s->list);",
 ";",
 [
 "testEmit",
@@ -19826,7 +19826,7 @@
 "em-238-del",
 "srcl",
 "src/scene/emit.c",
-"244:gshscene_free(&s->core->alloc, s->origin);",
+"264:gshscene_free(&s->core->alloc, s->origin);",
 ";",
 [
 "testEmit",
@@ -19846,7 +19846,7 @@
 "em-247-ne",
 "srcl",
 "src/scene/emit.c",
-"253:!=",
+"273:!=",
 "==",
 [
 "testEmit",
@@ -19866,7 +19866,7 @@
 "em-247-neg",
 "srcl",
 "src/scene/emit.c",
-"253:(found != GSHSCENE_NONE)",
+"273:(found != GSHSCENE_NONE)",
 "(!(found != GSHSCENE_NONE))",
 [
 "testEmit",
@@ -19886,7 +19886,7 @@
 "em-253-neg",
 "srcl",
 "src/scene/emit.c",
-"259:(!node)",
+"279:(!node)",
 "(!(!node))",
 [
 "testEmit",
@@ -19906,7 +19906,7 @@
 "em-258-ne",
 "srcl",
 "src/scene/emit.c",
-"264:!=",
+"284:!=",
 "==",
 [
 "testEmit",
@@ -19926,7 +19926,7 @@
 "em-258-neg",
 "srcl",
 "src/scene/emit.c",
-"264:(result != GSHSCENE_OK)",
+"284:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testEmit",
@@ -19946,7 +19946,7 @@
 "em-262-del",
 "srcl",
 "src/scene/emit.c",
-"268:gshgeom_map_identity(2, &identity);",
+"288:gshgeom_map_identity(2, &identity);",
 ";",
 [
 "testEmit",
@@ -19966,7 +19966,7 @@
 "em-263-del",
 "srcl",
 "src/scene/emit.c",
-"269:result = gshscene_walk(walk->version, node, 1, &identity, &emit_ops, &sink);",
+"289:result = gshscene_walk(walk->version, node, 1, &identity, &emit_ops, &sink);",
 ";",
 [
 "testEmit",
@@ -19986,7 +19986,7 @@
 "em-264-eq",
 "srcl",
 "src/scene/emit.c",
-"270:==",
+"290:==",
 "!=",
 [
 "testEmit",
@@ -20006,7 +20006,7 @@
 "em-264-neg",
 "srcl",
 "src/scene/emit.c",
-"270:(result == GSHSCENE_OK)",
+"290:(result == GSHSCENE_OK)",
 "(!(result == GSHSCENE_OK))",
 [
 "testEmit",
@@ -20026,7 +20026,7 @@
 "em-265-del",
 "srcl",
 "src/scene/emit.c",
-"271:result = gshscene_list_close_ordered(sink.list);",
+"291:result = gshscene_list_close_ordered(sink.list);",
 ";",
 [
 "testEmit",
@@ -20046,7 +20046,7 @@
 "em-268-eq",
 "srcl",
 "src/scene/emit.c",
-"274:==",
+"294:==",
 "!=",
 [
 "testEmit",
@@ -20066,7 +20066,7 @@
 "em-268-neg",
 "srcl",
 "src/scene/emit.c",
-"274:(result == GSHSCENE_OK)",
+"294:(result == GSHSCENE_OK)",
 "(!(result == GSHSCENE_OK))",
 [
 "testEmit",
@@ -20086,7 +20086,7 @@
 "em-269-del",
 "srcl",
 "src/scene/emit.c",
-"275:result = gshscene_store_intern_picture(core->store, sink.list, &picture);",
+"295:result = gshscene_store_intern_picture(core->store, sink.list, &picture);",
 ";",
 [
 "testEmit",
@@ -20106,7 +20106,7 @@
 "em-271-del",
 "srcl",
 "src/scene/emit.c",
-"277:gshscene_list_destroy(sink.list);",
+"297:gshscene_list_destroy(sink.list);",
 ";",
 [
 "testEmit",
@@ -20126,7 +20126,7 @@
 "em-274-eq",
 "srcl",
 "src/scene/emit.c",
-"280:lt == GS",
+"300:lt == GS",
 "lt != GS",
 [
 "testEmit",
@@ -20146,7 +20146,7 @@
 "em-274-eq2",
 "srcl",
 "src/scene/emit.c",
-"280:nt == em",
+"300:nt == em",
 "nt != em",
 [
 "testEmit",
@@ -20166,7 +20166,7 @@
 "em-274-neg",
 "srcl",
 "src/scene/emit.c",
-"280:(result == GSHSCENE_OK && em->table_count == em->table_cap)",
+"300:(result == GSHSCENE_OK && em->table_count == em->table_cap)",
 "(!(result == GSHSCENE_OK && em->table_count == em->table_cap))",
 [
 "testEmit",
@@ -20186,7 +20186,7 @@
 "em-278-del",
 "srcl",
 "src/scene/emit.c",
-"284:result = GSHSCENE_ERR_OOM;",
+"304:result = GSHSCENE_ERR_OOM;",
 ";",
 [
 "testEmit",
@@ -20206,7 +20206,7 @@
 "em-280-neg",
 "srcl",
 "src/scene/emit.c",
-"286:(em->table_count)",
+"306:(em->table_count)",
 "(!(em->table_count))",
 [
 "testEmit",
@@ -20226,7 +20226,7 @@
 "em-281-del",
 "srcl",
 "src/scene/emit.c",
-"287:memcpy(grown, em->tables, em->table_count * sizeof *grown);",
+"307:memcpy(grown, em->tables, em->table_count * sizeof *grown);",
 ";",
 [
 "testEmit",
@@ -20246,7 +20246,7 @@
 "em-284-del",
 "srcl",
 "src/scene/emit.c",
-"290:em->tables = grown;",
+"310:em->tables = grown;",
 ";",
 [
 "testEmit",
@@ -20266,7 +20266,7 @@
 "em-285-del",
 "srcl",
 "src/scene/emit.c",
-"291:em->table_cap = cap;",
+"311:em->table_cap = cap;",
 ";",
 [
 "testEmit",
@@ -20286,7 +20286,7 @@
 "em-288-eq",
 "srcl",
 "src/scene/emit.c",
-"294:==",
+"314:==",
 "!=",
 [
 "testEmit",
@@ -20306,7 +20306,7 @@
 "em-288-neg",
 "srcl",
 "src/scene/emit.c",
-"294:(result == GSHSCENE_OK)",
+"314:(result == GSHSCENE_OK)",
 "(!(result == GSHSCENE_OK))",
 [
 "testEmit",
@@ -20326,7 +20326,7 @@
 "em-289-del",
 "srcl",
 "src/scene/emit.c",
-"295:result = gshscene_index_reserve(&em->index, &core->alloc, em->table_count, em->table_count + 1, em, table_hash);",
+"315:result = gshscene_index_reserve(&em->index, &core->alloc, em->table_count, em->table_count + 1, em, table_hash);",
 ";",
 [
 "testEmit",
@@ -20346,7 +20346,7 @@
 "em-291-ne",
 "srcl",
 "src/scene/emit.c",
-"297:!=",
+"317:!=",
 "==",
 [
 "testEmit",
@@ -20366,7 +20366,7 @@
 "em-291-neg",
 "srcl",
 "src/scene/emit.c",
-"297:(result != GSHSCENE_OK)",
+"317:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testEmit",
@@ -20386,7 +20386,7 @@
 "em-292-del",
 "srcl",
 "src/scene/emit.c",
-"298:gshscene_resource_release(picture);",
+"318:gshscene_resource_release(picture);",
 ";",
 [
 "testEmit",
@@ -20406,7 +20406,7 @@
 "em-293-del",
 "srcl",
 "src/scene/emit.c",
-"299:gshscene_free(&core->alloc, sink.origin);",
+"319:gshscene_free(&core->alloc, sink.origin);",
 ";",
 [
 "testEmit",
@@ -20426,7 +20426,7 @@
 "em-297-del",
 "srcl",
 "src/scene/emit.c",
-"303:t->target = target;",
+"323:t->target = target;",
 ";",
 [
 "testEmit",
@@ -20446,7 +20446,7 @@
 "em-298-del",
 "srcl",
 "src/scene/emit.c",
-"304:t->picture = picture;",
+"324:t->picture = picture;",
 ";",
 [
 "testEmit",
@@ -20466,7 +20466,7 @@
 "em-299-del",
 "srcl",
 "src/scene/emit.c",
-"305:t->origin = sink.origin;",
+"325:t->origin = sink.origin;",
 ";",
 [
 "testEmit",
@@ -20486,7 +20486,7 @@
 "em-300-del",
 "srcl",
 "src/scene/emit.c",
-"306:t->count = sink.count;",
+"326:t->count = sink.count;",
 ";",
 [
 "testEmit",
@@ -20506,7 +20506,7 @@
 "em-301-del",
 "srcl",
 "src/scene/emit.c",
-"307:gshscene_index_insert(&em->index, gshscene_mix64(target), em->table_count);",
+"327:gshscene_index_insert(&em->index, gshscene_mix64(target), em->table_count);",
 ";",
 [
 "testEmit",
@@ -20526,7 +20526,7 @@
 "em-312-neg",
 "srcl",
 "src/scene/emit.c",
-"318:(!em)",
+"338:(!em)",
 "(!(!em))",
 [
 "testEmit",
@@ -20546,7 +20546,7 @@
 "em-317-ne",
 "srcl",
 "src/scene/emit.c",
-"323:!=",
+"343:!=",
 "==",
 [
 "testEmit",
@@ -20566,7 +20566,7 @@
 "em-317-neg",
 "srcl",
 "src/scene/emit.c",
-"323:(result != GSHSCENE_OK)",
+"343:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testEmit",
@@ -20586,7 +20586,7 @@
 "em-318-del",
 "srcl",
 "src/scene/emit.c",
-"324:gshscene_emission_free(em, &core->alloc);",
+"344:gshscene_emission_free(em, &core->alloc);",
 ";",
 [
 "testEmit",
@@ -20606,7 +20606,7 @@
 "em-322-del",
 "srcl",
 "src/scene/emit.c",
-"328:result = gshscene_list_set_foreground(sink.list, &version->foreground);",
+"348:result = gshscene_list_set_foreground(sink.list, &version->foreground);",
 ";",
 [
 "testEmit",
@@ -20626,7 +20626,7 @@
 "em-323-eq",
 "srcl",
 "src/scene/emit.c",
-"329:==",
+"349:==",
 "!=",
 [
 "testEmit",
@@ -20646,7 +20646,7 @@
 "em-323-neg",
 "srcl",
 "src/scene/emit.c",
-"329:(result == GSHSCENE_OK)",
+"349:(result == GSHSCENE_OK)",
 "(!(result == GSHSCENE_OK))",
 [
 "testEmit",
@@ -20666,7 +20666,7 @@
 "em-324-del",
 "srcl",
 "src/scene/emit.c",
-"330:result = gshscene_list_set_palette(sink.list, version->palette);",
+"350:result = gshscene_list_set_palette(sink.list, version->palette);",
 ";",
 [
 "testEmit",
@@ -20686,7 +20686,7 @@
 "em-326-ne",
 "srcl",
 "src/scene/emit.c",
-"332:!=",
+"352:!=",
 "==",
 [
 "testEmit",
@@ -20706,7 +20706,7 @@
 "em-326-neg",
 "srcl",
 "src/scene/emit.c",
-"332:(result != GSHSCENE_OK)",
+"352:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testEmit",
@@ -20726,7 +20726,7 @@
 "em-332-del",
 "srcl",
 "src/scene/emit.c",
-"338:gshgeom_map_identity(2, &identity);",
+"358:gshgeom_map_identity(2, &identity);",
 ";",
 [
 "testEmit",
@@ -20746,7 +20746,7 @@
 "em-335-eq",
 "srcl",
 "src/scene/emit.c",
-"341:==",
+"361:==",
 "!=",
 [
 "testEmit",
@@ -20766,7 +20766,7 @@
 "em-335-neg",
 "srcl",
 "src/scene/emit.c",
-"341:(result == GSHSCENE_OK)",
+"361:(result == GSHSCENE_OK)",
 "(!(result == GSHSCENE_OK))",
 [
 "testEmit",
@@ -20786,7 +20786,7 @@
 "em-336-del",
 "srcl",
 "src/scene/emit.c",
-"342:result = gshscene_list_close_ordered(sink.list);",
+"362:result = gshscene_list_close_ordered(sink.list);",
 ";",
 [
 "testEmit",
@@ -20806,7 +20806,7 @@
 "em-338-ne",
 "srcl",
 "src/scene/emit.c",
-"344:!=",
+"364:!=",
 "==",
 [
 "testEmit",
@@ -20826,7 +20826,7 @@
 "em-338-neg",
 "srcl",
 "src/scene/emit.c",
-"344:(result != GSHSCENE_OK)",
+"364:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testEmit",
@@ -20846,7 +20846,7 @@
 "em-339-del",
 "srcl",
 "src/scene/emit.c",
-"345:sink_discard(&sink);",
+"365:sink_discard(&sink);",
 ";",
 [
 "testEmit",
@@ -20866,7 +20866,7 @@
 "em-340-del",
 "srcl",
 "src/scene/emit.c",
-"346:gshscene_emission_free(em, &core->alloc);",
+"366:gshscene_emission_free(em, &core->alloc);",
 ";",
 [
 "testEmit",
@@ -20886,7 +20886,7 @@
 "em-343-del",
 "srcl",
 "src/scene/emit.c",
-"349:em->top = sink.list;",
+"369:em->top = sink.list;",
 ";",
 [
 "testEmit",
@@ -20906,7 +20906,7 @@
 "em-344-del",
 "srcl",
 "src/scene/emit.c",
-"350:em->top_origin = sink.origin;",
+"370:em->top_origin = sink.origin;",
 ";",
 [
 "testEmit",
@@ -20926,7 +20926,7 @@
 "em-345-del",
 "srcl",
 "src/scene/emit.c",
-"351:em->top_count = sink.count;",
+"371:em->top_count = sink.count;",
 ";",
 [
 "testEmit",
@@ -20946,7 +20946,7 @@
 "em-354-neg",
 "srcl",
 "src/scene/emit.c",
-"360:(!version->emission)",
+"380:(!version->emission)",
 "(!(!version->emission))",
 [
 "testEmit",
@@ -20966,7 +20966,7 @@
 "em-355-del",
 "srcl",
 "src/scene/emit.c",
-"361:result = build(version, &version->emission);",
+"381:result = build(version, &version->emission);",
 ";",
 [
 "testEmit",
@@ -20986,7 +20986,7 @@
 "em-358-del",
 "srcl",
 "src/scene/emit.c",
-"364:GCU_MUTEX_UNLOCK(version->lock);",
+"384:GCU_MUTEX_UNLOCK(version->lock);",
 ";",
 [
 "testEmit",
@@ -21006,7 +21006,7 @@
 "em-363-or",
 "srcl",
 "src/scene/emit.c",
-"369:||",
+"389:||",
 "&&",
 [
 "testEmit",
@@ -21026,7 +21026,7 @@
 "em-363-neg",
 "srcl",
 "src/scene/emit.c",
-"369:(!version || !out)",
+"389:(!version || !out)",
 "(!(!version || !out))",
 [
 "testEmit",
@@ -21046,7 +21046,7 @@
 "em-364-ret",
 "srcl",
 "src/scene/emit.c",
-"370:GSHSCENE_ERR_INVALID",
+"390:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testEmit",
@@ -21066,7 +21066,7 @@
 "em-368-ne",
 "srcl",
 "src/scene/emit.c",
-"374:!=",
+"394:!=",
 "==",
 [
 "testEmit",
@@ -21086,7 +21086,7 @@
 "em-368-neg",
 "srcl",
 "src/scene/emit.c",
-"374:(result != GSHSCENE_OK)",
+"394:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testEmit",
@@ -21106,7 +21106,7 @@
 "em-377-or",
 "srcl",
 "src/scene/emit.c",
-"383:||",
+"403:||",
 "&&",
 [
 "testEmit",
@@ -21126,7 +21126,7 @@
 "em-377-neg",
 "srcl",
 "src/scene/emit.c",
-"383:(!version || !out_node)",
+"403:(!version || !out_node)",
 "(!(!version || !out_node))",
 [
 "testEmit",
@@ -21146,7 +21146,7 @@
 "em-378-ret",
 "srcl",
 "src/scene/emit.c",
-"384:GSHSCENE_ERR_INVALID",
+"404:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testEmit",
@@ -21166,7 +21166,7 @@
 "em-382-ne",
 "srcl",
 "src/scene/emit.c",
-"388:!=",
+"408:!=",
 "==",
 [
 "testEmit",
@@ -21186,7 +21186,7 @@
 "em-382-neg",
 "srcl",
 "src/scene/emit.c",
-"388:(result != GSHSCENE_OK)",
+"408:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testEmit",
@@ -21206,7 +21206,7 @@
 "em-385-eq",
 "srcl",
 "src/scene/emit.c",
-"391:==",
+"411:==",
 "!=",
 [
 "testEmit",
@@ -21226,7 +21226,7 @@
 "em-385-neg",
 "srcl",
 "src/scene/emit.c",
-"391:(table == 0)",
+"411:(table == 0)",
 "(!(table == 0))",
 [
 "testEmit",
@@ -21246,7 +21246,7 @@
 "em-386-ge",
 "srcl",
 "src/scene/emit.c",
-"399:>=",
+"419:>=",
 ">",
 [
 "testEmit",
@@ -21266,7 +21266,7 @@
 "em-386-neg",
 "srcl",
 "src/scene/emit.c",
-"392:(index >= em->top_count)",
+"412:(index >= em->top_count)",
 "(!(index >= em->top_count))",
 [
 "testEmit",
@@ -21286,7 +21286,7 @@
 "em-387-ret",
 "srcl",
 "src/scene/emit.c",
-"400:GSHSCENE_ERR_INVALID",
+"420:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testEmit",
@@ -21306,7 +21306,7 @@
 "em-393-eq",
 "srcl",
 "src/scene/emit.c",
-"399:==",
+"419:==",
 "!=",
 [
 "testEmit",
@@ -21326,7 +21326,7 @@
 "em-393-or",
 "srcl",
 "src/scene/emit.c",
-"399:||",
+"419:||",
 "&&",
 [
 "testEmit",
@@ -21346,7 +21346,7 @@
 "em-393-ge",
 "srcl",
 "src/scene/emit.c",
-"399:>=",
+"419:>=",
 ">",
 [
 "testEmit",
@@ -21366,7 +21366,7 @@
 "em-393-neg",
 "srcl",
 "src/scene/emit.c",
-"399:(at == GSHSCENE_NONE || index >= em->tables[at].count)",
+"419:(at == GSHSCENE_NONE || index >= em->tables[at].count)",
 "(!(at == GSHSCENE_NONE || index >= em->tables[at].count))",
 [
 "testEmit",
@@ -21386,7 +21386,7 @@
 "em-394-ret",
 "srcl",
 "src/scene/emit.c",
-"400:GSHSCENE_ERR_INVALID",
+"420:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testEmit",
@@ -21406,7 +21406,7 @@
 "em-402-or",
 "srcl",
 "src/scene/emit.c",
-"408:||",
+"428:||",
 "&&",
 [
 "testEmit",
@@ -21426,7 +21426,7 @@
 "em-402-neg",
 "srcl",
 "src/scene/emit.c",
-"408:(!version || !out_picture)",
+"428:(!version || !out_picture)",
 "(!(!version || !out_picture))",
 [
 "testEmit",
@@ -21446,7 +21446,7 @@
 "em-403-ret",
 "srcl",
 "src/scene/emit.c",
-"409:GSHSCENE_ERR_INVALID",
+"429:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testEmit",
@@ -21466,7 +21466,7 @@
 "em-407-ne",
 "srcl",
 "src/scene/emit.c",
-"413:!=",
+"433:!=",
 "==",
 [
 "testEmit",
@@ -21486,7 +21486,7 @@
 "em-407-neg",
 "srcl",
 "src/scene/emit.c",
-"413:(result != GSHSCENE_OK)",
+"433:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testEmit",
@@ -21506,7 +21506,7 @@
 "em-411-eq",
 "srcl",
 "src/scene/emit.c",
-"417:==",
+"437:==",
 "!=",
 [
 "testEmit",
@@ -21526,7 +21526,7 @@
 "em-411-neg",
 "srcl",
 "src/scene/emit.c",
-"417:(at == GSHSCENE_NONE)",
+"437:(at == GSHSCENE_NONE)",
 "(!(at == GSHSCENE_NONE))",
 [
 "testEmit",
@@ -21546,7 +21546,7 @@
 "em-412-ret",
 "srcl",
 "src/scene/emit.c",
-"418:GSHSCENE_ERR_INVALID",
+"438:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testEmit",
@@ -28737,7 +28737,7 @@
 "em-352-del",
 "srcl",
 "src/scene/emit.c",
-"358:GCU_MUTEX_LOCK(version->lock);",
+"378:GCU_MUTEX_LOCK(version->lock);",
 ";",
 [
 "testEmit",
@@ -28774,7 +28774,7 @@
 "bl-697-eq",
 "srcl",
 "src/list/list.c",
-"794:==",
+"806:==",
 "!=",
 [
 "testBytes",
@@ -28801,7 +28801,7 @@
 "bl-1022-str",
 "srcl",
 "src/list/list.c",
-"1295:c",
+"1307:c",
 "Z",
 [
 "testBytes",
@@ -28828,7 +28828,7 @@
 "bl-1028-str",
 "srcl",
 "src/list/list.c",
-"1301:s",
+"1313:s",
 "Z",
 [
 "testBytes",
@@ -28880,7 +28880,7 @@
 "nd-345-ne",
 "srcl",
 "src/scene/node.c",
-"367:!=",
+"369:!=",
 "==",
 [
 "testNode",
@@ -28905,7 +28905,7 @@
 "em-141-ne",
 "srcl",
 "src/scene/emit.c",
-"144:!=",
+"152:!=",
 "==",
 [
 "testEmit",
@@ -28926,7 +28926,7 @@
 "em-141-neg",
 "srcl",
 "src/scene/emit.c",
-"144:(gshgeom_map_compose(base, &p->soft_mask_map, &g.soft_mask_map) != GSHGEOM_OK)",
+"152:(gshgeom_map_compose(base, &p->soft_mask_map, &g.soft_mask_map) != GSHGEOM_OK)",
 "(!(gshgeom_map_compose(base, &p->soft_mask_map, &g.soft_mask_map) != GSHGEOM_OK))",
 [
 "testEmit",
@@ -28947,7 +28947,7 @@
 "em-142-ret",
 "srcl",
 "src/scene/emit.c",
-"145:GSHSCENE_ERR_LIMIT",
+"153:GSHSCENE_ERR_LIMIT",
 "GSHSCENE_ERR_INVALID",
 [
 "testEmit",
@@ -34308,7 +34308,7 @@
 "bl-536-ne",
 "srcl",
 "src/list/list.c",
-"619:!=",
+"631:!=",
 "==",
 [
 "testBytes",
@@ -34837,7 +34837,7 @@
 "nd-217-ne",
 "srcl",
 "src/scene/node.c",
-"217:!=",
+"218:!=",
 "==",
 [
 "testNode",
@@ -34862,7 +34862,7 @@
 "nd-217-neg",
 "srcl",
 "src/scene/node.c",
-"217:(result != GSHSCENE_OK)",
+"218:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testNode",
@@ -34887,7 +34887,7 @@
 "nd-220-del",
 "srcl",
 "src/scene/node.c",
-"220:node.layer = in->layer;",
+"221:node.layer = in->layer;",
 ";",
 [
 "testNode",
@@ -34912,7 +34912,7 @@
 "nd-221-del",
 "srcl",
 "src/scene/node.c",
-"221:result = gshscene_list_canonical_depth(in->depth, &node.depth);",
+"222:result = gshscene_list_canonical_depth(in->depth, &node.depth);",
 ";",
 [
 "testNode",
@@ -34937,7 +34937,7 @@
 "nd-222-ne",
 "srcl",
 "src/scene/node.c",
-"222:!=",
+"223:!=",
 "==",
 [
 "testNode",
@@ -34962,7 +34962,7 @@
 "nd-222-neg",
 "srcl",
 "src/scene/node.c",
-"222:(result != GSHSCENE_OK)",
+"223:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testNode",
@@ -34987,7 +34987,7 @@
 "nd-232-ne",
 "srcl",
 "src/scene/node.c",
-"232:!=",
+"233:!=",
 "==",
 [
 "testNode",
@@ -35012,7 +35012,7 @@
 "nd-232-neg",
 "srcl",
 "src/scene/node.c",
-"232:(result != GSHSCENE_OK)",
+"233:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testNode",
@@ -35037,7 +35037,7 @@
 "nd-235-del",
 "srcl",
 "src/scene/node.c",
-"235:node.opacity = canonical.opacity;",
+"236:node.opacity = canonical.opacity;",
 ";",
 [
 "testNode",
@@ -35062,7 +35062,7 @@
 "nd-236-del",
 "srcl",
 "src/scene/node.c",
-"236:node.blend_space = canonical.blend_space;",
+"237:node.blend_space = canonical.blend_space;",
 ";",
 [
 "testNode",
@@ -35087,7 +35087,7 @@
 "nd-237-del",
 "srcl",
 "src/scene/node.c",
-"237:node.ordering = canonical.ordering;",
+"238:node.ordering = canonical.ordering;",
 ";",
 [
 "testNode",
@@ -35112,7 +35112,7 @@
 "nd-238-del",
 "srcl",
 "src/scene/node.c",
-"238:node.composite = canonical.composite;",
+"239:node.composite = canonical.composite;",
 ";",
 [
 "testNode",
@@ -35137,7 +35137,7 @@
 "nd-239-del",
 "srcl",
 "src/scene/node.c",
-"239:node.isolation = canonical.isolation;",
+"240:node.isolation = canonical.isolation;",
 ";",
 [
 "testNode",
@@ -35162,7 +35162,7 @@
 "nd-240-del",
 "srcl",
 "src/scene/node.c",
-"240:node.knockout = canonical.knockout;",
+"241:node.knockout = canonical.knockout;",
 ";",
 [
 "testNode",
@@ -35187,7 +35187,7 @@
 "nd-243-del",
 "srcl",
 "src/scene/node.c",
-"245:node.soft_mask_map = canonical.soft_mask_map;",
+"246:node.soft_mask_map = canonical.soft_mask_map;",
 ";",
 [
 "testNode",
@@ -35212,7 +35212,7 @@
 "nd-245-neg",
 "srcl",
 "src/scene/node.c",
-"247:(in->clip)",
+"248:(in->clip)",
 "(!(in->clip))",
 [
 "testNode",
@@ -35237,7 +35237,7 @@
 "nd-246-del",
 "srcl",
 "src/scene/node.c",
-"248:result = check_region(store, in->clip, 1);",
+"249:result = check_region(store, in->clip, 1);",
 ";",
 [
 "testNode",
@@ -35262,7 +35262,7 @@
 "nd-248-del",
 "srcl",
 "src/scene/node.c",
-"250:result = node_map(&in->clip_map, &node.clip_map);",
+"251:result = node_map(&in->clip_map, &node.clip_map);",
 ";",
 [
 "testNode",
@@ -35287,7 +35287,7 @@
 "nd-250-eq",
 "srcl",
 "src/scene/node.c",
-"252:==",
+"253:==",
 "!=",
 [
 "testNode",
@@ -35312,7 +35312,7 @@
 "nd-250-neg",
 "srcl",
 "src/scene/node.c",
-"252:(result == GSHSCENE_OK)",
+"253:(result == GSHSCENE_OK)",
 "(!(result == GSHSCENE_OK))",
 [
 "testNode",
@@ -35337,7 +35337,7 @@
 "nd-251-del",
 "srcl",
 "src/scene/node.c",
-"253:result = gshscene_list_check_rule(in->clip_rule);",
+"254:result = gshscene_list_check_rule(in->clip_rule);",
 ";",
 [
 "testNode",
@@ -35362,7 +35362,7 @@
 "nd-253-ne",
 "srcl",
 "src/scene/node.c",
-"255:!=",
+"256:!=",
 "==",
 [
 "testNode",
@@ -35387,7 +35387,7 @@
 "nd-253-neg",
 "srcl",
 "src/scene/node.c",
-"255:(result != GSHSCENE_OK)",
+"256:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testNode",
@@ -35412,7 +35412,7 @@
 "nd-256-del",
 "srcl",
 "src/scene/node.c",
-"258:node.clip = in->clip;",
+"259:node.clip = in->clip;",
 ";",
 [
 "testNode",
@@ -35437,7 +35437,7 @@
 "nd-258-eq",
 "srcl",
 "src/scene/node.c",
-"260:==",
+"261:==",
 "!=",
 [
 "testNode",
@@ -35462,7 +35462,7 @@
 "nd-258-del",
 "srcl",
 "src/scene/node.c",
-"260:node.clip_rule = in->clip->kind == GSHSCENE_RESOURCE_CLIP_UNION ? GSHGEOM_FILL_NONZERO : in->clip_rule;",
+"261:node.clip_rule = in->clip->kind == GSHSCENE_RESOURCE_CLIP_UNION ? GSHGEOM_FILL_NONZERO : in->clip_rule;",
 ";",
 [
 "testNode",
@@ -35487,7 +35487,7 @@
 "nd-263-del",
 "srcl",
 "src/scene/node.c",
-"269:result = check_region(store, in->resource, 0);",
+"270:result = check_region(store, in->resource, 0);",
 ";",
 [
 "testNode",
@@ -35512,7 +35512,7 @@
 "nd-264-eq",
 "srcl",
 "src/scene/node.c",
-"270:==",
+"271:==",
 "!=",
 [
 "testNode",
@@ -35537,7 +35537,7 @@
 "nd-264-neg",
 "srcl",
 "src/scene/node.c",
-"270:(result == GSHSCENE_OK)",
+"271:(result == GSHSCENE_OK)",
 "(!(result == GSHSCENE_OK))",
 [
 "testNode",
@@ -35562,7 +35562,7 @@
 "nd-265-del",
 "srcl",
 "src/scene/node.c",
-"271:result = gshscene_list_check_rule(in->fill_rule);",
+"272:result = gshscene_list_check_rule(in->fill_rule);",
 ";",
 [
 "testNode",
@@ -35587,7 +35587,7 @@
 "nd-268-del",
 "srcl",
 "src/scene/node.c",
-"277:result = gshscene_list_canonical_paint(store, &in->paint, &node.paint);",
+"278:result = gshscene_list_canonical_paint(store, &in->paint, &node.paint);",
 ";",
 [
 "testNode",
@@ -35612,7 +35612,7 @@
 "nd-270-eq2",
 "srcl",
 "src/scene/node.c",
-"279:nd == GS",
+"280:nd == GS",
 "nd != GS",
 [
 "testNode",
@@ -35637,7 +35637,7 @@
 "nd-274-ne",
 "srcl",
 "src/scene/node.c",
-"283:!=",
+"284:!=",
 "==",
 [
 "testNode",
@@ -35662,7 +35662,7 @@
 "nd-274-neg",
 "srcl",
 "src/scene/node.c",
-"283:(result != GSHSCENE_OK)",
+"284:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testNode",
@@ -35687,7 +35687,7 @@
 "nd-277-del",
 "srcl",
 "src/scene/node.c",
-"289:node.resource = in->resource;",
+"290:node.resource = in->resource;",
 ";",
 [
 "testNode",
@@ -35712,7 +35712,7 @@
 "nd-278-del",
 "srcl",
 "src/scene/node.c",
-"291:node.fill_rule = in->fill_rule;",
+"292:node.fill_rule = in->fill_rule;",
 ";",
 [
 "testNode",
@@ -35737,7 +35737,7 @@
 "nd-281-del",
 "srcl",
 "src/scene/node.c",
-"295:result = check_region(store, in->resource, 0);",
+"296:result = check_region(store, in->resource, 0);",
 ";",
 [
 "testNode",
@@ -35762,7 +35762,7 @@
 "nd-282-eq",
 "srcl",
 "src/scene/node.c",
-"296:==",
+"297:==",
 "!=",
 [
 "testNode",
@@ -35787,7 +35787,7 @@
 "nd-282-and",
 "srcl",
 "src/scene/node.c",
-"296:&&",
+"297:&&",
 "||",
 [
 "testNode",
@@ -35812,7 +35812,7 @@
 "nd-283-ne",
 "srcl",
 "src/scene/node.c",
-"297:re != st",
+"298:re != st",
 "re == st",
 [
 "testNode",
@@ -35837,7 +35837,7 @@
 "nd-283-ne2",
 "srcl",
 "src/scene/node.c",
-"297:nd != GS",
+"298:nd != GS",
 "nd == GS",
 [
 "testNode",
@@ -35862,7 +35862,7 @@
 "nd-284-del",
 "srcl",
 "src/scene/node.c",
-"298:result = GSHSCENE_ERR_INVALID;",
+"299:result = GSHSCENE_ERR_INVALID;",
 ";",
 [
 "testNode",
@@ -35887,7 +35887,7 @@
 "nd-286-eq",
 "srcl",
 "src/scene/node.c",
-"303:==",
+"304:==",
 "!=",
 [
 "testNode",
@@ -35912,7 +35912,7 @@
 "nd-286-neg",
 "srcl",
 "src/scene/node.c",
-"303:(result == GSHSCENE_OK)",
+"304:(result == GSHSCENE_OK)",
 "(!(result == GSHSCENE_OK))",
 [
 "testNode",
@@ -35937,7 +35937,7 @@
 "nd-287-del",
 "srcl",
 "src/scene/node.c",
-"304:result = gshscene_list_canonical_paint_valid(store, &in->paint, &node.paint);",
+"305:result = gshscene_list_canonical_paint_valid(store, &in->paint, &node.paint);",
 ";",
 [
 "testNode",
@@ -35962,7 +35962,7 @@
 "nd-289-eq",
 "srcl",
 "src/scene/node.c",
-"306:lt == GS",
+"307:lt == GS",
 "lt != GS",
 [
 "testNode",
@@ -35987,7 +35987,7 @@
 "nd-289-and",
 "srcl",
 "src/scene/node.c",
-"306:&&",
+"307:&&",
 "||",
 [
 "testNode",
@@ -36012,7 +36012,7 @@
 "nd-289-or",
 "srcl",
 "src/scene/node.c",
-"306:||",
+"307:||",
 "&&",
 [
 "testNode",
@@ -36037,7 +36037,7 @@
 "nd-289-eq2",
 "srcl",
 "src/scene/node.c",
-"306:nd == GS",
+"307:nd == GS",
 "nd != GS",
 [
 "testNode",
@@ -36062,7 +36062,7 @@
 "nd-289-neg",
 "srcl",
 "src/scene/node.c",
-"306:(result == GSHSCENE_OK && (gshscene_centerline_3d(in->resource) || node.paint.kind == GSHSCENE_PAINT_HATCH))",
+"307:(result == GSHSCENE_OK && (gshscene_centerline_3d(in->resource) || node.paint.kind == GSHSCENE_PAINT_HATCH))",
 "(!(result == GSHSCENE_OK && (gshscene_centerline_3d(in->resource) || node.paint.kind == GSHSCENE_PAINT_HATCH)))",
 [
 "testNode",
@@ -36087,7 +36087,7 @@
 "nd-292-eq",
 "srcl",
 "src/scene/node.c",
-"309:==",
+"310:==",
 "!=",
 [
 "testNode",
@@ -36112,7 +36112,7 @@
 "nd-292-and",
 "srcl",
 "src/scene/node.c",
-"309:&&",
+"310:&&",
 "||",
 [
 "testNode",
@@ -36137,7 +36137,7 @@
 "nd-292-neg",
 "srcl",
 "src/scene/node.c",
-"309:(result == GSHSCENE_OK && !gshscene_color_bounded(node.paint.rgba))",
+"310:(result == GSHSCENE_OK && !gshscene_color_bounded(node.paint.rgba))",
 "(!(result == GSHSCENE_OK && !gshscene_color_bounded(node.paint.rgba)))",
 [
 "testNode",
@@ -36162,7 +36162,7 @@
 "nd-295-ne",
 "srcl",
 "src/scene/node.c",
-"312:!=",
+"313:!=",
 "==",
 [
 "testNode",
@@ -36187,7 +36187,7 @@
 "nd-295-neg",
 "srcl",
 "src/scene/node.c",
-"312:(result != GSHSCENE_OK)",
+"313:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testNode",
@@ -36212,7 +36212,7 @@
 "nd-298-del",
 "srcl",
 "src/scene/node.c",
-"318:node.resource = in->resource;",
+"319:node.resource = in->resource;",
 ";",
 [
 "testNode",
@@ -36237,7 +36237,7 @@
 "nd-299-del",
 "srcl",
 "src/scene/node.c",
-"320:node.style = in->style;",
+"321:node.style = in->style;",
 ";",
 [
 "testNode",
@@ -36262,7 +36262,7 @@
 "nd-304-eq",
 "srcl",
 "src/scene/node.c",
-"326:==",
+"327:==",
 "!=",
 [
 "testNode",
@@ -36287,7 +36287,7 @@
 "nd-304-and",
 "srcl",
 "src/scene/node.c",
-"326:&&",
+"327:&&",
 "||",
 [
 "testNode",
@@ -36312,7 +36312,7 @@
 "nd-304-neg",
 "srcl",
 "src/scene/node.c",
-"326:(result == GSHSCENE_OK && !in->placeholder.has_box)",
+"327:(result == GSHSCENE_OK && !in->placeholder.has_box)",
 "(!(result == GSHSCENE_OK && !in->placeholder.has_box))",
 [
 "testNode",
@@ -36337,7 +36337,7 @@
 "nd-305-lt",
 "srcl",
 "src/scene/node.c",
-"327:<",
+"328:<",
 "<=",
 [
 "testNode",
@@ -36362,7 +36362,7 @@
 "nd-306-ne",
 "srcl",
 "src/scene/node.c",
-"328:!=",
+"329:!=",
 "==",
 [
 "testNode",
@@ -36387,7 +36387,7 @@
 "nd-306-neg",
 "srcl",
 "src/scene/node.c",
-"328:(gshgeom_f64_bits(in->placeholder.box[i]) != 0)",
+"329:(gshgeom_f64_bits(in->placeholder.box[i]) != 0)",
 "(!(gshgeom_f64_bits(in->placeholder.box[i]) != 0))",
 [
 "testNode",
@@ -36412,7 +36412,7 @@
 "nd-307-del",
 "srcl",
 "src/scene/node.c",
-"329:result = GSHSCENE_ERR_INVALID;",
+"330:result = GSHSCENE_ERR_INVALID;",
 ";",
 [
 "testNode",
@@ -36437,7 +36437,7 @@
 "nd-311-ne",
 "srcl",
 "src/scene/node.c",
-"333:!=",
+"334:!=",
 "==",
 [
 "testNode",
@@ -36462,7 +36462,7 @@
 "nd-311-neg",
 "srcl",
 "src/scene/node.c",
-"333:(result != GSHSCENE_OK)",
+"334:(result != GSHSCENE_OK)",
 "(!(result != GSHSCENE_OK))",
 [
 "testNode",
@@ -36487,7 +36487,7 @@
 "nd-316-eq",
 "srcl",
 "src/scene/node.c",
-"338:==",
+"339:==",
 "!=",
 [
 "testNode",
@@ -36512,7 +36512,7 @@
 "nd-316-neg",
 "srcl",
 "src/scene/node.c",
-"338:(in->target == 0)",
+"339:(in->target == 0)",
 "(!(in->target == 0))",
 [
 "testNode",
@@ -36537,7 +36537,7 @@
 "nd-317-ret",
 "srcl",
 "src/scene/node.c",
-"339:GSHSCENE_ERR_INVALID",
+"340:GSHSCENE_ERR_INVALID",
 "GSHSCENE_ERR_LIMIT",
 [
 "testNode",
@@ -36562,7 +36562,7 @@
 "nd-319-del",
 "srcl",
 "src/scene/node.c",
-"341:node.target = in->target;",
+"342:node.target = in->target;",
 ";",
 [
 "testNode",
@@ -36587,7 +36587,7 @@
 "nd-327-ne",
 "srcl",
 "src/scene/node.c",
-"349:im != b-",
+"350:im != b-",
 "im == b-",
 [
 "testNode",
@@ -36612,7 +36612,7 @@
 "nd-327-ne2",
 "srcl",
 "src/scene/node.c",
-"349:nd != b-",
+"350:nd != b-",
 "nd == b-",
 [
 "testNode",
@@ -36637,7 +36637,7 @@
 "nd-327-neg",
 "srcl",
 "src/scene/node.c",
-"349:(a->dim != b->dim || a->kind != b->kind)",
+"350:(a->dim != b->dim || a->kind != b->kind)",
 "(!(a->dim != b->dim || a->kind != b->kind))",
 [
 "testNode",
@@ -36662,7 +36662,7 @@
 "nd-332-ne",
 "srcl",
 "src/scene/node.c",
-"354:!=",
+"355:!=",
 "==",
 [
 "testNode",
@@ -36687,7 +36687,7 @@
 "nd-332-neg",
 "srcl",
 "src/scene/node.c",
-"354:(gshgeom_f64_bits(a->m[i][j]) != gshgeom_f64_bits(b->m[i][j]))",
+"355:(gshgeom_f64_bits(a->m[i][j]) != gshgeom_f64_bits(b->m[i][j]))",
 "(!(gshgeom_f64_bits(a->m[i][j]) != gshgeom_f64_bits(b->m[i][j])))",
 [
 "testNode",
@@ -36712,7 +36712,7 @@
 "nd-336-ne",
 "srcl",
 "src/scene/node.c",
-"358:!=",
+"359:!=",
 "==",
 [
 "testNode",
@@ -36737,7 +36737,7 @@
 "nd-336-neg",
 "srcl",
 "src/scene/node.c",
-"358:(gshgeom_f64_bits(a->t[i]) != gshgeom_f64_bits(b->t[i]))",
+"359:(gshgeom_f64_bits(a->t[i]) != gshgeom_f64_bits(b->t[i]))",
 "(!(gshgeom_f64_bits(a->t[i]) != gshgeom_f64_bits(b->t[i])))",
 [
 "testNode",
@@ -36762,7 +36762,7 @@
 "nd-344-ne",
 "srcl",
 "src/scene/node.c",
-"366:nd != b-",
+"367:nd != b-",
 "nd == b-",
 [
 "testNode",
@@ -36787,7 +36787,7 @@
 "nd-344-ne2",
 "srcl",
 "src/scene/node.c",
-"366:gs != b-",
+"367:gs != b-",
 "gs == b-",
 [
 "testNode",
@@ -36812,7 +36812,7 @@
 "nd-344-ne3",
 "srcl",
 "src/scene/node.c",
-"366:er != b-",
+"367:er != b-",
 "er == b-",
 [
 "testNode",
@@ -36837,7 +36837,7 @@
 "nd-350-ne",
 "srcl",
 "src/scene/node.c",
-"372:y) != gs",
+"374:y) != gs",
 "y) == gs",
 [
 "testNode",
@@ -36862,7 +36862,7 @@
 "nd-350-ne2",
 "srcl",
 "src/scene/node.c",
-"372:ip != b-",
+"374:ip != b-",
 "ip == b-",
 [
 "testNode",
@@ -36887,7 +36887,7 @@
 "nd-351-ne",
 "srcl",
 "src/scene/node.c",
-"373:!=",
+"375:!=",
 "==",
 [
 "testNode",
@@ -36912,7 +36912,7 @@
 "nd-356-eq",
 "srcl",
 "src/scene/node.c",
-"379:ip == NU",
+"381:ip == NU",
 "ip != NU",
 [
 "testNode",
@@ -36937,7 +36937,7 @@
 "nd-356-or",
 "srcl",
 "src/scene/node.c",
-"379:||",
+"381:||",
 "&&",
 [
 "testNode",
@@ -36962,7 +36962,7 @@
 "nd-356-eq2",
 "srcl",
 "src/scene/node.c",
-"379:le == b-",
+"381:le == b-",
 "le != b-",
 [
 "testNode",
@@ -36987,7 +36987,7 @@
 "nd-356-and",
 "srcl",
 "src/scene/node.c",
-"379:&&",
+"381:&&",
 "||",
 [
 "testNode",
@@ -37012,7 +37012,7 @@
 "nd-359-ne",
 "srcl",
 "src/scene/node.c",
-"382:ce != b-",
+"384:ce != b-",
 "ce == b-",
 [
 "testNode",
@@ -37037,7 +37037,7 @@
 "nd-359-ne2",
 "srcl",
 "src/scene/node.c",
-"382:style != b->st",
+"384:style != b->st",
 "style == b->st",
 [
 "testNode",
@@ -37062,7 +37062,7 @@
 "nd-359-ne3",
 "srcl",
 "src/scene/node.c",
-"382:_rule != b->fi",
+"384:_rule != b->fi",
 "_rule == b->fi",
 [
 "testNode",
@@ -37087,7 +37087,7 @@
 "nd-359-ne4",
 "srcl",
 "src/scene/node.c",
-"383:nd != b-",
+"385:nd != b-",
 "nd == b-",
 [
 "testNode",
@@ -37112,7 +37112,7 @@
 "nd-360-ne",
 "srcl",
 "src/scene/node.c",
-"384:!=",
+"386:!=",
 "==",
 [
 "testNode",
@@ -37137,7 +37137,7 @@
 "nd-361-ne",
 "srcl",
 "src/scene/node.c",
-"385:!=",
+"387:!=",
 "==",
 [
 "testNode",
@@ -37162,7 +37162,7 @@
 "nd-364-lt",
 "srcl",
 "src/scene/node.c",
-"388:<",
+"390:<",
 "<=",
 [
 "testNode",
@@ -37187,7 +37187,7 @@
 "nd-365-ne",
 "srcl",
 "src/scene/node.c",
-"389:!=",
+"391:!=",
 "==",
 [
 "testNode",
@@ -37212,7 +37212,7 @@
 "nd-365-neg",
 "srcl",
 "src/scene/node.c",
-"389:(gshgeom_f64_bits(a->paint.rgba[i]) != gshgeom_f64_bits(b->paint.rgba[i]))",
+"391:(gshgeom_f64_bits(a->paint.rgba[i]) != gshgeom_f64_bits(b->paint.rgba[i]))",
 "(!(gshgeom_f64_bits(a->paint.rgba[i]) != gshgeom_f64_bits(b->paint.rgba[i])))",
 [
 "testNode",
@@ -37237,7 +37237,7 @@
 "nd-371-ne",
 "srcl",
 "src/scene/node.c",
-"395:ce != b-",
+"397:ce != b-",
 "ce == b-",
 [
 "testNode",
@@ -37262,7 +37262,7 @@
 "nd-371-ne2",
 "srcl",
 "src/scene/node.c",
-"395:de != b-",
+"397:de != b-",
 "de == b-",
 [
 "testNode",
@@ -37287,7 +37287,7 @@
 "nd-372-ne",
 "srcl",
 "src/scene/node.c",
-"396:ed != b-",
+"398:ed != b-",
 "ed == b-",
 [
 "testNode",
@@ -37312,7 +37312,7 @@
 "nd-372-ne2",
 "srcl",
 "src/scene/node.c",
-"396:ox != b-",
+"398:ox != b-",
 "ox == b-",
 [
 "testNode",
@@ -37337,7 +37337,7 @@
 "nd-376-ne",
 "srcl",
 "src/scene/node.c",
-"400:!=",
+"402:!=",
 "==",
 [
 "testNode",
@@ -37362,7 +37362,7 @@
 "nd-376-neg",
 "srcl",
 "src/scene/node.c",
-"400:(gshgeom_f64_bits(a->placeholder.box[i]) != gshgeom_f64_bits(b->placeholder.box[i]))",
+"402:(gshgeom_f64_bits(a->placeholder.box[i]) != gshgeom_f64_bits(b->placeholder.box[i]))",
 "(!(gshgeom_f64_bits(a->placeholder.box[i]) != gshgeom_f64_bits(b->placeholder.box[i])))",
 [
 "testNode",
@@ -37387,7 +37387,7 @@
 "nd-382-eq",
 "srcl",
 "src/scene/node.c",
-"406:==",
+"408:==",
 "!=",
 [
 "testNode",
@@ -37412,7 +37412,7 @@
 "nd-387-ne",
 "srcl",
 "src/scene/node.c",
-"411:id != b-",
+"413:id != b-",
 "id == b-",
 [
 "testNode",
@@ -37437,7 +37437,7 @@
 "nd-387-ne2",
 "srcl",
 "src/scene/node.c",
-"411:arent != b->pa",
+"413:arent != b->pa",
 "arent == b->pa",
 [
 "testNode",
@@ -37462,7 +37462,7 @@
 "nd-387-ne3",
 "srcl",
 "src/scene/node.c",
-"411:ey != b-",
+"413:ey != b-",
 "ey == b-",
 [
 "testNode",
@@ -37487,7 +37487,7 @@
 "nd-387-ne4",
 "srcl",
 "src/scene/node.c",
-"411:count != b->ch",
+"413:count != b->ch",
 "count == b->ch",
 [
 "testNode",
@@ -37512,7 +37512,7 @@
 "nd-387-neg",
 "srcl",
 "src/scene/node.c",
-"411:(a->id != b->id || a->parent != b->parent || a->has_key != b->has_key || a->child_count != b->child_count)",
+"413:(a->id != b->id || a->parent != b->parent || a->has_key != b->has_key || a->child_count != b->child_count)",
 "(!(a->id != b->id || a->parent != b->parent || a->has_key != b->has_key || a->child_count != b->child_count))",
 [
 "testNode",
@@ -37537,7 +37537,7 @@
 "nd-390-neg",
 "srcl",
 "src/scene/node.c",
-"414:(a->has_key && gshscene_key_compare(&a->key, &b->key) != 0)",
+"416:(a->has_key && gshscene_key_compare(&a->key, &b->key) != 0)",
 "(!(a->has_key && gshscene_key_compare(&a->key, &b->key) != 0))",
 [
 "testNode",
@@ -37562,7 +37562,7 @@
 "nd-393-neg",
 "srcl",
 "src/scene/node.c",
-"417:(!gshscene_props_equal(&a->p, &b->p))",
+"419:(!gshscene_props_equal(&a->p, &b->p))",
 "(!(!gshscene_props_equal(&a->p, &b->p)))",
 [
 "testNode",
@@ -37587,7 +37587,7 @@
 "nd-396-eq",
 "srcl",
 "src/scene/node.c",
-"420:nt == 0 ",
+"422:nt == 0 ",
 "nt != 0 ",
 [
 "testNode",
@@ -37612,7 +37612,7 @@
 "nd-396-eq2",
 "srcl",
 "src/scene/node.c",
-"420:n) == 0;",
+"422:n) == 0;",
 "n) != 0;",
 [
 "testNode",
@@ -37637,7 +37637,7 @@
 "nd-402-del",
 "srcl",
 "src/scene/node.c",
-"426:gshscene_resource_retain(p->clip);",
+"428:gshscene_resource_retain(p->clip);",
 ";",
 [
 "testNode",
@@ -37662,7 +37662,7 @@
 "nd-403-del",
 "srcl",
 "src/scene/node.c",
-"427:gshscene_resource_retain(p->resource);",
+"429:gshscene_resource_retain(p->resource);",
 ";",
 [
 "testNode",
@@ -37687,7 +37687,7 @@
 "nd-404-del",
 "srcl",
 "src/scene/node.c",
-"428:gshscene_resource_retain(p->paint.resource);",
+"430:gshscene_resource_retain(p->paint.resource);",
 ";",
 [
 "testNode",
@@ -37712,7 +37712,7 @@
 "nd-410-del",
 "srcl",
 "src/scene/node.c",
-"436:gshscene_resource_release(p->clip);",
+"438:gshscene_resource_release(p->clip);",
 ";",
 [
 "testNode",
@@ -37737,7 +37737,7 @@
 "nd-411-del",
 "srcl",
 "src/scene/node.c",
-"437:gshscene_resource_release(p->resource);",
+"439:gshscene_resource_release(p->resource);",
 ";",
 [
 "testNode",
@@ -37762,7 +37762,7 @@
 "nd-423-del",
 "srcl",
 "src/scene/node.c",
-"451:gcu_atomic_size_init(&node->refs, 1);",
+"453:gcu_atomic_size_init(&node->refs, 1);",
 ";",
 [
 "testNode",
@@ -37787,7 +37787,7 @@
 "nd-424-del",
 "srcl",
 "src/scene/node.c",
-"452:node->core = core;",
+"454:node->core = core;",
 ";",
 [
 "testNode",
@@ -37812,7 +37812,7 @@
 "nd-425-del",
 "srcl",
 "src/scene/node.c",
-"453:gshscene_core_ref(core);",
+"455:gshscene_core_ref(core);",
 ";",
 [
 "testNode",
@@ -37837,7 +37837,7 @@
 "nd-429-del",
 "srcl",
 "src/scene/node.c",
-"457:props_retain(&node->p);",
+"459:props_retain(&node->p);",
 ";",
 [
 "testNode",
@@ -37862,7 +37862,7 @@
 "nd-435-neg",
 "srcl",
 "src/scene/node.c",
-"463:(!copy)",
+"465:(!copy)",
 "(!(!copy))",
 [
 "testNode",
@@ -37887,7 +37887,7 @@
 "nd-438-del",
 "srcl",
 "src/scene/node.c",
-"466:copy->has_key = node->has_key;",
+"468:copy->has_key = node->has_key;",
 ";",
 [
 "testNode",
@@ -37912,7 +37912,7 @@
 "nd-439-del",
 "srcl",
 "src/scene/node.c",
-"467:copy->key = node->key;",
+"469:copy->key = node->key;",
 ";",
 [
 "testNode",
@@ -37937,7 +37937,7 @@
 "nd-440-neg",
 "srcl",
 "src/scene/node.c",
-"468:(node->child_count)",
+"470:(node->child_count)",
 "(!(node->child_count))",
 [
 "testNode",
@@ -37962,7 +37962,7 @@
 "nd-441-del",
 "srcl",
 "src/scene/node.c",
-"469:copy->children = gshscene_alloc(&node->core->alloc, node->child_count * sizeof *copy->children);",
+"471:copy->children = gshscene_alloc(&node->core->alloc, node->child_count * sizeof *copy->children);",
 ";",
 [
 "testNode",
@@ -37987,7 +37987,7 @@
 "nd-446-del",
 "srcl",
 "src/scene/node.c",
-"474:memcpy(copy->children, node->children, node->child_count * sizeof *copy->children);",
+"476:memcpy(copy->children, node->children, node->child_count * sizeof *copy->children);",
 ";",
 [
 "testNode",
@@ -38012,7 +38012,7 @@
 "nd-447-del",
 "srcl",
 "src/scene/node.c",
-"475:copy->child_count = node->child_count;",
+"477:copy->child_count = node->child_count;",
 ";",
 [
 "testNode",
@@ -38037,7 +38037,7 @@
 "nd-458-or",
 "srcl",
 "src/scene/node.c",
-"486:||",
+"488:||",
 "&&",
 [
 "testNode",
@@ -38062,7 +38062,7 @@
 "nd-458-ne",
 "srcl",
 "src/scene/node.c",
-"486:!=",
+"488:!=",
 "==",
 [
 "testNode",
@@ -38087,7 +38087,7 @@
 "nd-458-neg",
 "srcl",
 "src/scene/node.c",
-"486:(!node || gcu_atomic_size_fetch_sub(&node->refs, 1) != 1)",
+"488:(!node || gcu_atomic_size_fetch_sub(&node->refs, 1) != 1)",
 "(!(!node || gcu_atomic_size_fetch_sub(&node->refs, 1) != 1))",
 [
 "testNode",
@@ -38112,7 +38112,7 @@
 "nd-463-del",
 "srcl",
 "src/scene/node.c",
-"491:gshscene_free(&core->alloc, node->children);",
+"493:gshscene_free(&core->alloc, node->children);",
 ";",
 [
 "testNode",
@@ -38137,7 +38137,7 @@
 "nd-464-del",
 "srcl",
 "src/scene/node.c",
-"492:gshscene_free(&core->alloc, node);",
+"494:gshscene_free(&core->alloc, node);",
 ";",
 [
 "testNode",
@@ -38162,7 +38162,7 @@
 "nd-465-del",
 "srcl",
 "src/scene/node.c",
-"493:gshscene_core_unref(core);",
+"495:gshscene_core_unref(core);",
 ";",
 [
 "testNode",
@@ -38187,7 +38187,7 @@
 "nd-469-del",
 "srcl",
 "src/scene/node.c",
-"497:props_retain(canonical);",
+"499:props_retain(canonical);",
 ";",
 [
 "testNode",
@@ -38212,7 +38212,7 @@
 "nd-470-del",
 "srcl",
 "src/scene/node.c",
-"498:props_release(&node->p);",
+"500:props_release(&node->p);",
 ";",
 [
 "testNode",
@@ -38237,7 +38237,7 @@
 "nd-471-del",
 "srcl",
 "src/scene/node.c",
-"499:node->p = *canonical;",
+"501:node->p = *canonical;",
 ";",
 [
 "testNode",
@@ -38262,7 +38262,7 @@
 "nd-477-neg",
 "srcl",
 "src/scene/node.c",
-"505:(extra > SIZE_MAX / sizeof *node->children - node->child_count)",
+"507:(extra > SIZE_MAX / sizeof *node->children - node->child_count)",
 "(!(extra > SIZE_MAX / sizeof *node->children - node->child_count))",
 [
 "testNode",
@@ -38287,7 +38287,7 @@
 "nd-481-neg",
 "srcl",
 "src/scene/node.c",
-"509:(need <= node->child_cap)",
+"511:(need <= node->child_cap)",
 "(!(need <= node->child_cap))",
 [
 "testNode",
@@ -38312,7 +38312,7 @@
 "nd-485-neg",
 "srcl",
 "src/scene/node.c",
-"513:(cap < need)",
+"515:(cap < need)",
 "(!(cap < need))",
 [
 "testNode",
@@ -38337,7 +38337,7 @@
 "nd-486-del",
 "srcl",
 "src/scene/node.c",
-"514:cap *= 2;",
+"516:cap *= 2;",
 ";",
 [
 "testNode",
@@ -38362,7 +38362,7 @@
 "nd-492-neg",
 "srcl",
 "src/scene/node.c",
-"520:(node->child_count)",
+"522:(node->child_count)",
 "(!(node->child_count))",
 [
 "testNode",
@@ -38387,7 +38387,7 @@
 "nd-493-del",
 "srcl",
 "src/scene/node.c",
-"521:memcpy(grown, node->children, node->child_count * sizeof *grown);",
+"523:memcpy(grown, node->children, node->child_count * sizeof *grown);",
 ";",
 [
 "testNode",
@@ -38412,7 +38412,7 @@
 "nd-495-del",
 "srcl",
 "src/scene/node.c",
-"523:gshscene_free(&node->core->alloc, node->children);",
+"525:gshscene_free(&node->core->alloc, node->children);",
 ";",
 [
 "testNode",
@@ -38437,7 +38437,7 @@
 "nd-496-del",
 "srcl",
 "src/scene/node.c",
-"524:node->children = grown;",
+"526:node->children = grown;",
 ";",
 [
 "testNode",
@@ -38462,7 +38462,7 @@
 "nd-502-neg",
 "srcl",
 "src/scene/node.c",
-"530:(position < node->child_count)",
+"532:(position < node->child_count)",
 "(!(position < node->child_count))",
 [
 "testNode",
@@ -38487,7 +38487,7 @@
 "nd-507-del",
 "srcl",
 "src/scene/node.c",
-"535:node->child_count++;",
+"537:node->child_count++;",
 ";",
 [
 "testNode",
@@ -38512,7 +38512,7 @@
 "nd-512-eq",
 "srcl",
 "src/scene/node.c",
-"540:==",
+"542:==",
 "!=",
 [
 "testNode",
@@ -38537,7 +38537,7 @@
 "nd-512-neg",
 "srcl",
 "src/scene/node.c",
-"540:(node->children[i] == child)",
+"542:(node->children[i] == child)",
 "(!(node->children[i] == child))",
 [
 "testNode",
@@ -38562,7 +38562,7 @@
 "nd-513-del",
 "srcl",
 "src/scene/node.c",
-"541:memmove(&node->children[i], &node->children[i + 1], (node->child_count - i - 1) * sizeof *node->children);",
+"543:memmove(&node->children[i], &node->children[i + 1], (node->child_count - i - 1) * sizeof *node->children);",
 ";",
 [
 "testNode",
@@ -38587,7 +38587,7 @@
 "nd-514-del",
 "srcl",
 "src/scene/node.c",
-"542:node->child_count--;",
+"544:node->child_count--;",
 ";",
 [
 "testNode",
@@ -38612,7 +38612,7 @@
 "nd-525-del",
 "srcl",
 "src/scene/node.c",
-"553:gshgeom_hash_u64(h, node->id);",
+"555:gshgeom_hash_u64(h, node->id);",
 ";",
 [
 "testNode",
@@ -38637,7 +38637,7 @@
 "nd-525-hwu64",
 "srcl",
 "src/scene/node.c",
-"553:gshgeom_hash_u64(",
+"555:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testNode",
@@ -38662,7 +38662,7 @@
 "nd-526-del",
 "srcl",
 "src/scene/node.c",
-"559:gshgeom_hash_u8(h, (uint8_t)p->kind);",
+"561:gshgeom_hash_u8(h, (uint8_t)p->kind);",
 ";",
 [
 "testNode",
@@ -38687,7 +38687,7 @@
 "nd-526-hwu8",
 "srcl",
 "src/scene/node.c",
-"559:gshgeom_hash_u8(",
+"561:gshgeom_hash_u8(",
 "gshgeom_hash_u32(",
 [
 "testNode",
@@ -38712,7 +38712,7 @@
 "nd-527-del",
 "srcl",
 "src/scene/node.c",
-"561:gshgeom_hash_u8(h, (uint8_t)p->flags);",
+"563:gshgeom_hash_u8(h, (uint8_t)p->flags);",
 ";",
 [
 "testNode",
@@ -38737,7 +38737,7 @@
 "nd-527-hwu8",
 "srcl",
 "src/scene/node.c",
-"561:gshgeom_hash_u8(",
+"563:gshgeom_hash_u8(",
 "gshgeom_hash_u32(",
 [
 "testNode",
@@ -38762,7 +38762,7 @@
 "nd-528-del",
 "srcl",
 "src/scene/node.c",
-"562:gshgeom_hash_u64(h, node->parent);",
+"564:gshgeom_hash_u64(h, node->parent);",
 ";",
 [
 "testNode",
@@ -38787,7 +38787,7 @@
 "nd-529-del",
 "srcl",
 "src/scene/node.c",
-"563:gshgeom_hash_u8(h, node->has_key ? 1 : 0);",
+"565:gshgeom_hash_u8(h, node->has_key ? 1 : 0);",
 ";",
 [
 "testNode",
@@ -38812,7 +38812,7 @@
 "nd-529-hwu8",
 "srcl",
 "src/scene/node.c",
-"563:gshgeom_hash_u8(",
+"565:gshgeom_hash_u8(",
 "gshgeom_hash_u32(",
 [
 "testNode",
@@ -38837,7 +38837,7 @@
 "nd-530-neg",
 "srcl",
 "src/scene/node.c",
-"564:(node->has_key)",
+"566:(node->has_key)",
 "(!(node->has_key))",
 [
 "testNode",
@@ -38862,7 +38862,7 @@
 "nd-531-del",
 "srcl",
 "src/scene/node.c",
-"565:gshgeom_hash_u64(h, node->key.domain);",
+"567:gshgeom_hash_u64(h, node->key.domain);",
 ";",
 [
 "testNode",
@@ -38887,7 +38887,7 @@
 "nd-531-hwu64",
 "srcl",
 "src/scene/node.c",
-"565:gshgeom_hash_u64(",
+"567:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testNode",
@@ -38912,7 +38912,7 @@
 "nd-532-del",
 "srcl",
 "src/scene/node.c",
-"566:gshgeom_hash_u64(h, node->key.value);",
+"568:gshgeom_hash_u64(h, node->key.value);",
 ";",
 [
 "testNode",
@@ -38937,7 +38937,7 @@
 "nd-532-hwu64",
 "srcl",
 "src/scene/node.c",
-"566:gshgeom_hash_u64(",
+"568:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testNode",
@@ -38962,7 +38962,7 @@
 "nd-536-del",
 "srcl",
 "src/scene/node.c",
-"570:gshgeom_hash_u64(h, gshgeom_map_hash(&p->map));",
+"572:gshgeom_hash_u64(h, gshgeom_map_hash(&p->map));",
 ";",
 [
 "testNode",
@@ -38987,7 +38987,7 @@
 "nd-536-hwu64",
 "srcl",
 "src/scene/node.c",
-"570:gshgeom_hash_u64(",
+"572:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testNode",
@@ -39012,7 +39012,7 @@
 "nd-537-del",
 "srcl",
 "src/scene/node.c",
-"571:gshgeom_hash_f64(h, p->opacity);",
+"573:gshgeom_hash_f64(h, p->opacity);",
 ";",
 [
 "testNode",
@@ -39037,7 +39037,7 @@
 "nd-541-del",
 "srcl",
 "src/scene/node.c",
-"575:gshgeom_hash_i32(h, p->layer);",
+"577:gshgeom_hash_i32(h, p->layer);",
 ";",
 [
 "testNode",
@@ -39062,7 +39062,7 @@
 "nd-542-del",
 "srcl",
 "src/scene/node.c",
-"576:gshgeom_hash_f64(h, p->depth);",
+"578:gshgeom_hash_f64(h, p->depth);",
 ";",
 [
 "testNode",
@@ -39087,7 +39087,7 @@
 "nd-543-del",
 "srcl",
 "src/scene/node.c",
-"577:gshgeom_hash_u8(h, p->clip ? 1 : 0);",
+"579:gshgeom_hash_u8(h, p->clip ? 1 : 0);",
 ";",
 [
 "testNode",
@@ -39112,7 +39112,7 @@
 "nd-543-hwu8",
 "srcl",
 "src/scene/node.c",
-"577:gshgeom_hash_u8(",
+"579:gshgeom_hash_u8(",
 "gshgeom_hash_u32(",
 [
 "testNode",
@@ -39137,7 +39137,7 @@
 "nd-544-neg",
 "srcl",
 "src/scene/node.c",
-"578:(p->clip)",
+"580:(p->clip)",
 "(!(p->clip))",
 [
 "testNode",
@@ -39162,7 +39162,7 @@
 "nd-545-del",
 "srcl",
 "src/scene/node.c",
-"579:gshgeom_hash_u64(h, gshscene_resource_hash(p->clip));",
+"581:gshgeom_hash_u64(h, gshscene_resource_hash(p->clip));",
 ";",
 [
 "testNode",
@@ -39187,7 +39187,7 @@
 "nd-545-hwu64",
 "srcl",
 "src/scene/node.c",
-"579:gshgeom_hash_u64(",
+"581:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testNode",
@@ -39212,7 +39212,7 @@
 "nd-546-del",
 "srcl",
 "src/scene/node.c",
-"580:gshgeom_hash_u64(h, gshgeom_map_hash(&p->clip_map));",
+"582:gshgeom_hash_u64(h, gshgeom_map_hash(&p->clip_map));",
 ";",
 [
 "testNode",
@@ -39237,7 +39237,7 @@
 "nd-546-hwu64",
 "srcl",
 "src/scene/node.c",
-"580:gshgeom_hash_u64(",
+"582:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testNode",
@@ -39262,7 +39262,7 @@
 "nd-547-del",
 "srcl",
 "src/scene/node.c",
-"581:gshgeom_hash_u8(h, (uint8_t)p->clip_rule);",
+"583:gshgeom_hash_u8(h, (uint8_t)p->clip_rule);",
 ";",
 [
 "testNode",
@@ -39287,7 +39287,7 @@
 "nd-547-hwu8",
 "srcl",
 "src/scene/node.c",
-"581:gshgeom_hash_u8(",
+"583:gshgeom_hash_u8(",
 "gshgeom_hash_u32(",
 [
 "testNode",
@@ -39312,7 +39312,7 @@
 "nd-549-del",
 "srcl",
 "src/scene/node.c",
-"583:gshgeom_hash_u64(h, (uint64_t)node->child_count);",
+"585:gshgeom_hash_u64(h, (uint64_t)node->child_count);",
 ";",
 [
 "testNode",
@@ -39337,7 +39337,7 @@
 "nd-549-hwu64",
 "srcl",
 "src/scene/node.c",
-"583:gshgeom_hash_u64(",
+"585:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testNode",
@@ -39362,7 +39362,7 @@
 "nd-550-lt",
 "srcl",
 "src/scene/node.c",
-"584:<",
+"586:<",
 "<=",
 [
 "testNode",
@@ -39387,7 +39387,7 @@
 "nd-551-del",
 "srcl",
 "src/scene/node.c",
-"585:gshgeom_hash_u64(h, node->children[i]);",
+"587:gshgeom_hash_u64(h, node->children[i]);",
 ";",
 [
 "testNode",
@@ -39412,7 +39412,7 @@
 "nd-551-hwu64",
 "srcl",
 "src/scene/node.c",
-"585:gshgeom_hash_u64(",
+"587:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testNode",
@@ -39437,7 +39437,7 @@
 "nd-556-del",
 "srcl",
 "src/scene/node.c",
-"590:gshgeom_hash_u64(h, gshscene_resource_hash(p->resource));",
+"592:gshgeom_hash_u64(h, gshscene_resource_hash(p->resource));",
 ";",
 [
 "testNode",
@@ -39462,7 +39462,7 @@
 "nd-556-hwu64",
 "srcl",
 "src/scene/node.c",
-"590:gshgeom_hash_u64(",
+"592:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testNode",
@@ -39487,7 +39487,7 @@
 "nd-557-eq",
 "srcl",
 "src/scene/node.c",
-"591:==",
+"593:==",
 "!=",
 [
 "testNode",
@@ -39512,7 +39512,7 @@
 "nd-557-neg",
 "srcl",
 "src/scene/node.c",
-"591:(p->kind == GSHSCENE_NODE_STROKE)",
+"593:(p->kind == GSHSCENE_NODE_STROKE)",
 "(!(p->kind == GSHSCENE_NODE_STROKE))",
 [
 "testNode",
@@ -39537,7 +39537,7 @@
 "nd-558-hwu64",
 "srcl",
 "src/scene/node.c",
-"592:gshgeom_hash_u64(",
+"594:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testNode",
@@ -39562,7 +39562,7 @@
 "nd-561-del",
 "srcl",
 "src/scene/node.c",
-"595:gshgeom_hash_u8(h, (uint8_t)p->fill_rule);",
+"597:gshgeom_hash_u8(h, (uint8_t)p->fill_rule);",
 ";",
 [
 "testNode",
@@ -39587,7 +39587,7 @@
 "nd-561-hwu8",
 "srcl",
 "src/scene/node.c",
-"595:gshgeom_hash_u8(",
+"597:gshgeom_hash_u8(",
 "gshgeom_hash_u32(",
 [
 "testNode",
@@ -39612,7 +39612,7 @@
 "nd-562-del",
 "srcl",
 "src/scene/node.c",
-"596:gshscene_paint_hash(h, &p->paint);",
+"598:gshscene_paint_hash(h, &p->paint);",
 ";",
 [
 "testNode",
@@ -39637,7 +39637,7 @@
 "nd-563-del",
 "srcl",
 "src/scene/node.c",
-"597:gshgeom_hash_i32(h, p->layer);",
+"599:gshgeom_hash_i32(h, p->layer);",
 ";",
 [
 "testNode",
@@ -39662,7 +39662,7 @@
 "nd-564-del",
 "srcl",
 "src/scene/node.c",
-"598:gshgeom_hash_f64(h, p->depth);",
+"600:gshgeom_hash_f64(h, p->depth);",
 ";",
 [
 "testNode",
@@ -39687,7 +39687,7 @@
 "nd-567-del",
 "srcl",
 "src/scene/node.c",
-"601:gshscene_placeholder_hash(h, &p->placeholder);",
+"603:gshscene_placeholder_hash(h, &p->placeholder);",
 ";",
 [
 "testNode",
@@ -39712,7 +39712,7 @@
 "nd-568-del",
 "srcl",
 "src/scene/node.c",
-"602:gshgeom_hash_u64(h, gshgeom_map_hash(&p->map));",
+"604:gshgeom_hash_u64(h, gshgeom_map_hash(&p->map));",
 ";",
 [
 "testNode",
@@ -39737,7 +39737,7 @@
 "nd-568-hwu64",
 "srcl",
 "src/scene/node.c",
-"602:gshgeom_hash_u64(",
+"604:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testNode",
@@ -39762,7 +39762,7 @@
 "nd-569-del",
 "srcl",
 "src/scene/node.c",
-"603:gshgeom_hash_i32(h, p->layer);",
+"605:gshgeom_hash_i32(h, p->layer);",
 ";",
 [
 "testNode",
@@ -39787,7 +39787,7 @@
 "nd-570-del",
 "srcl",
 "src/scene/node.c",
-"604:gshgeom_hash_f64(h, p->depth);",
+"606:gshgeom_hash_f64(h, p->depth);",
 ";",
 [
 "testNode",
@@ -39812,7 +39812,7 @@
 "nd-573-del",
 "srcl",
 "src/scene/node.c",
-"607:gshgeom_hash_u64(h, p->target);",
+"609:gshgeom_hash_u64(h, p->target);",
 ";",
 [
 "testNode",
@@ -39837,7 +39837,7 @@
 "nd-573-hwu64",
 "srcl",
 "src/scene/node.c",
-"607:gshgeom_hash_u64(",
+"609:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testNode",
@@ -39862,7 +39862,7 @@
 "nd-574-del",
 "srcl",
 "src/scene/node.c",
-"608:gshgeom_hash_u64(h, gshgeom_map_hash(&p->map));",
+"610:gshgeom_hash_u64(h, gshgeom_map_hash(&p->map));",
 ";",
 [
 "testNode",
@@ -39887,7 +39887,7 @@
 "nd-574-hwu64",
 "srcl",
 "src/scene/node.c",
-"608:gshgeom_hash_u64(",
+"610:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testNode",
@@ -39912,7 +39912,7 @@
 "nd-575-del",
 "srcl",
 "src/scene/node.c",
-"609:gshgeom_hash_i32(h, p->layer);",
+"611:gshgeom_hash_i32(h, p->layer);",
 ";",
 [
 "testNode",
@@ -39937,7 +39937,7 @@
 "nd-576-del",
 "srcl",
 "src/scene/node.c",
-"610:gshgeom_hash_f64(h, p->depth);",
+"612:gshgeom_hash_f64(h, p->depth);",
 ";",
 [
 "testNode",
@@ -40931,7 +40931,7 @@
 "em-145-del",
 "srcl",
 "src/scene/emit.c",
-"148:result = gshscene_list_group_push(s->list, &g, p->layer, p->depth);",
+"156:result = gshscene_list_group_push(s->list, &g, p->layer, p->depth);",
 ";",
 [
 "testEmit",
@@ -52326,7 +52326,7 @@
 "bl-421-ne",
 "srcl",
 "src/list/list.c",
-"475:   paint->kind != GSHSCENE_PAINT",
+"487:   paint->kind != GSHSCENE_PAINT",
 "   paint->kind == GSHSCENE_PAINT",
 [
 "testBytes",
@@ -52355,7 +52355,7 @@
 "bl-421-ne2",
 "srcl",
 "src/list/list.c",
-"475:&& paint->kind != GSHSCENE_PAINT",
+"487:&& paint->kind != GSHSCENE_PAINT",
 "&& paint->kind == GSHSCENE_PAINT",
 [
 "testBytes",
@@ -52384,7 +52384,7 @@
 "bl-426-eq",
 "srcl",
 "src/list/list.c",
-"480:f (paint->kind == GSHSCENE_PAINT",
+"492:f (paint->kind == GSHSCENE_PAINT",
 "f (paint->kind != GSHSCENE_PAINT",
 [
 "testBytes",
@@ -52413,7 +52413,7 @@
 "bl-426-eq2",
 "srcl",
 "src/list/list.c",
-"480:NT || paint->kind == GSHSCENE_PAINT_IM",
+"492:NT || paint->kind == GSHSCENE_PAINT_IM",
 "NT || paint->kind != GSHSCENE_PAINT_IM",
 [
 "testBytes",
@@ -52442,7 +52442,7 @@
 "bl-426-eq3",
 "srcl",
 "src/list/list.c",
-"480:GE || paint->kind == GSHSCENE_PAINT_PA",
+"492:GE || paint->kind == GSHSCENE_PAINT_PA",
 "GE || paint->kind != GSHSCENE_PAINT_PA",
 [
 "testBytes",
@@ -52471,7 +52471,7 @@
 "bl-429-ne",
 "srcl",
 "src/list/list.c",
-"483:!=",
+"495:!=",
 "==",
 [
 "testBytes",
@@ -52500,7 +52500,7 @@
 "bl-429-eq",
 "srcl",
 "src/list/list.c",
-"483:==",
+"495:==",
 "!=",
 [
 "testBytes",
@@ -52529,7 +52529,7 @@
 "bl-437-eq",
 "srcl",
 "src/list/list.c",
-"491:==",
+"503:==",
 "!=",
 [
 "testBytes",
@@ -52558,7 +52558,7 @@
 "bl-437-gt",
 "srcl",
 "src/list/list.c",
-"491:ry > GS",
+"503:ry > GS",
 "ry >= GS",
 [
 "testBytes",
@@ -52587,7 +52587,7 @@
 "bl-437-ne",
 "srcl",
 "src/list/list.c",
-"491:!=",
+"503:!=",
 "==",
 [
 "testBytes",
@@ -52616,7 +52616,7 @@
 "bl-437-neg",
 "srcl",
 "src/list/list.c",
-"491:(paint->kind == GSHSCENE_PAINT_PALETTE ? paint->entry > GSHSCENE_PALETTE_ENTRY_MAX : paint->entry != 0)",
+"503:(paint->kind == GSHSCENE_PAINT_PALETTE ? paint->entry > GSHSCENE_PALETTE_ENTRY_MAX : paint->entry != 0)",
 "(!(paint->kind == GSHSCENE_PAINT_PALETTE ? paint->entry > GSHSCENE_PALETTE_ENTRY_MAX : paint->entry != 0))",
 [
 "testBytes",
@@ -52645,7 +52645,7 @@
 "bl-457-del",
 "srcl",
 "src/list/list.c",
-"511:out->entry = paint->entry;",
+"523:out->entry = paint->entry;",
 ";",
 [
 "testBytes",
@@ -52674,7 +52674,7 @@
 "bl-482-ne",
 "srcl",
 "src/list/list.c",
-"536:im != b-",
+"548:im != b-",
 "im == b-",
 [
 "testBytes",
@@ -52703,7 +52703,7 @@
 "bl-482-or",
 "srcl",
 "src/list/list.c",
-"536:||",
+"548:||",
 "&&",
 [
 "testBytes",
@@ -52732,7 +52732,7 @@
 "bl-482-ne2",
 "srcl",
 "src/list/list.c",
-"536:nd != b-",
+"548:nd != b-",
 "nd == b-",
 [
 "testBytes",
@@ -52761,7 +52761,7 @@
 "bl-482-neg",
 "srcl",
 "src/list/list.c",
-"536:(a->dim != b->dim || a->kind != b->kind)",
+"548:(a->dim != b->dim || a->kind != b->kind)",
 "(!(a->dim != b->dim || a->kind != b->kind))",
 [
 "testBytes",
@@ -52790,7 +52790,7 @@
 "bl-487-ne",
 "srcl",
 "src/list/list.c",
-"541:!=",
+"553:!=",
 "==",
 [
 "testBytes",
@@ -52819,7 +52819,7 @@
 "bl-487-neg",
 "srcl",
 "src/list/list.c",
-"541:(gshgeom_f64_bits(a->m[i][j]) != gshgeom_f64_bits(b->m[i][j]))",
+"553:(gshgeom_f64_bits(a->m[i][j]) != gshgeom_f64_bits(b->m[i][j]))",
 "(!(gshgeom_f64_bits(a->m[i][j]) != gshgeom_f64_bits(b->m[i][j])))",
 [
 "testBytes",
@@ -52848,7 +52848,7 @@
 "bl-491-ne",
 "srcl",
 "src/list/list.c",
-"545:!=",
+"557:!=",
 "==",
 [
 "testBytes",
@@ -52877,7 +52877,7 @@
 "bl-491-neg",
 "srcl",
 "src/list/list.c",
-"545:(gshgeom_f64_bits(a->t[i]) != gshgeom_f64_bits(b->t[i]))",
+"557:(gshgeom_f64_bits(a->t[i]) != gshgeom_f64_bits(b->t[i]))",
 "(!(gshgeom_f64_bits(a->t[i]) != gshgeom_f64_bits(b->t[i])))",
 [
 "testBytes",
@@ -52906,7 +52906,7 @@
 "bl-519-ge",
 "srcl",
 "src/list/list.c",
-"573:ng >= (u",
+"585:ng >= (u",
 "ng > (u",
 [
 "testBytes",
@@ -52935,7 +52935,7 @@
 "bl-519-or",
 "srcl",
 "src/list/list.c",
-"573:||",
+"585:||",
 "&&",
 [
 "testBytes",
@@ -52964,7 +52964,7 @@
 "bl-519-ge2",
 "srcl",
 "src/list/list.c",
-"573:te >= (u",
+"585:te >= (u",
 "te > (u",
 [
 "testBytes",
@@ -52993,7 +52993,7 @@
 "bl-519-neg",
 "srcl",
 "src/list/list.c",
-"573:(group->ordering >= (uint32_t)GSHSCENE_ORDERING_COUNT || group->composite >= (uint32_t)GSHSCENE_COMPOSITE_COUNT)",
+"585:(group->ordering >= (uint32_t)GSHSCENE_ORDERING_COUNT || group->composite >= (uint32_t)GSHSCENE_COMPOSITE_COUNT)",
 "(!(group->ordering >= (uint32_t)GSHSCENE_ORDERING_COUNT || group->composite >= (uint32_t)GSHSCENE_COMPOSITE_COUNT))",
 [
 "testBytes",
@@ -53022,7 +53022,7 @@
 "bl-523-ge",
 "srcl",
 "src/list/list.c",
-"577:>=",
+"589:>=",
 ">",
 [
 "testBytes",
@@ -53051,7 +53051,7 @@
 "bl-523-or",
 "srcl",
 "src/list/list.c",
-"577:||",
+"589:||",
 "&&",
 [
 "testBytes",
@@ -53080,7 +53080,7 @@
 "bl-523-gt",
 "srcl",
 "src/list/list.c",
-"577:ut > 1u",
+"589:ut > 1u",
 "ut >= 1u",
 [
 "testBytes",
@@ -53109,7 +53109,7 @@
 "bl-523-neg",
 "srcl",
 "src/list/list.c",
-"577:(group->isolation >= (uint32_t)GSHSCENE_ISOLATION_COUNT || group->knockout > 1u)",
+"589:(group->isolation >= (uint32_t)GSHSCENE_ISOLATION_COUNT || group->knockout > 1u)",
 "(!(group->isolation >= (uint32_t)GSHSCENE_ISOLATION_COUNT || group->knockout > 1u))",
 [
 "testBytes",
@@ -53138,7 +53138,7 @@
 "bl-526-and",
 "srcl",
 "src/list/list.c",
-"580:&&",
+"592:&&",
 "||",
 [
 "testBytes",
@@ -53167,7 +53167,7 @@
 "bl-527-ne",
 "srcl",
 "src/list/list.c",
-"581:nd != GS",
+"593:nd != GS",
 "nd == GS",
 [
 "testBytes",
@@ -53196,7 +53196,7 @@
 "bl-527-or",
 "srcl",
 "src/list/list.c",
-"581:||",
+"593:||",
 "&&",
 [
 "testBytes",
@@ -53225,7 +53225,7 @@
 "bl-527-ne2",
 "srcl",
 "src/list/list.c",
-"581:re != st",
+"593:re != st",
 "re == st",
 [
 "testBytes",
@@ -53254,7 +53254,7 @@
 "bl-532-del",
 "srcl",
 "src/list/list.c",
-"600:gshgeom_map_identity(2, &placement);",
+"612:gshgeom_map_identity(2, &placement);",
 ";",
 [
 "testBytes",
@@ -53283,7 +53283,7 @@
 "bl-533-ne",
 "srcl",
 "src/list/list.c",
-"601:!=",
+"613:!=",
 "==",
 [
 "testBytes",
@@ -53312,7 +53312,7 @@
 "bl-534-neg",
 "srcl",
 "src/list/list.c",
-"602:(placed)",
+"614:(placed)",
 "(!(placed))",
 [
 "testBytes",
@@ -53341,7 +53341,7 @@
 "bl-539-ne",
 "srcl",
 "src/list/list.c",
-"607:!=",
+"619:!=",
 "==",
 [
 "testBytes",
@@ -53370,7 +53370,7 @@
 "bl-539-neg",
 "srcl",
 "src/list/list.c",
-"607:(group->soft_mask_map.kind != 0)",
+"619:(group->soft_mask_map.kind != 0)",
 "(!(group->soft_mask_map.kind != 0))",
 [
 "testBytes",
@@ -53399,7 +53399,7 @@
 "bl-544-neg",
 "srcl",
 "src/list/list.c",
-"612:(!group->soft_mask && placed && !map_equal(&placement, &identity))",
+"624:(!group->soft_mask && placed && !map_equal(&placement, &identity))",
 "(!(!group->soft_mask && placed && !map_equal(&placement, &identity)))",
 [
 "testBytes",
@@ -53428,7 +53428,7 @@
 "bl-551-ne",
 "srcl",
 "src/list/list.c",
-"619:!=",
+"631:!=",
 "==",
 [
 "testBytes",
@@ -53457,7 +53457,7 @@
 "bl-551-neg",
 "srcl",
 "src/list/list.c",
-"619:(placement.dim != 2)",
+"631:(placement.dim != 2)",
 "(!(placement.dim != 2))",
 [
 "testBytes",
@@ -53486,7 +53486,7 @@
 "bl-552-ret",
 "srcl",
 "src/list/list.c",
-"620:GSHSCENE_ERR_UNSUPPORTED",
+"632:GSHSCENE_ERR_UNSUPPORTED",
 "GSHSCENE_ERR_INVALID",
 [
 "testBytes",
@@ -53515,7 +53515,7 @@
 "bl-557-del",
 "srcl",
 "src/list/list.c",
-"625:out->composite = group->composite;",
+"637:out->composite = group->composite;",
 ";",
 [
 "testBytes",
@@ -53544,7 +53544,7 @@
 "bl-558-del",
 "srcl",
 "src/list/list.c",
-"626:out->isolation = group->isolation;",
+"638:out->isolation = group->isolation;",
 ";",
 [
 "testBytes",
@@ -53573,7 +53573,7 @@
 "bl-559-del",
 "srcl",
 "src/list/list.c",
-"627:out->knockout = group->knockout;",
+"639:out->knockout = group->knockout;",
 ";",
 [
 "testBytes",
@@ -53602,7 +53602,7 @@
 "bl-582-neg",
 "srcl",
 "src/list/list.c",
-"655:(soft_mask)",
+"667:(soft_mask)",
 "(!(soft_mask))",
 [
 "testBytes",
@@ -53631,7 +53631,7 @@
 "bl-583-hwu64",
 "srcl",
 "src/list/list.c",
-"656:gshgeom_hash_u64(",
+"668:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testBytes",
@@ -53660,7 +53660,7 @@
 "bl-592-wd",
 "srcl",
 "src/list/list.c",
-"668:%016llx",
+"680:%016llx",
 "%llx",
 [
 "testBytes",
@@ -53689,7 +53689,7 @@
 "bl-594-and",
 "srcl",
 "src/list/list.c",
-"670:&&",
+"682:&&",
 "||",
 [
 "testBytes",
@@ -53718,7 +53718,7 @@
 "bl-594-neg",
 "srcl",
 "src/list/list.c",
-"670:(written >= 0 && soft_mask)",
+"682:(written >= 0 && soft_mask)",
 "(!(written >= 0 && soft_mask))",
 [
 "testBytes",
@@ -53747,7 +53747,7 @@
 "bl-633-ge",
 "srcl",
 "src/list/list.c",
-"720:>=",
+"732:>=",
 ">",
 [
 "testBytes",
@@ -53776,7 +53776,7 @@
 "bl-633-neg",
 "srcl",
 "src/list/list.c",
-"720:(list->depth >= list->limits.max_depth)",
+"732:(list->depth >= list->limits.max_depth)",
 "(!(list->depth >= list->limits.max_depth))",
 [
 "testBytes",
@@ -53805,7 +53805,7 @@
 "bl-636-lt",
 "srcl",
 "src/list/list.c",
-"723:<",
+"735:<",
 "<=",
 [
 "testBytes",
@@ -53834,7 +53834,7 @@
 "bl-636-neg",
 "srcl",
 "src/list/list.c",
-"723:(list->depth < list->stack_capacity)",
+"735:(list->depth < list->stack_capacity)",
 "(!(list->depth < list->stack_capacity))",
 [
 "testBytes",
@@ -53863,7 +53863,7 @@
 "bl-645-neg",
 "srcl",
 "src/list/list.c",
-"732:(list->depth)",
+"744:(list->depth)",
 "(!(list->depth))",
 [
 "testBytes",
@@ -53892,7 +53892,7 @@
 "bl-646-del",
 "srcl",
 "src/list/list.c",
-"733:memcpy(memory, list->stack, list->depth);",
+"745:memcpy(memory, list->stack, list->depth);",
 ";",
 [
 "testBytes",
@@ -53921,7 +53921,7 @@
 "bl-714-del",
 "srcl",
 "src/list/list.c",
-"817:item_init(&item, GSHSCENE_ITEM_STROKE);",
+"829:item_init(&item, GSHSCENE_ITEM_STROKE);",
 ";",
 [
 "testBytes",
@@ -53950,7 +53950,7 @@
 "bl-716-eq",
 "srcl",
 "src/list/list.c",
-"819:==",
+"831:==",
 "!=",
 [
 "testBytes",
@@ -53979,7 +53979,7 @@
 "bl-716-and",
 "srcl",
 "src/list/list.c",
-"819:&&",
+"831:&&",
 "||",
 [
 "testBytes",
@@ -54008,7 +54008,7 @@
 "bl-716-ne",
 "srcl",
 "src/list/list.c",
-"819:re != li",
+"831:re != li",
 "re == li",
 [
 "testBytes",
@@ -54037,7 +54037,7 @@
 "bl-716-ne2",
 "srcl",
 "src/list/list.c",
-"819:nd != GS",
+"831:nd != GS",
 "nd == GS",
 [
 "testBytes",
@@ -54066,7 +54066,7 @@
 "bl-716-neg",
 "srcl",
 "src/list/list.c",
-"819:(result == GSHSCENE_OK && (!style || style->store != list->store || style->kind != GSHSCENE_RESOURCE_STROKE_STYLE))",
+"831:(result == GSHSCENE_OK && (!style || style->store != list->store || style->kind != GSHSCENE_RESOURCE_STROKE_STYLE))",
 "(!(result == GSHSCENE_OK && (!style || style->store != list->store || style->kind != GSHSCENE_RESOURCE_STROKE_STYLE)))",
 [
 "testBytes",
@@ -54095,7 +54095,7 @@
 "bl-728-eq",
 "srcl",
 "src/list/list.c",
-"834:lt == GS",
+"846:lt == GS",
 "lt != GS",
 [
 "testBytes",
@@ -54124,7 +54124,7 @@
 "bl-728-and",
 "srcl",
 "src/list/list.c",
-"834:&&",
+"846:&&",
 "||",
 [
 "testBytes",
@@ -54153,7 +54153,7 @@
 "bl-728-ne",
 "srcl",
 "src/list/list.c",
-"834:!=",
+"846:!=",
 "==",
 [
 "testBytes",
@@ -54182,7 +54182,7 @@
 "bl-728-eq2",
 "srcl",
 "src/list/list.c",
-"834:nd == GS",
+"846:nd == GS",
 "nd != GS",
 [
 "testBytes",
@@ -54211,7 +54211,7 @@
 "bl-728-neg",
 "srcl",
 "src/list/list.c",
-"834:(result == GSHSCENE_OK && (item.map.dim != 2 || gshscene_centerline_3d(centerline) || item.paint.kind == GSHSCENE_PAINT_HATCH))",
+"846:(result == GSHSCENE_OK && (item.map.dim != 2 || gshscene_centerline_3d(centerline) || item.paint.kind == GSHSCENE_PAINT_HATCH))",
 "(!(result == GSHSCENE_OK && (item.map.dim != 2 || gshscene_centerline_3d(centerline) || item.paint.kind == GSHSCENE_PAINT_HATCH)))",
 [
 "testBytes",
@@ -54240,7 +54240,7 @@
 "bl-737-del",
 "srcl",
 "src/list/list.c",
-"843:item.resource = centerline;",
+"855:item.resource = centerline;",
 ";",
 [
 "testBytes",
@@ -54269,7 +54269,7 @@
 "bl-738-del",
 "srcl",
 "src/list/list.c",
-"844:item.style = style;",
+"856:item.style = style;",
 ";",
 [
 "testBytes",
@@ -54298,7 +54298,7 @@
 "bl-835-del",
 "srcl",
 "src/list/list.c",
-"944:list->stack[list->depth++] = PUSH_CLIP;",
+"956:list->stack[list->depth++] = PUSH_CLIP;",
 ";",
 [
 "testBytes",
@@ -54327,7 +54327,7 @@
 "bl-842-eq",
 "srcl",
 "src/list/list.c",
-"951:==",
+"963:==",
 "!=",
 [
 "testBytes",
@@ -54356,7 +54356,7 @@
 "bl-842-ne",
 "srcl",
 "src/list/list.c",
-"951:!=",
+"963:!=",
 "==",
 [
 "testBytes",
@@ -54385,7 +54385,7 @@
 "bl-842-neg",
 "srcl",
 "src/list/list.c",
-"951:(!list || list->closed || list->depth == 0 || list->stack[list->depth - 1] != push)",
+"963:(!list || list->closed || list->depth == 0 || list->stack[list->depth - 1] != push)",
 "(!(!list || list->closed || list->depth == 0 || list->stack[list->depth - 1] != push))",
 [
 "testBytes",
@@ -54414,7 +54414,7 @@
 "bl-849-del",
 "srcl",
 "src/list/list.c",
-"958:list->depth--;",
+"970:list->depth--;",
 ";",
 [
 "testBytes",
@@ -54443,7 +54443,7 @@
 "bl-877-del",
 "srcl",
 "src/list/list.c",
-"986:list->stack[list->depth++] = PUSH_GROUP;",
+"998:list->stack[list->depth++] = PUSH_GROUP;",
 ";",
 [
 "testBytes",
@@ -54472,7 +54472,7 @@
 "bl-915-del",
 "srcl",
 "src/list/list.c",
-"1188:item_release(item_at(list, i));",
+"1200:item_release(item_at(list, i));",
 ";",
 [
 "testBytes",
@@ -54501,7 +54501,7 @@
 "bl-917-del",
 "srcl",
 "src/list/list.c",
-"1190:list->count = count;",
+"1202:list->count = count;",
 ";",
 [
 "testBytes",
@@ -54530,7 +54530,7 @@
 "bl-921-del",
 "srcl",
 "src/list/list.c",
-"1194:list->picture_depth = 0;",
+"1206:list->picture_depth = 0;",
 ";",
 [
 "testBytes",
@@ -54559,7 +54559,7 @@
 "bl-922-del",
 "srcl",
 "src/list/list.c",
-"1195:list->expansion = 0;",
+"1207:list->expansion = 0;",
 ";",
 [
 "testBytes",
@@ -54588,7 +54588,7 @@
 "bl-923-del",
 "srcl",
 "src/list/list.c",
-"1196:list->depth = 0;",
+"1208:list->depth = 0;",
 ";",
 [
 "testBytes",
@@ -54617,7 +54617,7 @@
 "bl-933-eq",
 "srcl",
 "src/list/list.c",
-"1206:==",
+"1218:==",
 "!=",
 [
 "testBytes",
@@ -54646,7 +54646,7 @@
 "bl-933-del",
 "srcl",
 "src/list/list.c",
-"1206:list->stack[list->depth++] = item->kind == GSHSCENE_ITEM_CLIP_PUSH ? PUSH_CLIP : PUSH_GROUP;",
+"1218:list->stack[list->depth++] = item->kind == GSHSCENE_ITEM_CLIP_PUSH ? PUSH_CLIP : PUSH_GROUP;",
 ";",
 [
 "testBytes",
@@ -54675,7 +54675,7 @@
 "bl-935-del",
 "srcl",
 "src/list/list.c",
-"1208:list->depth--;",
+"1220:list->depth--;",
 ";",
 [
 "testBytes",
@@ -54704,7 +54704,7 @@
 "bl-956-del",
 "srcl",
 "src/list/list.c",
-"1229:list->foreground = value;",
+"1241:list->foreground = value;",
 ";",
 [
 "testBytes",
@@ -54733,7 +54733,7 @@
 "bl-972-and",
 "srcl",
 "src/list/list.c",
-"1245:&&",
+"1257:&&",
 "||",
 [
 "testBytes",
@@ -54762,7 +54762,7 @@
 "bl-972-ne",
 "srcl",
 "src/list/list.c",
-"1245:re != li",
+"1257:re != li",
 "re == li",
 [
 "testBytes",
@@ -54791,7 +54791,7 @@
 "bl-972-or",
 "srcl",
 "src/list/list.c",
-"1245:||",
+"1257:||",
 "&&",
 [
 "testBytes",
@@ -54820,7 +54820,7 @@
 "bl-972-ne2",
 "srcl",
 "src/list/list.c",
-"1245:nd != GS",
+"1257:nd != GS",
 "nd == GS",
 [
 "testBytes",
@@ -54849,7 +54849,7 @@
 "bl-975-del",
 "srcl",
 "src/list/list.c",
-"1248:gshscene_resource_retain(palette);",
+"1260:gshscene_resource_retain(palette);",
 ";",
 [
 "testBytes",
@@ -54878,7 +54878,7 @@
 "bl-976-del",
 "srcl",
 "src/list/list.c",
-"1249:gshscene_resource_release(list->palette);",
+"1261:gshscene_resource_release(list->palette);",
 ";",
 [
 "testBytes",
@@ -54907,7 +54907,7 @@
 "bl-977-del",
 "srcl",
 "src/list/list.c",
-"1250:list->palette = palette;",
+"1262:list->palette = palette;",
 ";",
 [
 "testBytes",
@@ -54936,7 +54936,7 @@
 "bl-987-and",
 "srcl",
 "src/list/list.c",
-"1260:&&",
+"1272:&&",
 "||",
 [
 "testBytes",
@@ -54965,7 +54965,7 @@
 "bl-987-ne",
 "srcl",
 "src/list/list.c",
-"1260:!=",
+"1272:!=",
 "==",
 [
 "testBytes",
@@ -54994,7 +54994,7 @@
 "bl-987-neg",
 "srcl",
 "src/list/list.c",
-"1260:(!paint || !foreground || !out || (palette && palette->kind != GSHSCENE_RESOURCE_PALETTE))",
+"1272:(!paint || !foreground || !out || (palette && palette->kind != GSHSCENE_RESOURCE_PALETTE))",
 "(!(!paint || !foreground || !out || (palette && palette->kind != GSHSCENE_RESOURCE_PALETTE)))",
 [
 "testBytes",
@@ -55023,7 +55023,7 @@
 "bl-997-del",
 "srcl",
 "src/list/list.c",
-"1270:c = *foreground;",
+"1282:c = *foreground;",
 ";",
 [
 "testBytes",
@@ -55052,7 +55052,7 @@
 "bl-998-del",
 "srcl",
 "src/list/list.c",
-"1271:c.rgba[3] = foreground->rgba[3] * paint->rgba[3];",
+"1283:c.rgba[3] = foreground->rgba[3] * paint->rgba[3];",
 ";",
 [
 "testBytes",
@@ -55081,7 +55081,7 @@
 "bl-1002-or",
 "srcl",
 "src/list/list.c",
-"1275:||",
+"1287:||",
 "&&",
 [
 "testBytes",
@@ -55110,7 +55110,7 @@
 "bl-1002-ge",
 "srcl",
 "src/list/list.c",
-"1275:>=",
+"1287:>=",
 ">",
 [
 "testBytes",
@@ -55139,7 +55139,7 @@
 "bl-1002-neg",
 "srcl",
 "src/list/list.c",
-"1275:(!palette || paint->entry >= palette->u.palette.count)",
+"1287:(!palette || paint->entry >= palette->u.palette.count)",
 "(!(!palette || paint->entry >= palette->u.palette.count))",
 [
 "testBytes",
@@ -55168,7 +55168,7 @@
 "bl-1005-del",
 "srcl",
 "src/list/list.c",
-"1278:c = palette->u.palette.colors[paint->entry];",
+"1290:c = palette->u.palette.colors[paint->entry];",
 ";",
 [
 "testBytes",
@@ -55197,7 +55197,7 @@
 "bl-1046-str",
 "srcl",
 "src/list/list.c",
-"1319:s",
+"1331:s",
 "Z",
 [
 "testBytes",
@@ -55226,7 +55226,7 @@
 "bl-1048-str",
 "srcl",
 "src/list/list.c",
-"1293:o",
+"1305:o",
 "Z",
 [
 "testBytes",
@@ -55255,7 +55255,7 @@
 "bl-1050-str",
 "srcl",
 "src/list/list.c",
-"1323:d",
+"1335:d",
 "Z",
 [
 "testBytes",
@@ -55284,7 +55284,7 @@
 "bl-1052-str",
 "srcl",
 "src/list/list.c",
-"1325:l",
+"1337:l",
 "Z",
 [
 "testBytes",
@@ -55313,7 +55313,7 @@
 "bl-1054-str",
 "srcl",
 "src/list/list.c",
-"1295:c",
+"1307:c",
 "Z",
 [
 "testBytes",
@@ -55342,7 +55342,7 @@
 "bl-1056-str",
 "srcl",
 "src/list/list.c",
-"1297:c",
+"1309:c",
 "Z",
 [
 "testBytes",
@@ -55371,7 +55371,7 @@
 "bl-1058-str",
 "srcl",
 "src/list/list.c",
-"1331:n \"hard",
+"1343:n \"hard",
 "n \"Zard",
 [
 "testBytes",
@@ -55400,7 +55400,7 @@
 "bl-1060-str",
 "srcl",
 "src/list/list.c",
-"1301:s",
+"1313:s",
 "Z",
 [
 "testBytes",
@@ -55429,7 +55429,7 @@
 "bl-1062-str",
 "srcl",
 "src/list/list.c",
-"1335:d",
+"1347:d",
 "Z",
 [
 "testBytes",
@@ -55458,7 +55458,7 @@
 "bl-1064-str",
 "srcl",
 "src/list/list.c",
-"1337:n \"excl",
+"1349:n \"excl",
 "n \"Zxcl",
 [
 "testBytes",
@@ -55487,7 +55487,7 @@
 "bl-1066-str",
 "srcl",
 "src/list/list.c",
-"1339:m",
+"1351:m",
 "Z",
 [
 "testBytes",
@@ -55516,7 +55516,7 @@
 "bl-1068-str",
 "srcl",
 "src/list/list.c",
-"1341:h",
+"1353:h",
 "Z",
 [
 "testBytes",
@@ -55545,7 +55545,7 @@
 "bl-1070-str",
 "srcl",
 "src/list/list.c",
-"1311:s",
+"1323:s",
 "Z",
 [
 "testBytes",
@@ -55574,7 +55574,7 @@
 "bl-1074-str",
 "srcl",
 "src/list/list.c",
-"1347:l",
+"1359:l",
 "Z",
 [
 "testBytes",
@@ -55603,7 +55603,7 @@
 "bl-1078-str",
 "srcl",
 "src/list/list.c",
-"1351:n \"unkn",
+"1363:n \"unkn",
 "n \"Znkn",
 [
 "testBytes",
@@ -55632,7 +55632,7 @@
 "bl-1100-eq",
 "srcl",
 "src/list/list.c",
-"1373:==",
+"1385:==",
 "!=",
 [
 "testBytes",
@@ -55661,7 +55661,7 @@
 "bl-1100-neg",
 "srcl",
 "src/list/list.c",
-"1373:(context == (uint32_t)GSHSCENE_ORDER_DEPTH)",
+"1385:(context == (uint32_t)GSHSCENE_ORDER_DEPTH)",
 "(!(context == (uint32_t)GSHSCENE_ORDER_DEPTH))",
 [
 "testBytes",
@@ -55690,7 +55690,7 @@
 "bl-1108-ne",
 "srcl",
 "src/list/list.c",
-"1381:!=",
+"1393:!=",
 "==",
 [
 "testBytes",
@@ -55719,7 +55719,7 @@
 "bl-1108-neg",
 "srcl",
 "src/list/list.c",
-"1381:(context != (uint32_t)GSHSCENE_ORDER_OVERLAY)",
+"1393:(context != (uint32_t)GSHSCENE_ORDER_OVERLAY)",
 "(!(context != (uint32_t)GSHSCENE_ORDER_OVERLAY))",
 [
 "testBytes",
@@ -55748,7 +55748,7 @@
 "bl-1149-del",
 "srcl",
 "src/list/list.c",
-"1422:gshscene_free(alloc, s->units);",
+"1434:gshscene_free(alloc, s->units);",
 ";",
 [
 "testBytes",
@@ -55777,7 +55777,7 @@
 "bl-1151-del",
 "srcl",
 "src/list/list.c",
-"1424:gshscene_free(alloc, s->frames);",
+"1436:gshscene_free(alloc, s->frames);",
 ";",
 [
 "testBytes",
@@ -55806,7 +55806,7 @@
 "bl-1152-del",
 "srcl",
 "src/list/list.c",
-"1425:gshscene_free(alloc, s->ties);",
+"1437:gshscene_free(alloc, s->ties);",
 ";",
 [
 "testBytes",
@@ -55835,7 +55835,7 @@
 "bl-1184-lt",
 "srcl",
 "src/list/list.c",
-"1457:<",
+"1469:<",
 "<=",
 [
 "testBytes",
@@ -55864,7 +55864,7 @@
 "bl-1184-neg",
 "srcl",
 "src/list/list.c",
-"1457:(unit_before(list, context, &units[j], &units[i], &tied) < 0)",
+"1469:(unit_before(list, context, &units[j], &units[i], &tied) < 0)",
 "(!(unit_before(list, context, &units[j], &units[i], &tied) < 0))",
 [
 "testBytes",
@@ -55893,7 +55893,7 @@
 "bl-1185-del",
 "srcl",
 "src/list/list.c",
-"1458:temp[k++] = units[j++];",
+"1470:temp[k++] = units[j++];",
 ";",
 [
 "testBytes",
@@ -55922,7 +55922,7 @@
 "bl-1187-del",
 "srcl",
 "src/list/list.c",
-"1460:temp[k++] = units[i++];",
+"1472:temp[k++] = units[i++];",
 ";",
 [
 "testBytes",
@@ -55951,7 +55951,7 @@
 "bl-1191-del",
 "srcl",
 "src/list/list.c",
-"1464:temp[k++] = units[i++];",
+"1476:temp[k++] = units[i++];",
 ";",
 [
 "testBytes",
@@ -55980,7 +55980,7 @@
 "bl-1194-del",
 "srcl",
 "src/list/list.c",
-"1467:temp[k++] = units[j++];",
+"1479:temp[k++] = units[j++];",
 ";",
 [
 "testBytes",
@@ -56009,7 +56009,7 @@
 "bl-1197-del",
 "srcl",
 "src/list/list.c",
-"1470:memcpy(units, temp, count * sizeof *units);",
+"1482:memcpy(units, temp, count * sizeof *units);",
 ";",
 [
 "testBytes",
@@ -56038,7 +56038,7 @@
 "bl-1205-del",
 "srcl",
 "src/list/list.c",
-"1478:f->base = *unit_top;",
+"1490:f->base = *unit_top;",
 ";",
 [
 "testBytes",
@@ -56067,7 +56067,7 @@
 "bl-1206-del",
 "srcl",
 "src/list/list.c",
-"1479:f->units = &s->units[*unit_top];",
+"1491:f->units = &s->units[*unit_top];",
 ";",
 [
 "testBytes",
@@ -56096,7 +56096,7 @@
 "bl-1211-del",
 "srcl",
 "src/list/list.c",
-"1484:f->context = context;",
+"1496:f->context = context;",
 ";",
 [
 "testBytes",
@@ -56125,7 +56125,7 @@
 "bl-1217-del",
 "srcl",
 "src/list/list.c",
-"1490:u.end = s->match[i];",
+"1502:u.end = s->match[i];",
 ";",
 [
 "testBytes",
@@ -56154,7 +56154,7 @@
 "bl-1219-del",
 "srcl",
 "src/list/list.c",
-"1492:f->units[f->count++] = u;",
+"1504:f->units[f->count++] = u;",
 ";",
 [
 "testBytes",
@@ -56183,7 +56183,7 @@
 "bl-1223-ne",
 "srcl",
 "src/list/list.c",
-"1496:!=",
+"1508:!=",
 "==",
 [
 "testBytes",
@@ -56212,7 +56212,7 @@
 "bl-1223-neg",
 "srcl",
 "src/list/list.c",
-"1496:(context != (uint32_t)GSHSCENE_ORDER_FLAT && f->count > 1)",
+"1508:(context != (uint32_t)GSHSCENE_ORDER_FLAT && f->count > 1)",
 "(!(context != (uint32_t)GSHSCENE_ORDER_FLAT && f->count > 1))",
 [
 "testBytes",
@@ -56241,7 +56241,7 @@
 "bl-1224-del",
 "srcl",
 "src/list/list.c",
-"1497:units_sort(list, context, f->units, s->temp, f->count);",
+"1509:units_sort(list, context, f->units, s->temp, f->count);",
 ";",
 [
 "testBytes",
@@ -56270,7 +56270,7 @@
 "bl-1236-del",
 "srcl",
 "src/list/list.c",
-"1509:s->open[open_n++] = i;",
+"1521:s->open[open_n++] = i;",
 ";",
 [
 "testBytes",
@@ -56299,7 +56299,7 @@
 "bl-1238-del",
 "srcl",
 "src/list/list.c",
-"1511:s->match[s->open[--open_n]] = i;",
+"1523:s->match[s->open[--open_n]] = i;",
 ";",
 [
 "testBytes",
@@ -56328,7 +56328,7 @@
 "bl-1245-del",
 "srcl",
 "src/list/list.c",
-"1518:frame_open(list, s, &frame_count, &unit_top, 0, n, GSHSCENE_ORDER_FLAT, SIZE_MAX);",
+"1530:frame_open(list, s, &frame_count, &unit_top, 0, n, GSHSCENE_ORDER_FLAT, SIZE_MAX);",
 ";",
 [
 "testBytes",
@@ -56357,7 +56357,7 @@
 "bl-1246-neg",
 "srcl",
 "src/list/list.c",
-"1519:(frame_count > 0)",
+"1531:(frame_count > 0)",
 "(!(frame_count > 0))",
 [
 "testBytes",
@@ -56386,7 +56386,7 @@
 "bl-1249-ne",
 "srcl",
 "src/list/list.c",
-"1522:!=",
+"1534:!=",
 "==",
 [
 "testBytes",
@@ -56415,7 +56415,7 @@
 "bl-1249-neg",
 "srcl",
 "src/list/list.c",
-"1522:(f->closing != SIZE_MAX)",
+"1534:(f->closing != SIZE_MAX)",
 "(!(f->closing != SIZE_MAX))",
 [
 "testBytes",
@@ -56444,7 +56444,7 @@
 "bl-1250-del",
 "srcl",
 "src/list/list.c",
-"1523:s->out[out_n++] = f->closing;",
+"1535:s->out[out_n++] = f->closing;",
 ";",
 [
 "testBytes",
@@ -56473,7 +56473,7 @@
 "bl-1253-del",
 "srcl",
 "src/list/list.c",
-"1526:frame_count--;",
+"1538:frame_count--;",
 ";",
 [
 "testBytes",
@@ -56502,7 +56502,7 @@
 "bl-1259-eq",
 "srcl",
 "src/list/list.c",
-"1532:==",
+"1544:==",
 "!=",
 [
 "testBytes",
@@ -56531,7 +56531,7 @@
 "bl-1259-and",
 "srcl",
 "src/list/list.c",
-"1532:&&",
+"1544:&&",
 "||",
 [
 "testBytes",
@@ -56560,7 +56560,7 @@
 "bl-1259-gt",
 "srcl",
 "src/list/list.c",
-"1532:xt > 1)",
+"1544:xt > 1)",
 "xt >= 1)",
 [
 "testBytes",
@@ -56589,7 +56589,7 @@
 "bl-1259-neg",
 "srcl",
 "src/list/list.c",
-"1532:(f->context == (uint32_t)GSHSCENE_ORDER_DEPTH && f->next > 1)",
+"1544:(f->context == (uint32_t)GSHSCENE_ORDER_DEPTH && f->next > 1)",
 "(!(f->context == (uint32_t)GSHSCENE_ORDER_DEPTH && f->next > 1))",
 [
 "testBytes",
@@ -56618,7 +56618,7 @@
 "bl-1264-del",
 "srcl",
 "src/list/list.c",
-"1537:tie->first = f->prev_pos;",
+"1549:tie->first = f->prev_pos;",
 ";",
 [
 "testBytes",
@@ -56647,7 +56647,7 @@
 "bl-1265-del",
 "srcl",
 "src/list/list.c",
-"1538:tie->second = pos;",
+"1550:tie->second = pos;",
 ";",
 [
 "testBytes",
@@ -56676,7 +56676,7 @@
 "bl-1266-del",
 "srcl",
 "src/list/list.c",
-"1539:tie->depth = item->depth;",
+"1551:tie->depth = item->depth;",
 ";",
 [
 "testBytes",
@@ -56705,7 +56705,7 @@
 "bl-1267-ne",
 "srcl",
 "src/list/list.c",
-"1540:!=",
+"1552:!=",
 "==",
 [
 "testBytes",
@@ -56734,7 +56734,7 @@
 "bl-1267-del",
 "srcl",
 "src/list/list.c",
-"1540:tie->reason = before->layer != item->layer ? GSHSCENE_TIE_LAYER : GSHSCENE_TIE_DECLARED;",
+"1552:tie->reason = before->layer != item->layer ? GSHSCENE_TIE_LAYER : GSHSCENE_TIE_DECLARED;",
 ";",
 [
 "testBytes",
@@ -56763,7 +56763,7 @@
 "bl-1270-del",
 "srcl",
 "src/list/list.c",
-"1543:f->prev_pos = pos;",
+"1555:f->prev_pos = pos;",
 ";",
 [
 "testBytes",
@@ -56792,7 +56792,7 @@
 "bl-1271-del",
 "srcl",
 "src/list/list.c",
-"1544:s->out[out_n++] = u.start;",
+"1556:s->out[out_n++] = u.start;",
 ";",
 [
 "testBytes",
@@ -56821,7 +56821,7 @@
 "bl-1273-eq",
 "srcl",
 "src/list/list.c",
-"1546:==",
+"1558:==",
 "!=",
 [
 "testBytes",
@@ -56850,7 +56850,7 @@
 "bl-1302-eq",
 "srcl",
 "src/list/list.c",
-"1575:at == 0 ",
+"1587:at == 0 ",
 "at != 0 ",
 [
 "testBytes",
@@ -56879,7 +56879,7 @@
 "bl-1302-or",
 "srcl",
 "src/list/list.c",
-"1575:||",
+"1587:||",
 "&&",
 [
 "testBytes",
@@ -56908,7 +56908,7 @@
 "bl-1302-eq2",
 "srcl",
 "src/list/list.c",
-"1575: n == 0)",
+"1587: n == 0)",
 " n != 0)",
 [
 "testBytes",
@@ -56937,7 +56937,7 @@
 "bl-1302-neg",
 "srcl",
 "src/list/list.c",
-"1575:(list->nonflat == 0 || n == 0)",
+"1587:(list->nonflat == 0 || n == 0)",
 "(!(list->nonflat == 0 || n == 0))",
 [
 "testBytes",
@@ -56966,7 +56966,7 @@
 "bl-1311-del",
 "srcl",
 "src/list/list.c",
-"1584:s.units = array_alloc(alloc, n, sizeof *s.units);",
+"1596:s.units = array_alloc(alloc, n, sizeof *s.units);",
 ";",
 [
 "testBytes",
@@ -56995,7 +56995,7 @@
 "bl-1313-del",
 "srcl",
 "src/list/list.c",
-"1586:s.frames = array_alloc(alloc, n + 1, sizeof *s.frames);",
+"1598:s.frames = array_alloc(alloc, n + 1, sizeof *s.frames);",
 ";",
 [
 "testBytes",
@@ -57024,7 +57024,7 @@
 "bl-1314-del",
 "srcl",
 "src/list/list.c",
-"1587:s.ties = array_alloc(alloc, n, sizeof *s.ties);",
+"1599:s.ties = array_alloc(alloc, n, sizeof *s.ties);",
 ";",
 [
 "testBytes",
@@ -57053,7 +57053,7 @@
 "bl-1315-neg",
 "srcl",
 "src/list/list.c",
-"1588:(!s.match || !s.out || !s.open || !s.units || !s.temp || !s.frames || !s.ties)",
+"1600:(!s.match || !s.out || !s.open || !s.units || !s.temp || !s.frames || !s.ties)",
 "(!(!s.match || !s.out || !s.open || !s.units || !s.temp || !s.frames || !s.ties))",
 [
 "testBytes",
@@ -57082,7 +57082,7 @@
 "bl-1316-del",
 "srcl",
 "src/list/list.c",
-"1589:scratch_free(alloc, &s);",
+"1601:scratch_free(alloc, &s);",
 ";",
 [
 "testBytes",
@@ -57111,7 +57111,7 @@
 "bl-1320-del",
 "srcl",
 "src/list/list.c",
-"1593:resolve_order(list, &s, &tie_n);",
+"1605:resolve_order(list, &s, &tie_n);",
 ";",
 [
 "testBytes",
@@ -57140,7 +57140,7 @@
 "bl-1322-neg",
 "srcl",
 "src/list/list.c",
-"1595:(tie_n > 0)",
+"1607:(tie_n > 0)",
 "(!(tie_n > 0))",
 [
 "testBytes",
@@ -57169,7 +57169,7 @@
 "bl-1323-del",
 "srcl",
 "src/list/list.c",
-"1596:ties = array_alloc(alloc, tie_n, sizeof *ties);",
+"1608:ties = array_alloc(alloc, tie_n, sizeof *ties);",
 ";",
 [
 "testBytes",
@@ -57198,7 +57198,7 @@
 "bl-1325-del",
 "srcl",
 "src/list/list.c",
-"1598:scratch_free(alloc, &s);",
+"1610:scratch_free(alloc, &s);",
 ";",
 [
 "testBytes",
@@ -57227,7 +57227,7 @@
 "bl-1328-del",
 "srcl",
 "src/list/list.c",
-"1601:memcpy(ties, s.ties, tie_n * sizeof *ties);",
+"1613:memcpy(ties, s.ties, tie_n * sizeof *ties);",
 ";",
 [
 "testBytes",
@@ -57256,7 +57256,7 @@
 "bl-1331-del",
 "srcl",
 "src/list/list.c",
-"1604:scratch_free(alloc, &s);",
+"1616:scratch_free(alloc, &s);",
 ";",
 [
 "testBytes",
@@ -57285,7 +57285,7 @@
 "bl-1333-del",
 "srcl",
 "src/list/list.c",
-"1606:list->ties = ties;",
+"1618:list->ties = ties;",
 ";",
 [
 "testBytes",
@@ -57314,7 +57314,7 @@
 "bl-1334-del",
 "srcl",
 "src/list/list.c",
-"1607:list->tie_count = tie_n;",
+"1619:list->tie_count = tie_n;",
 ";",
 [
 "testBytes",
@@ -57343,7 +57343,7 @@
 "bl-1340-ne",
 "srcl",
 "src/list/list.c",
-"1613:!=",
+"1625:!=",
 "==",
 [
 "testBytes",
@@ -57372,7 +57372,7 @@
 "bl-1340-neg",
 "srcl",
 "src/list/list.c",
-"1613:(!list || list->closed || list->depth != 0)",
+"1625:(!list || list->closed || list->depth != 0)",
 "(!(!list || list->closed || list->depth != 0))",
 [
 "testBytes",
@@ -57401,7 +57401,7 @@
 "bl-1358-ne",
 "srcl",
 "src/list/list.c",
-"1631:!=",
+"1643:!=",
 "==",
 [
 "testBytes",
@@ -57430,7 +57430,7 @@
 "bl-1358-neg",
 "srcl",
 "src/list/list.c",
-"1631:(!list || list->closed || list->depth != 0)",
+"1643:(!list || list->closed || list->depth != 0)",
 "(!(!list || list->closed || list->depth != 0))",
 [
 "testBytes",
@@ -57459,7 +57459,7 @@
 "bl-1362-neg",
 "srcl",
 "src/list/list.c",
-"1635:(list->tie_count > 1)",
+"1647:(list->tie_count > 1)",
 "(!(list->tie_count > 1))",
 [
 "testBytes",
@@ -57488,7 +57488,7 @@
 "bl-1363-del",
 "srcl",
 "src/list/list.c",
-"1636:qsort(list->ties, list->tie_count, sizeof *list->ties, tie_compare);",
+"1648:qsort(list->ties, list->tie_count, sizeof *list->ties, tie_compare);",
 ";",
 [
 "testBytes",
@@ -57517,7 +57517,7 @@
 "bl-1371-eq",
 "srcl",
 "src/list/list.c",
-"1644:==",
+"1656:==",
 "!=",
 [
 "testBytes",
@@ -57546,7 +57546,7 @@
 "bl-1371-neg",
 "srcl",
 "src/list/list.c",
-"1644:(list->tie_count == list->tie_capacity)",
+"1656:(list->tie_count == list->tie_capacity)",
 "(!(list->tie_count == list->tie_capacity))",
 [
 "testBytes",
@@ -57575,7 +57575,7 @@
 "bl-1377-neg",
 "srcl",
 "src/list/list.c",
-"1650:(list->tie_count)",
+"1662:(list->tie_count)",
 "(!(list->tie_count))",
 [
 "testBytes",
@@ -57604,7 +57604,7 @@
 "bl-1378-del",
 "srcl",
 "src/list/list.c",
-"1651:memcpy(grown, list->ties, list->tie_count * sizeof *grown);",
+"1663:memcpy(grown, list->ties, list->tie_count * sizeof *grown);",
 ";",
 [
 "testBytes",
@@ -57633,7 +57633,7 @@
 "bl-1381-del",
 "srcl",
 "src/list/list.c",
-"1654:list->ties = grown;",
+"1666:list->ties = grown;",
 ";",
 [
 "testBytes",
@@ -57662,7 +57662,7 @@
 "bl-1382-del",
 "srcl",
 "src/list/list.c",
-"1655:list->tie_capacity = capacity;",
+"1667:list->tie_capacity = capacity;",
 ";",
 [
 "testBytes",
@@ -57691,7 +57691,7 @@
 "bl-1393-and",
 "srcl",
 "src/list/list.c",
-"1666:&&",
+"1678:&&",
 "||",
 [
 "testBytes",
@@ -57720,7 +57720,7 @@
 "bl-1397-ge",
 "srcl",
 "src/list/list.c",
-"1670:>=",
+"1682:>=",
 ">",
 [
 "testBytes",
@@ -57749,7 +57749,7 @@
 "bl-1397-neg",
 "srcl",
 "src/list/list.c",
-"1670:(!list || !out || !list->closed || index >= list->tie_count)",
+"1682:(!list || !out || !list->closed || index >= list->tie_count)",
 "(!(!list || !out || !list->closed || index >= list->tie_count))",
 [
 "testBytes",
@@ -57778,7 +57778,7 @@
 "bl-1443-eq",
 "srcl",
 "src/list/list.c",
-"1724:==",
+"1736:==",
 "!=",
 [
 "testBytes",
@@ -57807,7 +57807,7 @@
 "bl-1443-and",
 "srcl",
 "src/list/list.c",
-"1724:&&",
+"1736:&&",
 "||",
 [
 "testBytes",
@@ -57836,7 +57836,7 @@
 "bl-1443-lt",
 "srcl",
 "src/list/list.c",
-"1724:<",
+"1736:<",
 "<=",
 [
 "testBytes",
@@ -57865,7 +57865,7 @@
 "bl-1473-ne",
 "srcl",
 "src/list/list.c",
-"1754:nd != b-",
+"1766:nd != b-",
 "nd == b-",
 [
 "testBytes",
@@ -57894,7 +57894,7 @@
 "bl-1473-ne2",
 "srcl",
 "src/list/list.c",
-"1754:ce != b-",
+"1766:ce != b-",
 "ce == b-",
 [
 "testBytes",
@@ -57923,7 +57923,7 @@
 "bl-1473-ne3",
 "srcl",
 "src/list/list.c",
-"1754:le != b-",
+"1766:le != b-",
 "le == b-",
 [
 "testBytes",
@@ -57952,7 +57952,7 @@
 "bl-1478-ne",
 "srcl",
 "src/list/list.c",
-"1759:!=",
+"1771:!=",
 "==",
 [
 "testBytes",
@@ -57981,7 +57981,7 @@
 "bl-1479-ne",
 "srcl",
 "src/list/list.c",
-"1760:ce != b-",
+"1772:ce != b-",
 "ce == b-",
 [
 "testBytes",
@@ -58010,7 +58010,7 @@
 "bl-1479-ne2",
 "srcl",
 "src/list/list.c",
-"1760:ry != b-",
+"1772:ry != b-",
 "ry == b-",
 [
 "testBytes",
@@ -58039,7 +58039,7 @@
 "bl-1498-eq",
 "srcl",
 "src/list/list.c",
-"1798:te == b-",
+"1810:te == b-",
 "te != b-",
 [
 "testBytes",
@@ -58068,7 +58068,7 @@
 "bl-1498-eq2",
 "srcl",
 "src/list/list.c",
-"1798:ng == b-",
+"1810:ng == b-",
 "ng != b-",
 [
 "testBytes",
@@ -58097,7 +58097,7 @@
 "bl-1504-ne",
 "srcl",
 "src/list/list.c",
-"1805:nt != b-",
+"1817:nt != b-",
 "nt == b-",
 [
 "testBytes",
@@ -58126,7 +58126,7 @@
 "bl-1504-ne2",
 "srcl",
 "src/list/list.c",
-"1805:te != b-",
+"1817:te != b-",
 "te == b-",
 [
 "testBytes",
@@ -58155,7 +58155,7 @@
 "bl-1504-neg",
 "srcl",
 "src/list/list.c",
-"1805:(!a || !b || a->count != b->count || !gshscene_color_equal(&a->foreground, &b->foreground) || a->palette != b->palette)",
+"1817:(!a || !b || a->count != b->count || !gshscene_color_equal(&a->foreground, &b->foreground) || a->palette != b->palette)",
 "(!(!a || !b || a->count != b->count || !gshscene_color_equal(&a->foreground, &b->foreground) || a->palette != b->palette))",
 [
 "testBytes",
@@ -58184,7 +58184,7 @@
 "bl-1541-del",
 "srcl",
 "src/list/list.c",
-"1842:gshgeom_hash_u32(h, paint->entry);",
+"1854:gshgeom_hash_u32(h, paint->entry);",
 ";",
 [
 "testBytes",
@@ -58213,7 +58213,7 @@
 "bl-1541-hwu32",
 "srcl",
 "src/list/list.c",
-"1842:gshgeom_hash_u32(",
+"1854:gshgeom_hash_u32(",
 "gshgeom_hash_u64(",
 [
 "testBytes",
@@ -58242,7 +58242,7 @@
 "bl-1566-del",
 "srcl",
 "src/list/list.c",
-"1867:gshscene_color_hash(&h, &list->foreground);",
+"1879:gshscene_color_hash(&h, &list->foreground);",
 ";",
 [
 "testBytes",
@@ -58271,7 +58271,7 @@
 "bl-1567-del",
 "srcl",
 "src/list/list.c",
-"1868:gshgeom_hash_u64(&h, list->palette ? gshscene_resource_hash(list->palette) : 0);",
+"1880:gshgeom_hash_u64(&h, list->palette ? gshscene_resource_hash(list->palette) : 0);",
 ";",
 [
 "testBytes",
@@ -58300,7 +58300,7 @@
 "bl-1567-hwu64",
 "srcl",
 "src/list/list.c",
-"1868:gshgeom_hash_u64(",
+"1880:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testBytes",
@@ -58329,7 +58329,7 @@
 "bl-1576-del",
 "srcl",
 "src/list/list.c",
-"1883:gshscene_paint_hash(&h, &item->paint);",
+"1895:gshscene_paint_hash(&h, &item->paint);",
 ";",
 [
 "testBytes",
@@ -58358,7 +58358,7 @@
 "bl-1602-del",
 "srcl",
 "src/list/list.c",
-"1909:gshgeom_hash_u64(&h, gshscene_resource_hash(item->style));",
+"1921:gshgeom_hash_u64(&h, gshscene_resource_hash(item->style));",
 ";",
 [
 "testBytes",
@@ -58387,7 +58387,7 @@
 "bl-1602-hwu64",
 "srcl",
 "src/list/list.c",
-"1909:gshgeom_hash_u64(",
+"1921:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testBytes",
@@ -58416,7 +58416,7 @@
 "bl-1604-del",
 "srcl",
 "src/list/list.c",
-"1911:gshscene_paint_hash(&h, &item->paint);",
+"1923:gshscene_paint_hash(&h, &item->paint);",
 ";",
 [
 "testBytes",
@@ -58445,7 +58445,7 @@
 "bl-1646-wd",
 "srcl",
 "src/list/list.c",
-"1970:%016llx",
+"1982:%016llx",
 "%llx",
 [
 "testBytes",
@@ -58474,7 +58474,7 @@
 "bl-1676-str",
 "srcl",
 "src/list/list.c",
-"2005:, \"gshs",
+"2017:, \"gshs",
 ", \"Zshs",
 [
 "testBytes",
@@ -58503,7 +58503,7 @@
 "bl-1676-wd",
 "srcl",
 "src/list/list.c",
-"2005:fg=%016llx %0",
+"2017:fg=%016llx %0",
 "fg=%llx %0",
 [
 "testBytes",
@@ -58532,7 +58532,7 @@
 "bl-1676-wd2",
 "srcl",
 "src/list/list.c",
-"2005:lx %016llx %0",
+"2017:lx %016llx %0",
 "lx %llx %0",
 [
 "testBytes",
@@ -58561,7 +58561,7 @@
 "bl-1676-wd3",
 "srcl",
 "src/list/list.c",
-"2005:lx %016llx %0",
+"2017:lx %016llx %0",
 "lx %llx %0",
 [
 "testBytes",
@@ -58590,7 +58590,7 @@
 "bl-1680-wd",
 "srcl",
 "src/list/list.c",
-"2009:te=%016llx ha",
+"2021:te=%016llx ha",
 "te=%llx ha",
 [
 "testBytes",
@@ -58619,7 +58619,7 @@
 "bl-1680-wd2",
 "srcl",
 "src/list/list.c",
-"2009:sh=%016llx\\n\"",
+"2021:sh=%016llx\\n\"",
 "sh=%llx\\n\"",
 [
 "testBytes",
@@ -58648,7 +58648,7 @@
 "bl-1694-del",
 "srcl",
 "src/list/list.c",
-"2023:written = dump_paint(out, &item->paint);",
+"2035:written = dump_paint(out, &item->paint);",
 ";",
 [
 "testBytes",
@@ -58677,7 +58677,7 @@
 "bl-1701-str",
 "srcl",
 "src/list/list.c",
-"2033:K",
+"2045:K",
 "Z",
 [
 "testBytes",
@@ -58706,7 +58706,7 @@
 "bl-1701-wd",
 "srcl",
 "src/list/list.c",
-"2033:%s:%016llx st",
+"2045:%s:%016llx st",
 "%s:%llx st",
 [
 "testBytes",
@@ -58735,7 +58735,7 @@
 "bl-1705-del",
 "srcl",
 "src/list/list.c",
-"2037:written = dump_paint(out, &item->paint);",
+"2049:written = dump_paint(out, &item->paint);",
 ";",
 [
 "testBytes",
@@ -58764,7 +58764,7 @@
 "bl-1738-del",
 "srcl",
 "src/list/list.c",
-"2094:written = fprintf(out, \" composite=%u order=%u\", (unsigned)item->group.composite, (unsigned)item->group.ordering);",
+"2106:written = fprintf(out, \" composite=%u order=%u\", (unsigned)item->group.composite, (unsigned)item->group.ordering);",
 ";",
 [
 "testBytes",
@@ -58793,7 +58793,7 @@
 "bl-1765-lt",
 "srcl",
 "src/list/list.c",
-"2121:<",
+"2133:<",
 "<=",
 [
 "testBytes",
@@ -59085,7 +59085,7 @@
 "nd-244-neg",
 "srcl",
 "src/scene/node.c",
-"244:(canonical.soft_mask)",
+"245:(canonical.soft_mask)",
 "(!(canonical.soft_mask))",
 [
 "testNode",
@@ -59110,7 +59110,7 @@
 "nd-362-ne",
 "srcl",
 "src/scene/node.c",
-"374:ng != b-",
+"376:ng != b-",
 "ng == b-",
 [
 "testNode",
@@ -59135,7 +59135,7 @@
 "nd-362-ne2",
 "srcl",
 "src/scene/node.c",
-"374:on != b-",
+"376:on != b-",
 "on == b-",
 [
 "testNode",
@@ -59160,7 +59160,7 @@
 "nd-362-ne3",
 "srcl",
 "src/scene/node.c",
-"374:ut != b-",
+"376:ut != b-",
 "ut == b-",
 [
 "testNode",
@@ -59185,7 +59185,7 @@
 "nd-363-ne",
 "srcl",
 "src/scene/node.c",
-"375:sk != b-",
+"377:sk != b-",
 "sk == b-",
 [
 "testNode",
@@ -59210,7 +59210,7 @@
 "nd-363-ne2",
 "srcl",
 "src/scene/node.c",
-"375:er != b-",
+"377:er != b-",
 "er == b-",
 [
 "testNode",
@@ -59235,7 +59235,7 @@
 "nd-364-ne",
 "srcl",
 "src/scene/node.c",
-"376:!=",
+"378:!=",
 "==",
 [
 "testNode",
@@ -59260,7 +59260,7 @@
 "nd-417-del",
 "srcl",
 "src/scene/node.c",
-"429:gshscene_resource_retain(p->soft_mask);",
+"431:gshscene_resource_retain(p->soft_mask);",
 ";",
 [
 "testNode",
@@ -59285,7 +59285,7 @@
 "nd-419-del",
 "srcl",
 "src/scene/node.c",
-"431:gshscene_resource_retain(p->style);",
+"433:gshscene_resource_retain(p->style);",
 ";",
 [
 "testNode",
@@ -59310,7 +59310,7 @@
 "nd-426-del",
 "srcl",
 "src/scene/node.c",
-"439:gshscene_resource_release(p->soft_mask);",
+"441:gshscene_resource_release(p->soft_mask);",
 ";",
 [
 "testNode",
@@ -59335,7 +59335,7 @@
 "nd-558-del",
 "srcl",
 "src/scene/node.c",
-"572:gshscene_space_hash(h, &p->blend_space);",
+"574:gshscene_space_hash(h, &p->blend_space);",
 ";",
 [
 "testNode",
@@ -59360,7 +59360,7 @@
 "nd-559-del",
 "srcl",
 "src/scene/node.c",
-"573:gshscene_group_hash_composite(h, p->composite, p->isolation, p->knockout, p->soft_mask, &p->soft_mask_map, p->filter, p->filter_mode);",
+"575:gshscene_group_hash_composite(h, p->composite, p->isolation, p->knockout, p->soft_mask, &p->soft_mask_map, p->filter, p->filter_mode);",
 ";",
 [
 "testNode",
@@ -59385,7 +59385,7 @@
 "nd-560-del.2",
 "srcl",
 "src/scene/node.c",
-"574:gshgeom_hash_u32(h, p->ordering);",
+"576:gshgeom_hash_u32(h, p->ordering);",
 ";",
 [
 "testNode",
@@ -59410,7 +59410,7 @@
 "nd-560-hwu32",
 "srcl",
 "src/scene/node.c",
-"574:gshgeom_hash_u32(",
+"576:gshgeom_hash_u32(",
 "gshgeom_hash_u64(",
 [
 "testNode",
@@ -60460,7 +60460,7 @@
 "bl-544-neg.2",
 "srcl",
 "src/list/list.c",
-"595:(group->soft_mask && group->filter && group->filter->u.filter.f.picture)",
+"607:(group->soft_mask && group->filter && group->filter->u.filter.f.picture)",
 "(!(group->soft_mask && group->filter && group->filter->u.filter.f.picture))",
 [
 "testBytes",
@@ -60489,7 +60489,7 @@
 "bl-577-del",
 "srcl",
 "src/list/list.c",
-"628:out->soft_mask = group->soft_mask;",
+"640:out->soft_mask = group->soft_mask;",
 ";",
 [
 "testBytes",
@@ -60518,7 +60518,7 @@
 "bl-580-neg",
 "srcl",
 "src/list/list.c",
-"631:(group->soft_mask)",
+"643:(group->soft_mask)",
 "(!(group->soft_mask))",
 [
 "testBytes",
@@ -60547,7 +60547,7 @@
 "bl-590-eq",
 "srcl",
 "src/list/list.c",
-"641:on == (u",
+"653:on == (u",
 "on != (u",
 [
 "testBytes",
@@ -60576,7 +60576,7 @@
 "bl-590-eq2",
 "srcl",
 "src/list/list.c",
-"641:ut == 0 ",
+"653:ut == 0 ",
 "ut != 0 ",
 [
 "testBytes",
@@ -60605,7 +60605,7 @@
 "bl-590-eq3",
 "srcl",
 "src/list/list.c",
-"641:sk == NU",
+"653:sk == NU",
 "sk != NU",
 [
 "testBytes",
@@ -60634,7 +60634,7 @@
 "bl-590-eq4",
 "srcl",
 "src/list/list.c",
-"641:er == NU",
+"653:er == NU",
 "er != NU",
 [
 "testBytes",
@@ -60663,7 +60663,7 @@
 "bl-596-neg",
 "srcl",
 "src/list/list.c",
-"647:(gshscene_group_pdf_default(isolation, knockout, soft_mask, filter, filter_mode))",
+"659:(gshscene_group_pdf_default(isolation, knockout, soft_mask, filter, filter_mode))",
 "(!(gshscene_group_pdf_default(isolation, knockout, soft_mask, filter, filter_mode)))",
 [
 "testBytes",
@@ -60692,7 +60692,7 @@
 "bl-597-hwu8",
 "srcl",
 "src/list/list.c",
-"648:gshgeom_hash_u8(",
+"660:gshgeom_hash_u8(",
 "gshgeom_hash_u32(",
 [
 "testBytes",
@@ -60721,7 +60721,7 @@
 "bl-600-del",
 "srcl",
 "src/list/list.c",
-"651:gshgeom_hash_u8(h, (uint8_t)(composite | 0x80u));",
+"663:gshgeom_hash_u8(h, (uint8_t)(composite | 0x80u));",
 ";",
 [
 "testBytes",
@@ -60750,7 +60750,7 @@
 "bl-600-hwu8",
 "srcl",
 "src/list/list.c",
-"651:gshgeom_hash_u8(",
+"663:gshgeom_hash_u8(",
 "gshgeom_hash_u32(",
 [
 "testBytes",
@@ -60779,7 +60779,7 @@
 "bl-601-eq",
 "srcl",
 "src/list/list.c",
-"652:==",
+"664:==",
 "!=",
 [
 "testBytes",
@@ -60808,7 +60808,7 @@
 "bl-601-hwu8",
 "srcl",
 "src/list/list.c",
-"652:gshgeom_hash_u8(",
+"664:gshgeom_hash_u8(",
 "gshgeom_hash_u32(",
 [
 "testBytes",
@@ -60837,7 +60837,7 @@
 "bl-603-del",
 "srcl",
 "src/list/list.c",
-"654:gshgeom_hash_u64(h, soft_mask ? gshscene_resource_hash(soft_mask) : 0);",
+"666:gshgeom_hash_u64(h, soft_mask ? gshscene_resource_hash(soft_mask) : 0);",
 ";",
 [
 "testBytes",
@@ -60866,7 +60866,7 @@
 "bl-603-hwu64",
 "srcl",
 "src/list/list.c",
-"654:gshgeom_hash_u64(",
+"666:gshgeom_hash_u64(",
 "gshgeom_hash_u32(",
 [
 "testBytes",
@@ -60895,7 +60895,7 @@
 "bl-614-neg",
 "srcl",
 "src/list/list.c",
-"665:(gshscene_group_pdf_default(isolation, knockout, soft_mask, filter, filter_mode))",
+"677:(gshscene_group_pdf_default(isolation, knockout, soft_mask, filter, filter_mode))",
 "(!(gshscene_group_pdf_default(isolation, knockout, soft_mask, filter, filter_mode)))",
 [
 "testBytes",
@@ -60924,7 +60924,7 @@
 "bl-1748-eq",
 "srcl",
 "src/list/list.c",
-"1799:on == b-",
+"1811:on == b-",
 "on != b-",
 [
 "testBytes",
@@ -60953,7 +60953,7 @@
 "bl-1748-eq2",
 "srcl",
 "src/list/list.c",
-"1799:ut == b-",
+"1811:ut == b-",
 "ut != b-",
 [
 "testBytes",
@@ -60982,7 +60982,7 @@
 "bl-1749-eq",
 "srcl",
 "src/list/list.c",
-"1800:==",
+"1812:==",
 "!=",
 [
 "testBytes",
@@ -61177,7 +61177,7 @@
 "em-136-neg",
 "srcl",
 "src/scene/emit.c",
-"139:(gshscene_group_pushes(p, walk->context))",
+"147:(gshscene_group_pushes(p, walk->context))",
 "(!(gshscene_group_pushes(p, walk->context)))",
 [
 "testEmit",
@@ -61198,7 +61198,7 @@
 "em-139-neg",
 "srcl",
 "src/scene/emit.c",
-"142:(p->soft_mask)",
+"150:(p->soft_mask)",
 "(!(p->soft_mask))",
 [
 "testEmit",
@@ -61219,7 +61219,7 @@
 "em-185-eq",
 "srcl",
 "src/scene/emit.c",
-"188:==",
+"202:==",
 "!=",
 [
 "testEmit",
@@ -61240,7 +61240,7 @@
 "em-187-eq",
 "srcl",
 "src/scene/emit.c",
-"190:==",
+"204:==",
 "!=",
 [
 "testEmit",
@@ -61261,7 +61261,7 @@
 "em-192-eq",
 "srcl",
 "src/scene/emit.c",
-"198:==",
+"215:==",
 "!=",
 [
 "testEmit",
@@ -61282,7 +61282,7 @@
 "em-192-neg",
 "srcl",
 "src/scene/emit.c",
-"198:(result == GSHSCENE_OK)",
+"215:(result == GSHSCENE_OK)",
 "(!(result == GSHSCENE_OK))",
 [
 "testEmit",
@@ -61573,7 +61573,7 @@
 "nd-241-del",
 "srcl",
 "src/scene/node.c",
-"241:node.soft_mask = canonical.soft_mask;",
+"242:node.soft_mask = canonical.soft_mask;",
 ";",
 [
 "testNode",
@@ -61598,7 +61598,7 @@
 "nd-249-eq",
 "srcl",
 "src/scene/node.c",
-"249:==",
+"250:==",
 "!=",
 [
 "testNode",
@@ -61623,7 +61623,7 @@
 "nd-249-neg",
 "srcl",
 "src/scene/node.c",
-"249:(result == GSHSCENE_OK)",
+"250:(result == GSHSCENE_OK)",
 "(!(result == GSHSCENE_OK))",
 [
 "testNode",
@@ -61648,7 +61648,7 @@
 "nd-269-eq",
 "srcl",
 "src/scene/node.c",
-"273:==",
+"274:==",
 "!=",
 [
 "testNode",
@@ -61673,7 +61673,7 @@
 "nd-269-neg",
 "srcl",
 "src/scene/node.c",
-"273:(result == GSHSCENE_OK)",
+"274:(result == GSHSCENE_OK)",
 "(!(result == GSHSCENE_OK))",
 [
 "testNode",
@@ -61698,7 +61698,7 @@
 "nd-272-eq",
 "srcl",
 "src/scene/node.c",
-"276:==",
+"277:==",
 "!=",
 [
 "testNode",
@@ -61723,7 +61723,7 @@
 "nd-272-neg",
 "srcl",
 "src/scene/node.c",
-"276:(result == GSHSCENE_OK)",
+"277:(result == GSHSCENE_OK)",
 "(!(result == GSHSCENE_OK))",
 [
 "testNode",
@@ -61748,7 +61748,7 @@
 "nd-292-eq.2",
 "srcl",
 "src/scene/node.c",
-"300:==",
+"301:==",
 "!=",
 [
 "testNode",
@@ -61773,7 +61773,7 @@
 "nd-292-neg.2",
 "srcl",
 "src/scene/node.c",
-"300:(result == GSHSCENE_OK)",
+"301:(result == GSHSCENE_OK)",
 "(!(result == GSHSCENE_OK))",
 [
 "testNode",
@@ -61798,7 +61798,7 @@
 "nd-370-ne4",
 "srcl",
 "src/scene/node.c",
-"382:as != b-",
+"384:as != b-",
 "as == b-",
 [
 "testNode",
@@ -61823,7 +61823,7 @@
 "nd-371-ne.2",
 "srcl",
 "src/scene/node.c",
-"383:!=",
+"385:!=",
 "==",
 [
 "testNode",
@@ -61848,7 +61848,7 @@
 "nd-540-ne",
 "srcl",
 "src/scene/node.c",
-"554:!=",
+"556:!=",
 "==",
 [
 "testNode",
@@ -61873,7 +61873,7 @@
 "nd-540-neg",
 "srcl",
 "src/scene/node.c",
-"554:(p->antialias != (uint32_t)GSHSCENE_ANTIALIAS_AREA)",
+"556:(p->antialias != (uint32_t)GSHSCENE_ANTIALIAS_AREA)",
 "(!(p->antialias != (uint32_t)GSHSCENE_ANTIALIAS_AREA))",
 [
 "testNode",
@@ -62129,7 +62129,7 @@
 "nd-242-del",
 "srcl",
 "src/scene/node.c",
-"242:node.filter = canonical.filter;",
+"243:node.filter = canonical.filter;",
 ";",
 [
 "testFilterbackdrop"
@@ -62139,7 +62139,7 @@
 "nd-243-del.2",
 "srcl",
 "src/scene/node.c",
-"243:node.filter_mode = canonical.filter_mode;",
+"244:node.filter_mode = canonical.filter_mode;",
 ";",
 [
 "testFilterbackdrop"
@@ -62149,7 +62149,7 @@
 "nd-270-del",
 "srcl",
 "src/scene/node.c",
-"274:result = gshscene_list_check_antialias(in->antialias);",
+"275:result = gshscene_list_check_antialias(in->antialias);",
 ";",
 [
 "testAntialias"
@@ -62159,7 +62159,7 @@
 "nd-275-eq",
 "srcl",
 "src/scene/node.c",
-"279:lt == GS",
+"280:lt == GS",
 "lt != GS",
 [
 "testHatch"
@@ -62169,7 +62169,7 @@
 "nd-284-del.2",
 "srcl",
 "src/scene/node.c",
-"292:node.antialias = in->antialias;",
+"293:node.antialias = in->antialias;",
 ";",
 [
 "testAntialias"
@@ -62179,7 +62179,7 @@
 "nd-293-del",
 "srcl",
 "src/scene/node.c",
-"301:result = gshscene_list_check_antialias(in->antialias);",
+"302:result = gshscene_list_check_antialias(in->antialias);",
 ";",
 [
 "testAntialias"
@@ -62189,7 +62189,7 @@
 "nd-309-del",
 "srcl",
 "src/scene/node.c",
-"321:node.antialias = in->antialias;",
+"322:node.antialias = in->antialias;",
 ";",
 [
 "testAntialias"
@@ -62199,7 +62199,7 @@
 "nd-428-del",
 "srcl",
 "src/scene/node.c",
-"441:gshscene_resource_release(p->style);",
+"443:gshscene_resource_release(p->style);",
 ";",
 [
 "testEditImport"
@@ -62209,7 +62209,7 @@
 "nd-542-del.2",
 "srcl",
 "src/scene/node.c",
-"556:gshgeom_hash_u8(h, (uint8_t)((uint32_t)p->kind | 0x80u));",
+"558:gshgeom_hash_u8(h, (uint8_t)((uint32_t)p->kind | 0x80u));",
 ";",
 [
 "testAntialias"
@@ -62219,7 +62219,7 @@
 "nd-542-hwu8",
 "srcl",
 "src/scene/node.c",
-"556:gshgeom_hash_u8(",
+"558:gshgeom_hash_u8(",
 "gshgeom_hash_u32(",
 [
 "testAntialias"
@@ -62229,7 +62229,7 @@
 "nd-543-del.2",
 "srcl",
 "src/scene/node.c",
-"557:gshgeom_hash_u8(h, (uint8_t)p->antialias);",
+"559:gshgeom_hash_u8(h, (uint8_t)p->antialias);",
 ";",
 [
 "testAntialias"
@@ -62239,7 +62239,7 @@
 "nd-543-hwu8.2",
 "srcl",
 "src/scene/node.c",
-"557:gshgeom_hash_u8(",
+"559:gshgeom_hash_u8(",
 "gshgeom_hash_u32(",
 [
 "testAntialias"
@@ -63539,7 +63539,7 @@
 "bl-540-ne",
 "srcl",
 "src/list/list.c",
-"591:!=",
+"603:!=",
 "==",
 [
 "testDumpSink"
@@ -63549,7 +63549,7 @@
 "bl-1823-del",
 "srcl",
 "src/list/list.c",
-"1874:gshgeom_hash_u8(&h, (uint8_t)((uint32_t)item->kind | 0x80u));",
+"1886:gshgeom_hash_u8(&h, (uint8_t)((uint32_t)item->kind | 0x80u));",
 ";",
 [
 "testAntialias"
@@ -63559,7 +63559,7 @@
 "bl-1823-hwu8",
 "srcl",
 "src/list/list.c",
-"1874:gshgeom_hash_u8(",
+"1886:gshgeom_hash_u8(",
 "gshgeom_hash_u32(",
 [
 "testAntialias"

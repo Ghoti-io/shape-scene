@@ -233,9 +233,9 @@ int gshscene_resource_matches(const GSHSCENE_Resource * resource, const GSHSCENE
       return run_equal(&resource->u.glyphs.run, resource->u.glyphs.glyphs, run, run->glyphs);
     }
     case GSHSCENE_RESOURCE_PICTURE: {
-      /* RT5: run texts are no part of a list's equality, and part of which picture it is. */
+      /* RT5, TG4: run texts and tags are no part of a list's equality, and part of which picture it is. */
       const GSHSCENE_List * list = (const GSHSCENE_List *)probe->source;
-      return gshscene_list_equal(resource->u.picture.list, list) && gshscene_list_same_text(resource->u.picture.list, list);
+      return gshscene_list_equal(resource->u.picture.list, list) && gshscene_list_same_beside(resource->u.picture.list, list);
     }
     case GSHSCENE_RESOURCE_RUN_TEXT:
       return run_text_equal(&resource->u.run_text.t, (const GSHSCENE_Run_Text *)probe->source);

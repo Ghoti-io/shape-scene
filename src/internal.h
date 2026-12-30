@@ -217,8 +217,8 @@ struct GSHSCENE_Store {
 /** Whether @p text is a run text of @p store that goes with the glyph run @p run. */
 int gshscene_text_fits_run(const GSHSCENE_Store * store, const GSHSCENE_Resource * text, const GSHSCENE_Resource * run);
 
-/** Whether two lists, equal otherwise, name the same run texts item for item (RT5). */
-int gshscene_list_same_text(const GSHSCENE_List * a, const GSHSCENE_List * b);
+/** Whether two lists, equal otherwise, have the same run texts and tags item for item (RT5, TG4). */
+int gshscene_list_same_beside(const GSHSCENE_List * a, const GSHSCENE_List * b);
 
 struct GSHSCENE_List {
   GSHSCENE_Allocator alloc;

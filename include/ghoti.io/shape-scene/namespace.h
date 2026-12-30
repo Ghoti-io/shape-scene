@@ -301,6 +301,7 @@
 #define gshscene_list_set_foreground GHOTIIO_SHAPE_SCENE(gshscene_list_set_foreground)
 #define gshscene_list_same_text GHOTIIO_SHAPE_SCENE(gshscene_list_same_text)
 #define gshscene_text_fits_run GHOTIIO_SHAPE_SCENE(gshscene_text_fits_run)
+#define gshscene_list_set_tag GHOTIIO_SHAPE_SCENE(gshscene_list_set_tag)
 #define gshscene_list_set_text GHOTIIO_SHAPE_SCENE(gshscene_list_set_text)
 #define gshscene_list_set_palette GHOTIIO_SHAPE_SCENE(gshscene_list_set_palette)
 #define gshscene_list_stroke GHOTIIO_SHAPE_SCENE(gshscene_list_stroke)

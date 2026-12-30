@@ -252,6 +252,7 @@ typedef struct GSHSCENE_Node {
    *  ::GSHSCENE_ERR_INVALID.  Emitted on the item.  It is in no hash or dump; a node that differs in it alone is a
    *  changed node, and a diff may damage what it draws. */
   const GSHSCENE_Resource * text;
+  uint32_t tag; ///< The caller's tag its items take (list.h, TG1 to TG4); 0 untagged. Not content, but two versions differ where it does.
 } GSHSCENE_Node;
 
 /**
