@@ -195,6 +195,7 @@ typedef enum GSHSCENE_Reason {
   GSHSCENE_REASON_PROJECTIVE = 51,    ///< Refused, per projective item: the sink does not claim ::GSHSCENE_CAP_PROJECTIVE (projective.h, PJ9).
   GSHSCENE_REASON_GRADIENT_EXTEND = 52, ///< Refused, per fill or stroke: the sink does not draw the gradient's ends (G13); `second` names the missing `gradient_extends` bits (sink.h).
   GSHSCENE_REASON_MESH = 53,          ///< Refused, per fill or stroke: the sink does not draw this kind of mesh (mesh.h, ME6).
+  GSHSCENE_REASON_CURVE_AS_CUBIC = 54, ///< Approximated, per fill, stroke or clip push: the sink's format has no conic or arc segment, so a rational curve or an elliptical arc of the path was written as cubics.
   GSHSCENE_REASON_COUNT               ///< Closes the enum.
 } GSHSCENE_Reason;
 
