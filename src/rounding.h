@@ -20,7 +20,8 @@
 
 /**
  * @file
- * Doubles to 64-bit integers, rounding outward, without libm and without a double-to-int64 conversion.
+ * Doubles to 64-bit integers, rounding outward, without libm and without a double-to-int64 conversion; and 64-bit integers
+ * to doubles without an int64-to-double conversion.
  */
 #ifndef GHOTI_IO_GSHSCENE_ROUNDING_H
 #define GHOTI_IO_GSHSCENE_ROUNDING_H
@@ -83,6 +84,14 @@ static inline int ceil_i64(double x, int64_t * out) {
   int64_t t = (int64_t)magnitude;
   *out = negative ? -t : t + (fraction ? 1 : 0);
   return 1;
+}
+
+/* (double)v for every int64, made of its 32-bit halves, for the same reason as above.  The high half times 2^32 and the
+ * low half are both exact, so their sum is rounded once, in the current rounding mode: the bits of the plain conversion. */
+static inline double i64_to_double(int64_t v) {
+  const int32_t hi = (int32_t)(v >> 32);
+  const uint32_t lo = (uint32_t)v;
+  return (double)hi * 4294967296.0 + ((double)(int32_t)(lo ^ UINT32_C(0x80000000)) + 2147483648.0);
 }
 
 #endif /* GHOTI_IO_GSHSCENE_ROUNDING_H */

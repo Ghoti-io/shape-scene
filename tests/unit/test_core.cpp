@@ -8,6 +8,11 @@
 
 #include "test_helpers.h"
 
+#include "../../src/rounding.h"
+
+#include <cstdint>
+#include <vector>
+
 #include <ghoti.io/shape-scene/libver.h>
 
 #include <cstring>
@@ -116,4 +121,40 @@ TEST(Allocator, DefaultIsNeverNullAndAllocates) {
 int main(int argc, char ** argv) {
   ::testing::InitGoogleTest(&argc, argv);
   return RUN_ALL_TESTS();
+}
+
+/* Every int64 where the conversion could round another way than the cast: both sides of each width, and the halfway cases
+ * at and above 2^53; then a walk over every magnitude. */
+static std::vector<int64_t> conversion_values() {
+  std::vector<int64_t> values = {0, INT64_MAX, INT64_MIN, INT64_MIN + 1};
+  for (int bit = 0; bit < 63; bit++) {
+    const int64_t power = (int64_t)(UINT64_C(1) << bit);
+    const int64_t half = bit >= 53 ? (int64_t)(UINT64_C(1) << (bit - 53)) : 0;
+    for (int64_t step : {INT64_C(0), INT64_C(1), INT64_C(2), INT64_C(3), half, half + 1, 3 * half, 3 * half + 1}) {
+      for (int64_t v : {power - step, power + (step < power ? step : 0)}) {
+        values.push_back(v);
+        values.push_back(-v);
+      }
+    }
+  }
+  for (int64_t step : {INT64_C(511), INT64_C(512), INT64_C(513), INT64_C(1535), INT64_C(1536)}) {
+    values.push_back(INT64_MAX - step);
+    values.push_back(INT64_MIN + step);
+  }
+  uint64_t state = UINT64_C(0x9e3779b97f4a7c15);
+  for (int i = 0; i < 20000; i++) {
+    state ^= state << 13;
+    state ^= state >> 7;
+    state ^= state << 17;
+    values.push_back((int64_t)state >> (i % 64));
+  }
+  return values;
+}
+
+TEST(Rounding, Int64ToDoubleHasTheBitsOfTheCast) {
+  for (int64_t v : conversion_values()) {
+    volatile int64_t in = v;
+    const double cast = (double)in;
+    ASSERT_EQ(gshgeom_f64_bits(i64_to_double(v)), gshgeom_f64_bits(cast)) << v;
+  }
 }

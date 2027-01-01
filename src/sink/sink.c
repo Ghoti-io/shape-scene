@@ -1424,7 +1424,7 @@ GSHSCENE_Result gshscene_filter_reach(const GSHSCENE_List * list, const GSHGEOM_
       } else {
         grown[0] = kNothing;
         if (extent && extent->x1 > extent->x0 && extent->y1 > extent->y0) {
-          grown[0] = (Reach){(double)extent->x0, (double)extent->y0, (double)extent->x1, (double)extent->y1};
+          grown[0] = (Reach){i64_to_double(extent->x0), i64_to_double(extent->y0), i64_to_double(extent->x1), i64_to_double(extent->y1)};
         }
       }
       wanted = grown;
